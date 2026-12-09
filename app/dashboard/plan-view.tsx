@@ -17,7 +17,7 @@ export type PlanDayView = {
   tasks: PlanTask[];
 };
 
-export default function PlanView({ days }: { days: PlanDayView[] }) {
+export default function PlanView({ days, todayDay }: { days: PlanDayView[]; todayDay?: number | null }) {
   const [status, setStatus] = useState<Record<string, string>>(() => {
     const init: Record<string, string> = {};
     for (const d of days) for (const t of d.tasks) init[t.id] = t.status;
@@ -62,7 +62,7 @@ export default function PlanView({ days }: { days: PlanDayView[] }) {
           const dayDone = d.tasks.filter((t) => status[t.id] === "done").length;
           return (
             <li key={d.day_number} className="rounded border border-gray-700 p-3">
-              <details>
+            <details open={d.day_number === todayDay}>
                 <summary className="flex cursor-pointer justify-between gap-3">
                   <span>
                     Day {d.day_number}
