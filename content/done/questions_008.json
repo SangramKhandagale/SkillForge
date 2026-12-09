@@ -1,0 +1,662 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "oops-attributes-and-methods",
+    "question_type": "mcq",
+    "title": "What an attribute stores",
+    "body_md": "In object-oriented programming, what does an attribute (field) of an object mainly represent?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "An action the object can perform", "correct": false},
+      {"text": "A piece of data that describes the object's state", "correct": true},
+      {"text": "A rule that decides who may create the object", "correct": false},
+      {"text": "A link to the parent class", "correct": false}
+    ],
+    "hints": ["Think of a Student object with a name and an age."],
+    "solution": {"explanation_md": "Attributes hold the state of an object, such as a name or balance. Actions are described by methods, so the first option is wrong. Creation rules are handled by constructors and access rules, not attributes. A link to a parent class comes from inheritance, not from an attribute."},
+    "tags": ["attributes", "oop-basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-attributes-and-methods",
+    "question_type": "mcq",
+    "title": "Shared class attribute",
+    "body_md": "A class stores a value that must be the same for every object created from it, such as a school name. Which kind of attribute fits best?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A local variable inside a method", "correct": false},
+      {"text": "An instance attribute set separately in every object", "correct": false},
+      {"text": "A class-level (static) attribute", "correct": true},
+      {"text": "A method parameter", "correct": false}
+    ],
+    "hints": ["Which kind of attribute belongs to the class, not to one object?"],
+    "solution": {"explanation_md": "A class-level (static) attribute belongs to the class and is shared by all its objects. An instance attribute is separate for each object, so values could drift apart. A local variable disappears when the method ends. A method parameter only exists for that call."},
+    "tags": ["class-attribute", "static"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-attributes-and-methods",
+    "question_type": "mcq",
+    "title": "Purpose of self in Python",
+    "body_md": "In a Python class, what does the first parameter, conventionally named self, refer to inside an instance method?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The specific object on which the method was called", "correct": true},
+      {"text": "The class itself, shared by all objects", "correct": false},
+      {"text": "The parent class of the current class", "correct": false},
+      {"text": "A copy of the method's return value", "correct": false}
+    ],
+    "hints": ["If you call d.bark(), which object does the method need to know about?"],
+    "solution": {"explanation_md": "self refers to the object that called the method, so the method can read or change that object's own attributes. It is not the class itself, and it is not the parent class (super is used for that). It has nothing to do with the return value."},
+    "tags": ["self", "methods", "python"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-attributes-and-methods",
+    "question_type": "short_answer",
+    "title": "Instance vs class attribute",
+    "body_md": "Explain the difference between an instance attribute and a class attribute. Give a simple real-world example of each.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Ask: is the value different per object, or the same for all?"],
+    "solution": {"explanation_md": "An instance attribute belongs to one object. Every object gets its own copy, so values can differ. For a Student class, name and roll number are instance attributes because each student has different ones. A class attribute belongs to the class and is shared by all objects. For the same Student class, the school name could be a class attribute, because every student attends the same school. Changing a class attribute at the class level is seen by all objects, while changing an instance attribute affects only that object. Methods usually read instance attributes through self (or this)."},
+    "tags": ["attributes", "class-attribute"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-access-modifiers",
+    "question_type": "mcq",
+    "title": "Narrowest visibility level",
+    "body_md": "Which access modifier allows a member to be used only inside the class where it is declared?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "public", "correct": false},
+      {"text": "protected", "correct": false},
+      {"text": "package-level (default)", "correct": false},
+      {"text": "private", "correct": true}
+    ],
+    "hints": ["It is the most restrictive of the four common levels."],
+    "solution": {"explanation_md": "private limits access to the declaring class only. public allows access from anywhere. protected also allows subclasses and, in Java, the same package. Package-level allows access from the same package, which is wider than the class alone."},
+    "tags": ["private", "access-modifiers"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-access-modifiers",
+    "question_type": "mcq",
+    "title": "Java default access",
+    "body_md": "In Java, a field is declared with no access modifier. Where can it be accessed?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Anywhere in the program", "correct": false},
+      {"text": "Only by classes in the same package", "correct": true},
+      {"text": "Only inside the same class", "correct": false},
+      {"text": "Only by subclasses, even in other packages", "correct": false}
+    ],
+    "hints": ["This level is also called package-private."],
+    "solution": {"explanation_md": "With no modifier, Java uses package-level access, so only classes in the same package can use the member. Anywhere in the program describes public. Only inside the same class describes private. Subclasses in other packages can access protected members, not default ones."},
+    "tags": ["java", "package-level"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-access-modifiers",
+    "question_type": "mcq",
+    "title": "Why fields are kept private",
+    "body_md": "Why do designers usually keep fields private and give public methods to use them?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Private fields always run faster than public ones", "correct": false},
+      {"text": "Private fields can be inherited more easily", "correct": false},
+      {"text": "The class can check and control every change to its data", "correct": true},
+      {"text": "Public methods are required for an object to exist", "correct": false}
+    ],
+    "hints": ["Think about a setter that rejects a negative age."],
+    "solution": {"explanation_md": "Keeping fields private means all changes pass through methods where the class can validate values and protect its rules. Speed is not the reason. Private fields are not more inheritable. Objects exist whether or not they have public methods."},
+    "tags": ["encapsulation", "private"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-access-modifiers",
+    "question_type": "short_answer",
+    "title": "Protected vs package-level",
+    "body_md": "In Java, how does protected access differ from package-level (default) access?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about subclasses that live in a different package."],
+    "solution": {"explanation_md": "Both levels allow access from classes in the same package. The difference is subclasses. A protected member can also be used by a subclass in a different package, through inheritance. A package-level member (no modifier) cannot be reached from another package at all, even by a subclass. So protected is slightly wider. Choose protected when you want to give subclasses a way to reuse or extend a member, and package-level when the member should stay an internal detail of one package."},
+    "tags": ["protected", "java"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-procedural-vs-object-oriented",
+    "question_type": "mcq",
+    "title": "Main unit in procedural code",
+    "body_md": "In procedural programming, what is the main unit used to organise the program?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Functions (procedures)", "correct": true},
+      {"text": "Objects", "correct": false},
+      {"text": "Interfaces", "correct": false},
+      {"text": "Subclasses", "correct": false}
+    ],
+    "hints": ["The name of the style gives a clue."],
+    "solution": {"explanation_md": "Procedural programs are built from functions that carry out steps on data. Objects, interfaces and subclasses are ideas from object-oriented programming."},
+    "tags": ["procedural", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-procedural-vs-object-oriented",
+    "question_type": "mcq",
+    "title": "Data safety in OOP",
+    "body_md": "Which OOP feature gives better data safety than typical procedural code, where data is often shared openly?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Faster compilation", "correct": false},
+      {"text": "Use of global variables", "correct": false},
+      {"text": "Removing all functions", "correct": false},
+      {"text": "Encapsulation with access control", "correct": true}
+    ],
+    "hints": ["Which feature hides data behind methods?"],
+    "solution": {"explanation_md": "Encapsulation bundles data with methods and uses access control so outside code cannot change data freely. Compile speed has nothing to do with data safety. Global variables make data more exposed. OOP does not remove functions; it turns them into methods."},
+    "tags": ["encapsulation", "data-safety"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-procedural-vs-object-oriented",
+    "question_type": "mcq",
+    "title": "Which statement is accurate",
+    "body_md": "Which statement about programming styles is accurate?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "OOP programs are always faster than procedural programs", "correct": false},
+      {"text": "Procedural programs cannot use functions", "correct": false},
+      {"text": "Python allows both procedural and object-oriented styles", "correct": true},
+      {"text": "C++ allows only procedural code", "correct": false}
+    ],
+    "hints": ["Think about whether a Python file can contain plain functions and classes."],
+    "solution": {"explanation_md": "Python lets you write plain functions or classes, so it supports both styles. OOP is not automatically faster; it mainly helps with structure. Procedural code is built from functions. C++ supports both procedural and object-oriented code."},
+    "tags": ["python", "paradigms"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-procedural-vs-object-oriented",
+    "question_type": "short_answer",
+    "title": "Choosing procedural style",
+    "body_md": "Give one situation where a procedural approach is a reasonable choice over OOP, and explain why.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about small tasks with few real-world entities."],
+    "solution": {"explanation_md": "A procedural approach suits small, simple programs, such as a script that reads a file, calculates totals and prints a result. There are few things to model and little data to protect, so adding classes would add extra code without real benefit. Procedural code is also direct and easy to follow for step-by-step tasks. OOP becomes more valuable as a program grows, has many related entities, or needs data hiding and reuse through inheritance. The best choice depends on the size and needs of the problem."},
+    "tags": ["procedural", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-types-of-inheritance",
+    "question_type": "mcq",
+    "title": "Identify single inheritance",
+    "body_md": "A class Dog inherits from exactly one parent class, Animal. Which type of inheritance is this?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Multiple", "correct": false},
+      {"text": "Hierarchical", "correct": false},
+      {"text": "Single", "correct": true},
+      {"text": "Hybrid", "correct": false}
+    ],
+    "hints": ["Count the parents."],
+    "solution": {"explanation_md": "One child with one parent is single inheritance. Multiple inheritance needs more than one parent. Hierarchical means several children share one parent. Hybrid mixes two or more types."},
+    "tags": ["single-inheritance", "inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-types-of-inheritance",
+    "question_type": "mcq",
+    "title": "Chain of classes",
+    "body_md": "Class B inherits from class A, and class C inherits from class B. Which type of inheritance does this chain show?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Multilevel", "correct": true},
+      {"text": "Hierarchical", "correct": false},
+      {"text": "Multiple", "correct": false},
+      {"text": "Single only, because each class has one parent", "correct": false}
+    ],
+    "hints": ["The classes form levels, one below another."],
+    "solution": {"explanation_md": "A chain of A to B to C is multilevel inheritance. Hierarchical would need two or more children of the same parent. Multiple would need one class with several parents. Each link is single, but the whole chain is called multilevel."},
+    "tags": ["multilevel", "inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-types-of-inheritance",
+    "question_type": "mcq",
+    "title": "Java and multiple inheritance",
+    "body_md": "Which statement about multiple inheritance in Java is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A class may extend any number of classes", "correct": false},
+      {"text": "A class cannot extend several classes, but it can implement several interfaces", "correct": true},
+      {"text": "Java forbids interfaces completely", "correct": false},
+      {"text": "Multiple inheritance is allowed only for abstract classes", "correct": false}
+    ],
+    "hints": ["Think about extends versus implements."],
+    "solution": {"explanation_md": "Java allows a class to extend only one class, but it can implement many interfaces, which gives a form of multiple inheritance of type. The first option is wrong because extending many classes is not allowed. Interfaces are a core Java feature. The restriction applies to classes in general, not only to abstract ones."},
+    "tags": ["java", "multiple-inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-types-of-inheritance",
+    "question_type": "short_answer",
+    "title": "Explaining the diamond problem",
+    "body_md": "What is the diamond problem in inheritance, and how can a language deal with it?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Picture class D inheriting from B and C, which both inherit from A."],
+    "solution": {"explanation_md": "The diamond problem appears when a class inherits from two classes that share one ancestor. For example, D inherits from B and C, and both B and C inherit from A. If B and C each change a method of A, D faces an ambiguity about which version to use. Languages handle this differently. Python uses a fixed lookup order called the method resolution order. C++ uses virtual inheritance to share a single copy of A. Java avoids the issue for classes by allowing only one parent class and using interfaces."},
+    "tags": ["diamond-problem", "multiple-inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-default-and-parameterized-constructors",
+    "question_type": "mcq",
+    "title": "Meaning of default constructor",
+    "body_md": "What best describes a default constructor?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "A constructor that returns an int", "correct": false},
+      {"text": "A constructor that takes no arguments", "correct": true},
+      {"text": "A constructor that can only be called once per program", "correct": false},
+      {"text": "A constructor that always takes exactly one argument", "correct": false}
+    ],
+    "hints": ["Parameterized is the opposite."],
+    "solution": {"explanation_md": "A default constructor takes no arguments. Constructors have no return type, so the first option is wrong. They run once for each object created, not once per program. A one-argument constructor would be a parameterized one."},
+    "tags": ["constructor", "default-constructor"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-default-and-parameterized-constructors",
+    "question_type": "mcq",
+    "title": "Only a parameterized constructor",
+    "body_md": "In Java, a class defines only one constructor, which takes two parameters. What happens when code tries to create an object with no arguments?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The compiler adds a default constructor and it works", "correct": false},
+      {"text": "The fields are set to null and it works", "correct": false},
+      {"text": "It compiles but throws an error at run time", "correct": false},
+      {"text": "A compile-time error occurs", "correct": true}
+    ],
+    "hints": ["When does the compiler supply a constructor on its own?"],
+    "solution": {"explanation_md": "The compiler provides a default constructor only when the class has no constructor at all. Once you write any constructor, no automatic one is added, so a no-argument call does not match anything and fails at compile time. It does not compile and then fail later, and fields are not simply set to null in a way that avoids the error."},
+    "tags": ["java", "constructor"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-default-and-parameterized-constructors",
+    "question_type": "mcq",
+    "title": "Constructor facts",
+    "body_md": "Which statement about constructors is true in Java or C++?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A constructor has no return type and runs automatically when an object is created", "correct": true},
+      {"text": "A constructor must return the new object", "correct": false},
+      {"text": "A constructor must be called by hand after the object is created", "correct": false},
+      {"text": "A constructor cannot have parameters", "correct": false}
+    ],
+    "hints": ["Look at how the object comes into existence."],
+    "solution": {"explanation_md": "A constructor has no return type and runs automatically at object creation. It does not return the object explicitly. It is not called manually afterwards. Constructors can take parameters; that is exactly what a parameterized constructor is."},
+    "tags": ["constructor", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-default-and-parameterized-constructors",
+    "question_type": "short_answer",
+    "title": "When the compiler adds a constructor",
+    "body_md": "In Java or C++, when does the compiler generate a default constructor, and why is this important to know?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about what changes once you write your own constructor."],
+    "solution": {"explanation_md": "The compiler generates a no-argument default constructor only when a class declares no constructor at all. As soon as you write any constructor, such as a parameterized one, the compiler stops adding it. This matters because code that creates the object with no arguments will then fail to compile unless you also write a no-argument constructor yourself. It also matters for inheritance, since a subclass constructor may need a matching parent constructor. Knowing this rule prevents confusing compile errors."},
+    "tags": ["constructor", "compiler"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-abstract-classes",
+    "question_type": "mcq",
+    "title": "Creating an abstract object",
+    "body_md": "Can you create an object directly from an abstract class?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Yes, always", "correct": false},
+      {"text": "Yes, but only if it has a constructor", "correct": false},
+      {"text": "No, it must be completed by a concrete subclass first", "correct": true},
+      {"text": "Yes, but only inside the same package", "correct": false}
+    ],
+    "hints": ["The class is intentionally unfinished."],
+    "solution": {"explanation_md": "An abstract class cannot be instantiated. You create objects of a concrete subclass that fills in the missing parts. Having a constructor does not change this, and neither does being in the same package."},
+    "tags": ["abstract-class", "instantiation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-abstract-classes",
+    "question_type": "mcq",
+    "title": "Abstract method meaning",
+    "body_md": "What is an abstract method?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A method declared without a body that a concrete subclass must implement", "correct": true},
+      {"text": "A method that can never be called", "correct": false},
+      {"text": "A method that is automatically private", "correct": false},
+      {"text": "A method that cannot have parameters", "correct": false}
+    ],
+    "hints": ["It gives a name and signature but no body."],
+    "solution": {"explanation_md": "An abstract method has a declaration but no body, and a concrete subclass must provide one. It can be called on an object of a concrete subclass, so it is not uncallable. It is not private; private would prevent subclasses from implementing it. It can take parameters."},
+    "tags": ["abstract-method"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-abstract-classes",
+    "question_type": "mcq",
+    "title": "Contents of an abstract class",
+    "body_md": "Which of these can an abstract class contain?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Only abstract methods and nothing else", "correct": false},
+      {"text": "Only constants", "correct": false},
+      {"text": "Only static methods", "correct": false},
+      {"text": "Fields, normal methods with bodies, and abstract methods", "correct": true}
+    ],
+    "hints": ["It is a partially implemented class."],
+    "solution": {"explanation_md": "An abstract class can hold fields, fully written methods and abstract methods. That mix is what makes it useful for sharing code between related subclasses. It is not limited to abstract methods, constants or static methods."},
+    "tags": ["abstract-class", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-abstract-classes",
+    "question_type": "short_answer",
+    "title": "Abstract class vs interface",
+    "body_md": "Explain one key difference between an abstract class and an interface, and when you might prefer each.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about shared state versus shared abilities."],
+    "solution": {"explanation_md": "An abstract class can hold state (fields) and shared code, and a class can usually extend only one of them. An interface mainly describes a set of abilities that unrelated classes can promise to provide, and a class can implement several. Prefer an abstract class when closely related classes share fields and common behaviour, such as different kinds of shapes. Prefer an interface when you want to define a role that many unrelated classes can play, such as something that can be compared or printed. Exact rules differ slightly between languages."},
+    "tags": ["abstract-class", "interface"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-features-and-benefits",
+    "question_type": "mcq",
+    "title": "Spot the odd one out",
+    "body_md": "Which of these is NOT one of the four main pillars of OOP?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Encapsulation", "correct": false},
+      {"text": "Polymorphism", "correct": false},
+      {"text": "Compilation", "correct": true},
+      {"text": "Inheritance", "correct": false}
+    ],
+    "hints": ["One of these is a build step, not a design idea."],
+    "solution": {"explanation_md": "The four pillars are encapsulation, abstraction, inheritance and polymorphism. Compilation is the process of translating code, not an OOP pillar."},
+    "tags": ["pillars", "oop-basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-features-and-benefits",
+    "question_type": "mcq",
+    "title": "Describing encapsulation",
+    "body_md": "Which description matches encapsulation?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "One call behaves differently for different object types", "correct": false},
+      {"text": "Bundling data with the methods that use it and restricting direct access to the data", "correct": true},
+      {"text": "A child class reusing a parent's code", "correct": false},
+      {"text": "Declaring a class without any methods", "correct": false}
+    ],
+    "hints": ["Think of a capsule that protects what is inside."],
+    "solution": {"explanation_md": "Encapsulation keeps data and its methods together and controls access to the data. The first option describes polymorphism. The third describes inheritance. A class with no methods is not a definition of any pillar."},
+    "tags": ["encapsulation", "pillars"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-features-and-benefits",
+    "question_type": "mcq",
+    "title": "Benefit of inheritance",
+    "body_md": "Which benefit is most directly provided by inheritance?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Automatic removal of all bugs", "correct": false},
+      {"text": "Hiding private data from the compiler", "correct": false},
+      {"text": "Guaranteed faster execution", "correct": false},
+      {"text": "Reusing and extending existing code", "correct": true}
+    ],
+    "hints": ["A child class starts with what the parent already has."],
+    "solution": {"explanation_md": "Inheritance lets a subclass reuse and extend a parent's code, which reduces duplication. It does not remove bugs, it is not about hiding data from the compiler, and it does not guarantee speed."},
+    "tags": ["inheritance", "reuse"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-features-and-benefits",
+    "question_type": "short_answer",
+    "title": "Abstraction vs encapsulation",
+    "body_md": "How is abstraction different from encapsulation? Use a simple example.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["One is about simplifying what users see; the other is about bundling and protecting data."],
+    "solution": {"explanation_md": "Abstraction means showing only what is needed and hiding the complex details. Encapsulation means bundling data with its methods and controlling access to that data. Take a car. Abstraction lets a driver use the steering wheel and pedals without knowing how the engine works. Encapsulation is like the engine being sealed inside the car so it can only be used through controlled parts. In code, a class may expose a simple method like withdraw (abstraction) while keeping the balance private (encapsulation). They work together but solve different problems."},
+    "tags": ["abstraction", "encapsulation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-method-overriding",
+    "question_type": "mcq",
+    "title": "Definition of overriding",
+    "body_md": "When does method overriding occur?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Two methods with the same name but different parameters exist in one class", "correct": false},
+      {"text": "A method is declared without a body", "correct": false},
+      {"text": "A class has more than one constructor", "correct": false},
+      {"text": "A subclass defines a method with the same name and parameters as one in its parent", "correct": true}
+    ],
+    "hints": ["It needs a parent and a child class."],
+    "solution": {"explanation_md": "Overriding means a subclass redefines an inherited method using the same name and parameter list. The first option describes overloading. A method without a body is abstract. Several constructors are constructor overloading."},
+    "tags": ["overriding", "inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-method-overriding",
+    "question_type": "mcq",
+    "title": "What cannot be overridden",
+    "body_md": "In Java, which of these methods cannot be overridden by a subclass?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A final method", "correct": true},
+      {"text": "A public instance method", "correct": false},
+      {"text": "A protected instance method", "correct": false},
+      {"text": "An abstract method", "correct": false}
+    ],
+    "hints": ["One keyword explicitly blocks changes."],
+    "solution": {"explanation_md": "A final method cannot be overridden. Public and protected instance methods can be overridden. Abstract methods are meant to be implemented, which is a form of overriding, by subclasses."},
+    "tags": ["final", "java"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-method-overriding",
+    "question_type": "mcq",
+    "title": "When the override is chosen",
+    "body_md": "A parent-class reference variable holds a child-class object, and an overridden method is called through it. Which version runs, and when is that decided?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The parent version, decided at compile time", "correct": false},
+      {"text": "Neither, because this causes an error", "correct": false},
+      {"text": "The child version, decided at run time from the actual object", "correct": true},
+      {"text": "Both versions run together automatically", "correct": false}
+    ],
+    "hints": ["This is called dynamic binding."],
+    "solution": {"explanation_md": "For overridden instance methods, the version in the object's actual class runs, and the choice is made at run time. This is runtime polymorphism. The parent version would run only if the child did not override it. There is no error here, and both versions do not run unless the child calls super."},
+    "tags": ["runtime-polymorphism", "dynamic-binding"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-method-overriding",
+    "question_type": "short_answer",
+    "title": "Rules for overriding in Java",
+    "body_md": "List the main rules a Java method must follow to correctly override a parent method, and explain what super is used for in this context.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about name, parameters, return type and access level."],
+    "solution": {"explanation_md": "The overriding method must have the same name and parameter list. Its return type must be the same or a subtype of the parent's (a covariant return). Its access level cannot be more restrictive than the parent's, so a public method cannot become protected. Private, static and final methods are not overridden. The @Override annotation helps the compiler check this. The super keyword lets the child call the parent's version, which is useful when you want to extend the behaviour rather than replace it completely."},
+    "tags": ["overriding", "rules"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-composition",
+    "question_type": "mcq",
+    "title": "Relationship modelled",
+    "body_md": "Composition models which kind of relationship between classes?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "An is-a relationship", "correct": false},
+      {"text": "A has-a relationship", "correct": true},
+      {"text": "A uses-no-data relationship", "correct": false},
+      {"text": "A static-only relationship", "correct": false}
+    ],
+    "hints": ["A car has an engine."],
+    "solution": {"explanation_md": "Composition expresses has-a: one class contains objects of another class as parts. Is-a is inheritance. The other two options are not standard relationship types."},
+    "tags": ["composition", "has-a"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-composition",
+    "question_type": "mcq",
+    "title": "Best composition example",
+    "body_md": "Which pair is the best example of composition, where the part has no meaning without the whole?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A team and its players", "correct": false},
+      {"text": "A library and its books", "correct": false},
+      {"text": "A teacher and a student", "correct": false},
+      {"text": "A house and its rooms", "correct": true}
+    ],
+    "hints": ["Which part cannot exist once the whole is gone?"],
+    "solution": {"explanation_md": "Rooms exist only as parts of a house, so their lifetime depends on it, which is composition. Players can leave a team and still exist, and books can exist without one library, so those are looser links (aggregation). A teacher and a student are separate entities with an association."},
+    "tags": ["composition", "ownership"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-composition",
+    "question_type": "mcq",
+    "title": "Composition over inheritance",
+    "body_md": "Why is composition often preferred when the relationship between two classes is not is-a?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It makes every class private", "correct": false},
+      {"text": "It forces all methods to be static", "correct": false},
+      {"text": "It keeps classes loosely tied, so parts are easier to change or replace", "correct": true},
+      {"text": "It removes the need for constructors", "correct": false}
+    ],
+    "hints": ["Think about changing the Engine without rewriting Car."],
+    "solution": {"explanation_md": "With composition, a class uses another class through its public methods, so the two are less tightly linked and a part can be changed or replaced with less impact. It does not make classes private, force static methods or remove constructors."},
+    "tags": ["composition", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-composition",
+    "question_type": "short_answer",
+    "title": "Composition vs aggregation",
+    "body_md": "What is the difference between composition and aggregation? Give one example of each.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Ask whether the part can outlive the whole."],
+    "solution": {"explanation_md": "Both are has-a relationships. In composition the whole owns its parts, and a part's lifetime depends on the whole. When the whole is gone, the parts are gone too. A house and its rooms is a good example. In aggregation the part can exist independently of the whole. A team and its players is an example, because players can exist without that team and can move to another. The main difference is ownership strength: composition is strong ownership, aggregation is weaker and shared."},
+    "tags": ["composition", "aggregation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-overloading-vs-overriding",
+    "question_type": "mcq",
+    "title": "Binding time",
+    "body_md": "In Java, which one is resolved at compile time?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Method overloading", "correct": true},
+      {"text": "Method overriding", "correct": false},
+      {"text": "Both are resolved at run time", "correct": false},
+      {"text": "Neither is resolved before running", "correct": false}
+    ],
+    "hints": ["The compiler matches the arguments to a signature."],
+    "solution": {"explanation_md": "Overloading is chosen by the compiler from the argument types and count, so it is static binding. Overriding is decided at run time from the object's actual class."},
+    "tags": ["overloading", "binding"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-overloading-vs-overriding",
+    "question_type": "mcq",
+    "title": "Return type and overloading",
+    "body_md": "In Java, can two methods in the same class be overloaded by changing only the return type?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Yes, return type alone is enough", "correct": false},
+      {"text": "No, the parameter list must differ", "correct": true},
+      {"text": "Yes, but only for void methods", "correct": false},
+      {"text": "Yes, if one method is private", "correct": false}
+    ],
+    "hints": ["The compiler looks at the call's arguments."],
+    "solution": {"explanation_md": "Overloading needs a different parameter list (number, types or order). A different return type alone is not enough, because the compiler could not tell which method a call means. Making a method private or void does not change this rule."},
+    "tags": ["overloading", "signature"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-overloading-vs-overriding",
+    "question_type": "mcq",
+    "title": "Which needs inheritance",
+    "body_md": "Which concept needs a parent class and a child class to exist?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Overloading", "correct": false},
+      {"text": "Constructor chaining within one class", "correct": false},
+      {"text": "Overriding", "correct": true},
+      {"text": "Declaring a private field", "correct": false}
+    ],
+    "hints": ["One of them replaces something inherited."],
+    "solution": {"explanation_md": "Overriding replaces an inherited method, so it needs inheritance. Overloading can happen entirely inside one class. Constructor chaining within one class and declaring a private field do not depend on a parent class."},
+    "tags": ["overriding", "inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-overloading-vs-overriding",
+    "question_type": "short_answer",
+    "title": "Comparing overloading and overriding",
+    "body_md": "Compare overloading and overriding in terms of signature, scope, binding time and return type rules.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Make a small two-column comparison in your head."],
+    "solution": {"explanation_md": "Signature: overloading uses the same name with a different parameter list; overriding keeps the same name and parameters. Scope: overloading happens within one class (or through inheritance), while overriding needs a parent and a child class. Binding time: overloading is resolved at compile time; overriding is resolved at run time based on the actual object. Return type: overloading cannot differ by return type alone; overriding must return the same type or a subtype (covariant return in Java). Overriding also cannot reduce the access level. Python does not support classic overloading, because a later method with the same name replaces the earlier one."},
+    "tags": ["overloading", "overriding", "comparison"]
+  }
+]

@@ -1,0 +1,742 @@
+[
+    {
+        "kind": "question",
+        "topic_slug": "sql-delete-vs-truncate-vs-drop",
+        "question_type": "mcq",
+        "title": "Which command allows a WHERE clause",
+        "body_md": "Which of these commands can remove only some rows of a table by using a WHERE clause?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "TRUNCATE", "correct": false},
+            {"text": "DELETE", "correct": true},
+            {"text": "DROP", "correct": false},
+            {"text": "None of the three supports WHERE", "correct": false}
+        ],
+        "hints": ["Think about which command works on chosen rows instead of the whole table."],
+        "solution": {
+            "explanation_md": "DELETE is the command that accepts a WHERE clause, so it can remove selected rows. TRUNCATE always clears every row and has no WHERE clause. DROP removes the whole table and its structure, so a row filter makes no sense for it."
+        },
+        "tags": ["delete", "truncate", "drop"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-delete-vs-truncate-vs-drop",
+        "question_type": "mcq",
+        "title": "What remains after TRUNCATE",
+        "body_md": "A table named `orders` has 500 rows. You run `TRUNCATE TABLE orders;` successfully. Which statement is true afterwards?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "The table and its columns still exist, but it has no rows", "correct": true},
+            {"text": "The table no longer exists in the database", "correct": false},
+            {"text": "Only rows that match a default condition are removed", "correct": false},
+            {"text": "The columns are removed but the rows stay", "correct": false}
+        ],
+        "hints": ["TRUNCATE works on data, not on the table definition."],
+        "solution": {
+            "explanation_md": "TRUNCATE removes all rows but keeps the table structure, so the table and its columns remain and the table is simply empty. Removing the table itself is what DROP does. TRUNCATE has no built-in condition, because it has no WHERE clause. It never removes columns while keeping rows."
+        },
+        "tags": ["truncate", "ddl"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-delete-vs-truncate-vs-drop",
+        "question_type": "mcq",
+        "title": "Why DELETE is usually slower than TRUNCATE",
+        "body_md": "On a very large table, removing all rows with DELETE is usually slower than TRUNCATE. What is the most accurate reason?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "DELETE also destroys the table structure, which takes extra time", "correct": false},
+            {"text": "DELETE can never be used without a WHERE clause", "correct": false},
+            {"text": "DELETE removes rows one by one and logs each removal, while TRUNCATE clears the data in a bulk operation", "correct": true},
+            {"text": "TRUNCATE skips all constraints, so it does less work", "correct": false}
+        ],
+        "hints": ["Think about how much information gets written to the log."],
+        "solution": {
+            "explanation_md": "DELETE is processed row by row and records each removed row in the log, and it may also fire triggers. TRUNCATE deallocates the data in bulk and generally logs far less, so it is usually faster. DELETE does not destroy the structure, and it can be run without WHERE. TRUNCATE does not simply skip constraints; for example, foreign keys can still block it."
+        },
+        "tags": ["delete", "truncate", "performance"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-delete-vs-truncate-vs-drop",
+        "question_type": "short_answer",
+        "title": "Compare the three removal commands",
+        "body_md": "Explain the difference between DELETE, TRUNCATE and DROP. Mention what each one removes and whether a WHERE clause is allowed.",
+        "difficulty": "medium",
+        "estimated_minutes": 4,
+        "hints": ["Think in levels: some rows, all rows, or the whole table."],
+        "solution": {
+            "explanation_md": "DELETE is a DML command that removes rows. It allows a WHERE clause, so you can remove only some rows. It works row by row, is logged in detail and can fire triggers. TRUNCATE removes all rows at once, has no WHERE clause, is usually faster, and often resets the identity counter. The table structure stays. DROP removes the whole table, including its structure, indexes and data, so the table no longer exists. Rollback support for TRUNCATE and DROP depends on the database, so a careful answer says to check the specific system."
+        },
+        "tags": ["delete", "truncate", "drop"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-primary-key",
+        "question_type": "mcq",
+        "title": "Guarantees of a primary key",
+        "body_md": "Which pair of guarantees does a PRIMARY KEY constraint provide for its column or columns?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "Values are unique and can be NULL", "correct": false},
+            {"text": "Values are sorted and can be NULL", "correct": false},
+            {"text": "Values are numeric and auto-generated", "correct": false},
+            {"text": "Values are unique and never NULL", "correct": true}
+        ],
+        "hints": ["Every row must be identifiable, so a key cannot be missing or repeated."],
+        "solution": {
+            "explanation_md": "A primary key guarantees uniqueness and forbids NULL, so each row can be identified. A primary key does not sort the data and it does not have to be numeric. Auto-generation is a separate feature that is often used together with a key, not part of the constraint itself."
+        },
+        "tags": ["primary-key", "constraints"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-primary-key",
+        "question_type": "mcq",
+        "title": "Valid rows under a composite key",
+        "body_md": "A table `enrollment` has a composite primary key on `(student_id, course_id)`. It already contains the row `(1, 10)`. Which new row would be REJECTED?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "(1, 11)", "correct": false},
+            {"text": "(2, 10)", "correct": false},
+            {"text": "(2, 11)", "correct": false},
+            {"text": "(1, 10)", "correct": true}
+        ],
+        "hints": ["A composite key must be unique as a combination, not column by column."],
+        "solution": {
+            "explanation_md": "In a composite key, the combination of the columns must be unique. The pair (1, 10) already exists, so inserting it again breaks the rule and is rejected. (1, 11) is allowed because the course differs. (2, 10) is allowed because the student differs. (2, 11) differs in both columns. A repeated value in one column alone is fine."
+        },
+        "tags": ["primary-key", "composite-key"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-primary-key",
+        "question_type": "mcq",
+        "title": "Primary key versus unique key",
+        "body_md": "Which statement correctly describes the difference between a primary key and a unique key in a typical relational database?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "A table can have many unique keys but only one primary key", "correct": true},
+            {"text": "A table can have many primary keys but only one unique key", "correct": false},
+            {"text": "A unique key can never be used by a foreign key", "correct": false},
+            {"text": "A primary key allows duplicate values if the table is small", "correct": false}
+        ],
+        "hints": ["Count how many of each a table may have."],
+        "solution": {
+            "explanation_md": "A table has at most one primary key, though that key may use several columns. It can have several unique constraints. The reverse statement is wrong. A foreign key can usually reference a unique key as well as a primary key. A primary key never allows duplicates, regardless of table size."
+        },
+        "tags": ["primary-key", "unique-key"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-primary-key",
+        "question_type": "short_answer",
+        "title": "Natural key versus surrogate key",
+        "body_md": "What is a surrogate key, and why do many designers choose one as the primary key instead of a natural value such as an email address?",
+        "difficulty": "medium",
+        "estimated_minutes": 4,
+        "hints": ["Think about what happens when a real-world value changes."],
+        "solution": {
+            "explanation_md": "A surrogate key is an artificial identifier, usually an auto-generated number, that has no business meaning. A natural key is a real-world value, such as a national ID or an email address. Designers often prefer surrogate keys because they stay stable. A natural value like an email can change, and changing a primary key means updating every foreign key that points to it. Surrogate keys are also short, which keeps indexes and joins compact. A good answer adds that you should still keep a unique constraint on important natural values to avoid duplicates."
+        },
+        "tags": ["primary-key", "design"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-foreign-key",
+        "question_type": "mcq",
+        "title": "Where the foreign key lives",
+        "body_md": "A `customers` table (parent) and an `orders` table (child) are linked by `customer_id`. In which table is the FOREIGN KEY constraint defined?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "In the parent table, `customers`", "correct": false},
+            {"text": "In the child table, `orders`", "correct": true},
+            {"text": "In both tables equally", "correct": false},
+            {"text": "In a separate system table only", "correct": false}
+        ],
+        "hints": ["The foreign key points from the child toward the parent."],
+        "solution": {
+            "explanation_md": "The foreign key sits in the child table and refers to the key of the parent table. Here, `orders.customer_id` references `customers.customer_id`. The parent holds the primary key being referenced, not the foreign key. It is not defined in both tables, and it is not stored only in a system table."
+        },
+        "tags": ["foreign-key", "parent-child"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-foreign-key",
+        "question_type": "mcq",
+        "title": "Inserting an orphan row",
+        "body_md": "The `customers` table has ids 1, 2 and 3. A foreign key links `orders.customer_id` to `customers.customer_id`, and the column allows NULL. Which insert into `orders` will be REJECTED?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "An order with customer_id = 2", "correct": false},
+            {"text": "An order with customer_id = 3", "correct": false},
+            {"text": "An order with customer_id = 99", "correct": true},
+            {"text": "An order with customer_id = NULL", "correct": false}
+        ],
+        "hints": ["A non-NULL foreign key value must match an existing parent value."],
+        "solution": {
+            "explanation_md": "Referential integrity requires every non-NULL foreign key value to exist in the parent table. Customer 99 does not exist, so the insert would create an orphan row and is rejected. Values 2 and 3 exist in the parent. A NULL value is allowed when the column is not marked NOT NULL, because NULL means no link."
+        },
+        "tags": ["foreign-key", "referential-integrity"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-foreign-key",
+        "question_type": "mcq",
+        "title": "Effect of ON DELETE CASCADE",
+        "body_md": "A foreign key is defined with `ON DELETE CASCADE`. What happens when you delete a parent row that has matching child rows?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "The delete is always blocked with an error", "correct": false},
+            {"text": "The matching child rows are deleted automatically as well", "correct": true},
+            {"text": "The child rows stay and keep pointing to the missing parent", "correct": false},
+            {"text": "Only the primary key column of the parent is cleared", "correct": false}
+        ],
+        "hints": ["CASCADE passes the action down to the child rows."],
+        "solution": {
+            "explanation_md": "With ON DELETE CASCADE, deleting a parent row also deletes the child rows that reference it, so no orphan rows are left behind. Blocking the delete is the behaviour of RESTRICT or NO ACTION. Leaving child rows pointing to a missing parent would break referential integrity, which the constraint exists to prevent. The parent row is deleted as a whole, not just one column."
+        },
+        "tags": ["foreign-key", "cascade"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-foreign-key",
+        "question_type": "short_answer",
+        "title": "Explain referential integrity",
+        "body_md": "What is referential integrity, and how does a foreign key help enforce it? Give a short example.",
+        "difficulty": "medium",
+        "estimated_minutes": 4,
+        "hints": ["Think about orders that point to customers who do not exist."],
+        "solution": {
+            "explanation_md": "Referential integrity means that relationships between tables always stay valid. A value in a child table that points to a parent must match an existing parent value, or be NULL if allowed. A foreign key enforces this. For example, if orders.customer_id references customers.customer_id, the database rejects an order for a customer that does not exist. It also controls what happens when a parent row is deleted or updated, using rules such as RESTRICT, CASCADE or SET NULL. This prevents orphan rows and keeps the data trustworthy."
+        },
+        "tags": ["foreign-key", "referential-integrity"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-null-handling",
+        "question_type": "mcq",
+        "title": "Correct way to test for NULL",
+        "body_md": "Which condition correctly finds customers whose `phone` value is missing?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "WHERE phone = NULL", "correct": false},
+            {"text": "WHERE phone = ''", "correct": false},
+            {"text": "WHERE phone IS NULL", "correct": true},
+            {"text": "WHERE phone == NULL", "correct": false}
+        ],
+        "hints": ["Ordinary equality never gives TRUE when NULL is involved."],
+        "solution": {
+            "explanation_md": "IS NULL is the correct test for a missing value. The condition phone = NULL evaluates to UNKNOWN, so it returns no rows. An empty string is a real value, not NULL, so phone = '' finds a different set of rows. The operator == is not standard SQL."
+        },
+        "tags": ["null", "is-null"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-null-handling",
+        "question_type": "mcq",
+        "title": "Counting with NULL values",
+        "body_md": "A table `students` has 5 rows. The column `email` holds 3 non-NULL values and 2 NULLs. What do `COUNT(*)` and `COUNT(email)` return?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "5 and 3", "correct": true},
+            {"text": "3 and 3", "correct": false},
+            {"text": "5 and 5", "correct": false},
+            {"text": "3 and 5", "correct": false}
+        ],
+        "hints": ["One of the two functions skips NULL values."],
+        "solution": {
+            "explanation_md": "COUNT(*) counts every row, so it returns 5. COUNT(email) counts only rows where email is not NULL, so it returns 3. The other options mix these up: counting only non-NULL values for both gives 3 and 3, and counting all rows for both gives 5 and 5, but the two functions behave differently."
+        },
+        "tags": ["null", "aggregates"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-null-handling",
+        "question_type": "mcq",
+        "title": "Result of comparing with NULL",
+        "body_md": "In SQL, what is the result of the expression `NULL = NULL`?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "TRUE", "correct": false},
+            {"text": "FALSE", "correct": false},
+            {"text": "An error is raised", "correct": false},
+            {"text": "UNKNOWN", "correct": true}
+        ],
+        "hints": ["SQL has three truth values, not two."],
+        "solution": {
+            "explanation_md": "NULL means unknown, so comparing two unknown values gives UNKNOWN, the third value in three-valued logic. It is not TRUE, because we cannot say the two unknowns are equal. It is not FALSE either, because we cannot say they differ. It does not raise an error. A WHERE clause keeps only TRUE rows, so UNKNOWN rows are dropped."
+        },
+        "tags": ["null", "three-valued-logic"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-null-handling",
+        "question_type": "short_answer",
+        "title": "Why NOT IN can fail with NULL",
+        "body_md": "Explain why `WHERE id NOT IN (SELECT id FROM t)` can return no rows when the subquery result contains a NULL. Suggest a safer pattern.",
+        "difficulty": "hard",
+        "estimated_minutes": 5,
+        "hints": ["Think about what x <> NULL evaluates to for every row."],
+        "solution": {
+            "explanation_md": "NOT IN is checked as a series of not-equal tests joined by AND. If the list contains a NULL, one of those tests becomes x <> NULL, which is UNKNOWN. When any part is UNKNOWN and no part is FALSE, the whole condition cannot be TRUE, so rows that you expected are filtered out and the result can be empty. A safer pattern is NOT EXISTS with a correlated subquery. Another option is a LEFT JOIN with an IS NULL check on the right-side key. You can also exclude NULLs inside the subquery with a WHERE id IS NOT NULL filter."
+        },
+        "tags": ["null", "not-in"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-employee-manager-hierarchy",
+        "question_type": "mcq",
+        "title": "How managers are stored",
+        "body_md": "In a typical employee table, how is the manager of an employee usually stored?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "As a manager_id column that holds another employee's id from the same table", "correct": true},
+            {"text": "As a separate table that is always required for any hierarchy", "correct": false},
+            {"text": "As the manager's name repeated in a text column only", "correct": false},
+            {"text": "As a view that cannot be queried", "correct": false}
+        ],
+        "hints": ["The manager is also an employee."],
+        "solution": {
+            "explanation_md": "A manager is also an employee, so the table usually keeps a manager_id column that points to another row's id in the same table. This is why a self-join works. A separate table is possible but not required. Repeating only the manager's name is fragile and not the standard design. A view is not how the base relationship is stored."
+        },
+        "tags": ["hierarchy", "self-join"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-employee-manager-hierarchy",
+        "question_type": "mcq",
+        "title": "Keeping the top-level employee",
+        "body_md": "You self-join `employees e` with `employees m` on `e.manager_id = m.emp_id` to list each employee with a manager. The top boss has a NULL manager_id. Which join keeps the boss in the result with a NULL manager name?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "INNER JOIN", "correct": false},
+            {"text": "LEFT JOIN with the employee table `e` on the left", "correct": true},
+            {"text": "CROSS JOIN with no condition", "correct": false},
+            {"text": "RIGHT JOIN with the employee table `e` on the left", "correct": false}
+        ],
+        "hints": ["You need to keep every row from the employee side."],
+        "solution": {
+            "explanation_md": "A LEFT JOIN with the employee side on the left keeps all employees, and the manager columns are NULL when there is no match, which is the case for the boss. An INNER JOIN drops rows with no matching manager, so the boss disappears. A RIGHT JOIN with e on the left would keep every manager row instead and could drop the boss. A CROSS JOIN has no condition and pairs every row with every other row, which is not the goal."
+        },
+        "tags": ["hierarchy", "left-join"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-employee-manager-hierarchy",
+        "question_type": "mcq",
+        "title": "Reaching every level of the chain",
+        "body_md": "You must list an employee's whole reporting chain, however many levels there are. Which approach fits best?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "A single plain self-join", "correct": false},
+            {"text": "A GROUP BY on manager_id only", "correct": false},
+            {"text": "A recursive CTE", "correct": true},
+            {"text": "An ORDER BY on manager_id", "correct": false}
+        ],
+        "hints": ["You need a query that can repeat itself until no new rows appear."],
+        "solution": {
+            "explanation_md": "A recursive CTE starts from one row and keeps joining back to itself, so it can follow the chain to any depth. A single self-join reaches only one level, the direct manager. GROUP BY aggregates rows and does not walk a hierarchy. ORDER BY only sorts the output and cannot find extra levels."
+        },
+        "tags": ["hierarchy", "recursive-cte"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-employee-manager-hierarchy",
+        "question_type": "short_answer",
+        "title": "Parts of a recursive CTE",
+        "body_md": "Describe the two main parts of a recursive CTE and explain how it stops. Use the employee-manager example.",
+        "difficulty": "hard",
+        "estimated_minutes": 5,
+        "hints": ["One part gives a starting row, the other repeats by joining back to the CTE."],
+        "solution": {
+            "explanation_md": "A recursive CTE has an anchor member and a recursive member joined by UNION ALL. The anchor is the starting query, such as the employee we begin with. The recursive member joins the employees table to the CTE itself, for example matching each employee's id to the previous row's manager_id to climb one level. The database repeats the recursive step using the newest rows. It stops when a step returns no new rows, for example after the top boss whose manager_id is NULL. Bad data with a loop can cause endless repetition unless the database limits recursion."
+        },
+        "tags": ["recursive-cte", "hierarchy"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-self-join",
+        "question_type": "mcq",
+        "title": "Is there a SELF JOIN keyword",
+        "body_md": "Which statement about writing a self join in standard SQL is correct?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "You must use the special keyword SELF JOIN", "correct": false},
+            {"text": "You join the same table twice using two different aliases", "correct": true},
+            {"text": "It only works on tables with no primary key", "correct": false},
+            {"text": "It can only be written with a subquery", "correct": false}
+        ],
+        "hints": ["The database needs a way to tell the two copies apart."],
+        "solution": {
+            "explanation_md": "A self join is an ordinary join in which the same table appears twice with different aliases. There is no special SELF JOIN keyword in standard SQL. The presence or absence of a primary key does not matter. A subquery is not required."
+        },
+        "tags": ["self-join", "alias"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-self-join",
+        "question_type": "mcq",
+        "title": "Avoiding mirrored pairs",
+        "body_md": "You join `employees a` with `employees b` on `a.city = b.city` to list pairs of people in the same city. The result includes each person paired with themselves and each pair twice, as (A, B) and (B, A). Which extra condition fixes both problems?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "AND a.emp_id <> b.emp_id", "correct": false},
+            {"text": "AND a.emp_id < b.emp_id", "correct": true},
+            {"text": "AND a.emp_id = b.emp_id", "correct": false},
+            {"text": "AND a.city <> b.city", "correct": false}
+        ],
+        "hints": ["You need a condition that keeps only one direction of each pair."],
+        "solution": {
+            "explanation_md": "The condition a.emp_id < b.emp_id removes self-pairs, because an id is never less than itself, and keeps only one of the two mirrored pairs. The condition <> removes self-pairs but still shows both (A, B) and (B, A). The condition = would keep only self-pairs. The condition a.city <> b.city contradicts the city match and returns no rows."
+        },
+        "tags": ["self-join", "pairs"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-self-join",
+        "question_type": "mcq",
+        "title": "Which task suits a self join",
+        "body_md": "Which task is the BEST fit for a self join?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "Counting the total number of rows in a table", "correct": false},
+            {"text": "Finding employees who earn more than their own manager", "correct": true},
+            {"text": "Deleting a table that is no longer needed", "correct": false},
+            {"text": "Sorting employees by name", "correct": false}
+        ],
+        "hints": ["You must compare one row with another row of the same table."],
+        "solution": {
+            "explanation_md": "Comparing an employee's salary with that employee's manager means comparing two rows of the same table, which is what a self join does: one alias is the employee and the other is the manager. Counting rows needs an aggregate only. Removing a table uses DROP. Sorting uses ORDER BY. None of these compare rows with other rows."
+        },
+        "tags": ["self-join", "comparison"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-self-join",
+        "question_type": "short_answer",
+        "title": "Find duplicate emails with a self join",
+        "body_md": "A `users` table may contain duplicate emails. Explain in words how you would use a self join to find them, and name one alternative approach.",
+        "difficulty": "medium",
+        "estimated_minutes": 4,
+        "hints": ["Join the table to itself on the email column, but avoid matching a row with itself."],
+        "solution": {
+            "explanation_md": "Join users as a to users as b on a.email = b.email, and add a.id <> b.id so a row does not match itself. Any row that appears in the result shares its email with another row, so it is a duplicate. Using a.id < b.id reports each pair only once. A common alternative is to use GROUP BY email with HAVING COUNT(*) > 1, which lists each duplicated email once and is often simpler and clearer."
+        },
+        "tags": ["self-join", "duplicates"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-order-by",
+        "question_type": "mcq",
+        "title": "Default sort direction",
+        "body_md": "If you write `ORDER BY salary` with no direction keyword, how are the rows sorted?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "Descending, highest salary first", "correct": false},
+            {"text": "Random order", "correct": false},
+            {"text": "Ascending, lowest salary first", "correct": true},
+            {"text": "The same order as the primary key", "correct": false}
+        ],
+        "hints": ["One direction is used when you do not specify any."],
+        "solution": {
+            "explanation_md": "The default direction of ORDER BY is ascending (ASC), so the lowest salary comes first. It is not descending unless you write DESC. It is not random, because you asked for a sort. It is not tied to the primary key, because the sort uses the column you named."
+        },
+        "tags": ["order-by", "asc-desc"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-order-by",
+        "question_type": "mcq",
+        "title": "Multi-column sorting",
+        "body_md": "What does `ORDER BY department ASC, salary DESC` do?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "Sorts by salary first, then breaks ties by department", "correct": false},
+            {"text": "Sorts all rows by salary only and ignores department", "correct": false},
+            {"text": "Sorts by department A to Z, and within each department puts the highest salary first", "correct": true},
+            {"text": "Applies DESC to both columns", "correct": false}
+        ],
+        "hints": ["The first column is the main sort, and later columns break ties."],
+        "solution": {
+            "explanation_md": "Columns are applied from left to right. The rows are sorted by department in ascending order first. Rows with the same department are then ordered by salary from highest to lowest. Salary is not the main key here. Department is not ignored. DESC applies only to the column that it follows, not to both."
+        },
+        "tags": ["order-by", "multi-column"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-order-by",
+        "question_type": "mcq",
+        "title": "Why a top-N query needs ORDER BY",
+        "body_md": "You write a query to return the 3 highest-paid employees using a row limit (such as LIMIT 3) but you forget ORDER BY. What is the most accurate outcome?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "You always get the 3 highest salaries anyway", "correct": false},
+            {"text": "You get 3 rows, but which 3 is not guaranteed", "correct": true},
+            {"text": "The query always fails with a syntax error", "correct": false},
+            {"text": "You get the 3 oldest rows by insertion time", "correct": false}
+        ],
+        "hints": ["Without sorting, SQL does not promise any row order."],
+        "solution": {
+            "explanation_md": "A row limit only cuts the result after it is produced. Without ORDER BY, SQL gives no guarantee about the order, so any 3 rows may come back and they may change between runs. The query does not fail. It does not reliably return the highest salaries. It also does not reliably return the oldest rows, because there is no promised insertion order."
+        },
+        "tags": ["order-by", "top-n"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-order-by",
+        "question_type": "short_answer",
+        "title": "NULL values and sorting",
+        "body_md": "How do NULL values behave in an ORDER BY, and how can you control where they appear?",
+        "difficulty": "medium",
+        "estimated_minutes": 4,
+        "hints": ["The position of NULL is not the same in every database."],
+        "solution": {
+            "explanation_md": "SQL databases treat NULL as either the smallest or the largest value when sorting, and this differs between systems. So in an ascending sort, NULLs may appear first in one database and last in another. Some databases, such as PostgreSQL and Oracle, let you write NULLS FIRST or NULLS LAST to control it. In systems without that option, you can add a helper expression to the ORDER BY, such as a CASE that puts NULL rows in a separate group. A careful answer says you should check how your database behaves instead of assuming."
+        },
+        "tags": ["order-by", "null"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-where-vs-having",
+        "question_type": "mcq",
+        "title": "When each clause runs",
+        "body_md": "Which statement about WHERE and HAVING is correct?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "WHERE filters groups and HAVING filters rows", "correct": false},
+            {"text": "WHERE filters rows before grouping, and HAVING filters groups after aggregation", "correct": true},
+            {"text": "Both run after the ORDER BY clause", "correct": false},
+            {"text": "HAVING can only be used without GROUP BY", "correct": false}
+        ],
+        "hints": ["Think about which one runs before GROUP BY."],
+        "solution": {
+            "explanation_md": "WHERE is applied to individual rows before GROUP BY. HAVING is applied after grouping, so it can test aggregate results. The first option swaps the two roles. ORDER BY runs after both clauses, not before. HAVING is normally used with GROUP BY, not only without it."
+        },
+        "tags": ["where", "having"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-where-vs-having",
+        "question_type": "mcq",
+        "title": "Which query is valid",
+        "body_md": "Which query correctly lists departments that have more than 5 employees?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "SELECT department FROM employees WHERE COUNT(*) > 5 GROUP BY department;", "correct": false},
+            {"text": "SELECT department FROM employees GROUP BY department HAVING COUNT(*) > 5;", "correct": true},
+            {"text": "SELECT department FROM employees HAVING department > 5;", "correct": false},
+            {"text": "SELECT department FROM employees GROUP BY department WHERE COUNT(*) > 5;", "correct": false}
+        ],
+        "hints": ["An aggregate such as COUNT cannot appear in WHERE."],
+        "solution": {
+            "explanation_md": "The condition is on a group aggregate, COUNT(*), so it belongs in HAVING after GROUP BY. The first option puts an aggregate in WHERE, which is not allowed because WHERE runs before groups exist. The third option compares the department column to 5, which is not the count. The last option places WHERE after GROUP BY, which is invalid clause order."
+        },
+        "tags": ["having", "group-by"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-where-vs-having",
+        "question_type": "mcq",
+        "title": "Order of query processing",
+        "body_md": "Which order shows the logical processing of these clauses correctly?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "WHERE, FROM, GROUP BY, HAVING", "correct": false},
+            {"text": "GROUP BY, WHERE, HAVING, FROM", "correct": false},
+            {"text": "FROM, GROUP BY, WHERE, HAVING", "correct": false},
+            {"text": "FROM, WHERE, GROUP BY, HAVING", "correct": true}
+        ],
+        "hints": ["Rows are chosen first, then grouped, then the groups are filtered."],
+        "solution": {
+            "explanation_md": "The logical order is FROM to find the data, WHERE to filter rows, GROUP BY to form groups, then HAVING to filter the groups. Starting with WHERE before FROM makes no sense because there would be no table yet. Placing GROUP BY before WHERE would group rows that you meant to remove. Placing GROUP BY before WHERE in option three also breaks the real order."
+        },
+        "tags": ["execution-order", "where", "having"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-where-vs-having",
+        "question_type": "short_answer",
+        "title": "Choosing between WHERE and HAVING",
+        "body_md": "A query must show departments with an average salary above 50000, but only counting employees hired after 2020. Explain which condition goes in WHERE, which in HAVING, and why.",
+        "difficulty": "hard",
+        "estimated_minutes": 5,
+        "hints": ["One condition is about single rows and the other is about a group result."],
+        "solution": {
+            "explanation_md": "The hire-date condition applies to individual employees, so it goes in WHERE. It removes older employees before any grouping happens, so they are not part of the average. The average salary condition depends on an aggregate, AVG(salary), which only exists after grouping, so it goes in HAVING. The query is: filter rows with WHERE hire_date > '2020-12-31', group with GROUP BY department, then keep groups with HAVING AVG(salary) > 50000. Putting row conditions in WHERE is also usually cleaner and can reduce the work done before grouping."
+        },
+        "tags": ["where", "having", "aggregates"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-missing-records-pattern",
+        "question_type": "mcq",
+        "title": "Customers with no orders",
+        "body_md": "Which pattern finds customers who have never placed an order?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "INNER JOIN customers to orders", "correct": false},
+            {"text": "LEFT JOIN customers to orders, then keep rows where the order key IS NULL", "correct": true},
+            {"text": "CROSS JOIN customers to orders", "correct": false},
+            {"text": "UNION customers with orders", "correct": false}
+        ],
+        "hints": ["You need to keep customers even when no order matches."],
+        "solution": {
+            "explanation_md": "A LEFT JOIN keeps every customer, and when there is no matching order the order columns are NULL. Filtering for a NULL order key then leaves only customers with no orders. An INNER JOIN returns only customers who do have orders. A CROSS JOIN pairs everything with everything and does not test for a match. UNION stacks two result sets and does not find missing rows."
+        },
+        "tags": ["anti-join", "left-join"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-missing-records-pattern",
+        "question_type": "mcq",
+        "title": "The risk in NOT IN",
+        "body_md": "Why is `NOT IN (subquery)` considered risky for finding unmatched records?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "If the subquery returns a NULL, the condition can return no rows at all", "correct": true},
+            {"text": "It always returns duplicate rows", "correct": false},
+            {"text": "It cannot be used with numeric columns", "correct": false},
+            {"text": "It always runs faster than every other pattern", "correct": false}
+        ],
+        "hints": ["Think about what x <> NULL evaluates to."],
+        "solution": {
+            "explanation_md": "NOT IN expands into a series of not-equal checks. A NULL in the list makes one of those checks UNKNOWN, so the whole condition cannot be TRUE and rows you expected may disappear. It does not always create duplicates. It works with numeric columns. Speed depends on the database and the data, and it is not always the fastest option."
+        },
+        "tags": ["anti-join", "not-in", "null"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-missing-records-pattern",
+        "question_type": "mcq",
+        "title": "Where to test for NULL",
+        "body_md": "In `FROM customers c LEFT JOIN orders o ON o.customer_id = c.customer_id`, which WHERE condition correctly keeps only customers who have no orders?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "WHERE c.customer_id IS NULL", "correct": false},
+            {"text": "WHERE c.customer_id IS NOT NULL", "correct": false},
+            {"text": "WHERE o.customer_id IS NULL", "correct": true},
+            {"text": "WHERE o.customer_id IS NOT NULL", "correct": false}
+        ],
+        "hints": ["The NULL appears on the side that failed to match."],
+        "solution": {
+            "explanation_md": "When a customer has no order, the columns from the orders alias o are NULL, so testing o.customer_id IS NULL isolates exactly those customers. Testing c.customer_id IS NULL checks the left side, which is never NULL for real customers, so it returns nothing. Testing for IS NOT NULL on either side keeps customers who do have a match, which is the opposite of the goal."
+        },
+        "tags": ["anti-join", "left-join"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-missing-records-pattern",
+        "question_type": "short_answer",
+        "title": "Three anti-join patterns",
+        "body_md": "Name three ways to find rows in table A that have no match in table B, and state which one you would avoid if the key column in B can contain NULL.",
+        "difficulty": "medium",
+        "estimated_minutes": 4,
+        "hints": ["One uses a join, one uses a correlated subquery, and one uses a list check."],
+        "solution": {
+            "explanation_md": "The three common patterns are: LEFT JOIN from A to B with a WHERE filter that checks B's key IS NULL; NOT EXISTS with a correlated subquery that looks for a matching row in B; and NOT IN with a subquery on B's key. If B's key can contain NULL, avoid NOT IN, because a single NULL can make the condition UNKNOWN for every row and return nothing. NOT EXISTS and LEFT JOIN with IS NULL handle NULL safely, so they are usually the better choices."
+        },
+        "tags": ["anti-join", "not-exists"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-vs-nosql",
+        "question_type": "mcq",
+        "title": "Schema in SQL databases",
+        "body_md": "Which statement best describes the schema of a typical relational (SQL) database?",
+        "difficulty": "easy",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "Each row can have completely different columns", "correct": false},
+            {"text": "The table structure is defined in advance and rows follow it", "correct": true},
+            {"text": "There is no structure at all", "correct": false},
+            {"text": "Data is stored only as key-value pairs", "correct": false}
+        ],
+        "hints": ["Relational databases ask you to design the tables first."],
+        "solution": {
+            "explanation_md": "In a relational database you define tables and columns first, and every row follows that structure. Rows with completely different columns are more typical of flexible document stores. Saying there is no structure is wrong for SQL. Key-value storage describes one type of NoSQL database, not the relational model."
+        },
+        "tags": ["sql", "nosql", "schema"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-vs-nosql",
+        "question_type": "mcq",
+        "title": "NoSQL is a family",
+        "body_md": "Which statement about NoSQL databases is most accurate?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "NoSQL means one single type of database with the same design", "correct": false},
+            {"text": "NoSQL databases never support any form of transaction", "correct": false},
+            {"text": "NoSQL covers several types, such as document, key-value, wide-column and graph", "correct": true},
+            {"text": "NoSQL databases cannot store structured data", "correct": false}
+        ],
+        "hints": ["The term covers many designs, not just one."],
+        "solution": {
+            "explanation_md": "NoSQL is a broad label for several kinds of databases, including document, key-value, wide-column and graph stores. It is not a single design. Some NoSQL systems do support transactions, so saying they never do is wrong. NoSQL databases can store structured data too; they just do not require a fixed table schema."
+        },
+        "tags": ["nosql", "types"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-vs-nosql",
+        "question_type": "mcq",
+        "title": "Choosing a database for banking records",
+        "body_md": "A system stores account balances and money transfers. Data must stay strictly correct, and relationships between tables are clear. Which choice is generally the best fit?",
+        "difficulty": "medium",
+        "estimated_minutes": 2,
+        "options": [
+            {"text": "A relational SQL database with ACID transactions", "correct": true},
+            {"text": "A cache that holds data only in memory", "correct": false},
+            {"text": "A plain text log file that nobody queries", "correct": false},
+            {"text": "Any database, because the choice has no effect on correctness", "correct": false}
+        ],
+        "hints": ["Think about strong consistency and clear relationships."],
+        "solution": {
+            "explanation_md": "Structured data with clear relationships and strict correctness needs suits a relational database, because ACID transactions help keep balances consistent during transfers. An in-memory cache alone can lose data and is not meant as the main record. A plain log file cannot be queried or protected well. The claim that the choice has no effect is wrong, since consistency guarantees differ between systems."
+        },
+        "tags": ["sql", "use-cases", "acid"]
+    },
+    {
+        "kind": "question",
+        "topic_slug": "sql-vs-nosql",
+        "question_type": "short_answer",
+        "title": "Choosing between SQL and NoSQL",
+        "body_md": "A friend asks, \"Is NoSQL better than SQL?\" Give a balanced answer that mentions schema, scaling, consistency and one use case for each.",
+        "difficulty": "medium",
+        "estimated_minutes": 5,
+        "hints": ["Avoid saying one is always better; talk about trade-offs."],
+        "solution": {
+            "explanation_md": "Neither is always better; the choice depends on the problem. SQL databases use a fixed schema, tables and joins, and usually offer strong consistency with ACID transactions. They suit data with clear relationships, such as banking or inventory. Many NoSQL databases offer a flexible schema and are designed to spread data across many servers, which can help with very large or fast-changing data, such as activity feeds or caching. Some NoSQL systems relax consistency in return for speed or availability. SQL databases can scale too, but it is often more complex. A good answer picks based on data shape, query needs, consistency requirements and scale."
+        },
+        "tags": ["sql", "nosql", "trade-offs"]
+    }
+]

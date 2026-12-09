@@ -13,7 +13,11 @@ export type MatchedTopic = {
   match_type: string;
   score: number;
 };
-export type TermResult = { term: string; matches: MatchedTopic[] };
+export type TermResult = {
+  term: string;
+  matches: MatchedTopic[];
+  subject?: { name: string; topics: number };
+};
 export type QueryState = {
   error?: string;
   queryId?: string;
@@ -21,6 +25,8 @@ export type QueryState = {
   results?: TermResult[];
   gaps?: string[];
 };
+
+const norm = (s: string) => s.toLowerCase().trim();
 
 export async function runQuery(
   _prev: QueryState,
@@ -74,7 +80,7 @@ export async function runQuery(
       );
     }
 
-        const searchTerms = [
+    const searchTerms = [
       ...new Set([...extracted.terms, ...extracted.rounds, ...Object.keys(extracted.emphasis)]),
     ];
 
@@ -84,6 +90,35 @@ export async function runQuery(
       p_include_drafts: includeDrafts,
     });
     if (matchError) return await fail(`Matching failed: ${matchError.message}`);
+
+    // which terms are really whole subjects ("dsa", "hr", "dbms-sql", "oops"...)?
+    const [{ data: subs }, { data: subAliases }] = await Promise.all([
+      admin.from("subjects").select("id, slug, name"),
+      admin.from("subject_aliases").select("alias_norm, subject_id"),
+    ]);
+    const subjectById = new Map((subs ?? []).map((s) => [s.id as string, s]));
+    const termToSubject = new Map<string, string>();
+    for (const s of subs ?? []) {
+      termToSubject.set(s.slug as string, s.id as string);
+      termToSubject.set((s.slug as string).replace(/-/g, " "), s.id as string);
+      termToSubject.set(norm(s.name as string), s.id as string);
+    }
+    for (const a of subAliases ?? []) {
+      termToSubject.set(a.alias_norm as string, a.subject_id as string);
+    }
+
+    const topicCounts = new Map<string, number>();
+    const countFor = async (subjectId: string) => {
+      if (topicCounts.has(subjectId)) return topicCounts.get(subjectId)!;
+      let q = admin
+        .from("topics")
+        .select("id", { count: "exact", head: true })
+        .eq("subject_id", subjectId);
+      if (!includeDrafts) q = q.eq("status", "published");
+      const { count } = await q;
+      topicCounts.set(subjectId, count ?? 0);
+      return count ?? 0;
+    };
 
     const byTerm = new Map<string, MatchedTopic[]>();
     for (const m of matches ?? []) {
@@ -100,11 +135,22 @@ export async function runQuery(
       byTerm.set(m.term, list);
     }
 
-    const results: TermResult[] = [...byTerm.entries()].map(([term, ms]) => ({
-      term,
-      matches: ms,
-    }));
-    const gaps = results.filter((r) => r.matches.length === 0).map((r) => r.term);
+    const results: TermResult[] = [];
+    for (const [term, ms] of byTerm.entries()) {
+      const sid = termToSubject.get(norm(term));
+      const subj = sid ? subjectById.get(sid) : undefined;
+      let subject: TermResult["subject"];
+      if (subj) {
+        const topics = await countFor(sid!);
+        if (topics > 0) subject = { name: subj.name as string, topics };
+      }
+      results.push({ term, matches: ms, subject });
+    }
+
+    // a term is only a gap if it has no topic matches AND is not a whole subject
+    const gaps = results
+      .filter((r) => r.matches.length === 0 && !r.subject)
+      .map((r) => r.term);
 
     for (const g of gaps) {
       await admin.rpc("log_content_gap", { p_term: g });

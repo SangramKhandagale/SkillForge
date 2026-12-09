@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "sql-nth-highest-salary",
+    "question_type": "mcq",
+    "title": "Offset for the 3rd highest",
+    "body_md": "You sort the distinct salaries from highest to lowest and use LIMIT 1 OFFSET k to get the 3rd highest salary. What value of k is correct?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "3", "correct": false},
+      {"text": "1", "correct": false},
+      {"text": "2", "correct": true},
+      {"text": "0", "correct": false}
+    ],
+    "hints": ["OFFSET tells the database how many rows to skip before returning one."],
+    "solution": {
+      "explanation_md": "To reach the 3rd highest value you must skip the first two, so the offset is N - 1 = 2. An offset of 3 would return the 4th highest. An offset of 1 returns the 2nd highest. An offset of 0 returns the highest value."
+    },
+    "tags": ["limit-offset", "nth-highest"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-nth-highest-salary",
+    "question_type": "mcq",
+    "title": "Choosing the right ranking function",
+    "body_md": "Salaries in a table are 100, 90, 90 and 80. You want the 3rd highest distinct salary using a window function. Which function gives rank 3 to the value 80?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "RANK()", "correct": false},
+      {"text": "ROW_NUMBER()", "correct": false},
+      {"text": "NTILE(3)", "correct": false},
+      {"text": "DENSE_RANK()", "correct": true}
+    ],
+    "hints": ["Write out the ranks each function gives to 100, 90, 90 and 80."],
+    "solution": {
+      "explanation_md": "DENSE_RANK gives the ranks 1, 2, 2, 3, so 80 gets rank 3. RANK gives 1, 2, 2, 4 because it leaves a gap after the tie, so 80 would get rank 4. ROW_NUMBER gives 1, 2, 3, 4 because it numbers every row separately, so 80 would be 4th. NTILE(3) splits rows into three buckets and is not a ranking of distinct values."
+    },
+    "tags": ["dense-rank", "window-functions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-nth-highest-salary",
+    "question_type": "mcq",
+    "title": "Second highest with a subquery",
+    "body_md": "Which query returns the 2nd highest distinct salary from the employees table, assuming at least two distinct salaries exist?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees)", "correct": true},
+      {"text": "SELECT MIN(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees)", "correct": false},
+      {"text": "SELECT MAX(salary) FROM employees WHERE salary > (SELECT MAX(salary) FROM employees)", "correct": false},
+      {"text": "SELECT salary FROM employees ORDER BY salary LIMIT 1 OFFSET 1", "correct": false}
+    ],
+    "hints": ["First find the top value, then find the largest value below it."],
+    "solution": {
+      "explanation_md": "The inner query finds the overall maximum. The outer query takes the maximum among salaries strictly smaller than that, which is the 2nd highest distinct value. Using MIN would return the lowest salary below the maximum, not the second highest. Using > the maximum matches nothing and returns NULL. The last option sorts in ascending order, so it returns the 2nd lowest salary, and it also lacks DISTINCT."
+    },
+    "tags": ["subquery", "nth-highest"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-nth-highest-salary",
+    "question_type": "short_answer",
+    "title": "Handling ties and missing results",
+    "body_md": "When asked for the Nth highest salary, explain how ties affect the answer and what should happen if the table has fewer than N distinct salaries.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Decide whether duplicates count as one value or several."],
+    "solution": {
+      "explanation_md": "Usually the Nth highest means the Nth highest distinct value, so equal salaries count as one rank. With salaries 100, 90, 90 and 80, the 3rd highest is 80. To get this, use DISTINCT with LIMIT and OFFSET, or use DENSE_RANK, which does not skip ranks after ties. Using ROW_NUMBER or RANK would treat tied rows differently and can give a wrong answer. If fewer than N distinct salaries exist, the query returns no row, which many applications treat as NULL. You should decide this behaviour in advance, for example by returning NULL explicitly or reporting that the rank does not exist."
+    },
+    "tags": ["ties", "edge-cases"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-window-over-partition-by",
+    "question_type": "mcq",
+    "title": "Rows after a window function",
+    "body_md": "A table has 6 rows. A query runs AVG(salary) OVER (PARTITION BY dept) on all of them with no WHERE clause. How many rows does the result contain?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "One row per department", "correct": false},
+      {"text": "6", "correct": true},
+      {"text": "1", "correct": false},
+      {"text": "It depends on how many departments have more than one employee", "correct": false}
+    ],
+    "hints": ["Window functions do not collapse rows."],
+    "solution": {
+      "explanation_md": "A window function adds a calculated value to every row and keeps all rows, so the result has 6 rows. One row per department is what GROUP BY would give. One row total would happen with a plain aggregate and no grouping. The count of departments with several employees has no effect on the row count."
+    },
+    "tags": ["window-functions", "partition-by"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-window-over-partition-by",
+    "question_type": "mcq",
+    "title": "Filtering on a window result",
+    "body_md": "You compute RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk and want only rows where rnk = 1. Which approach works in standard SQL?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Put rnk = 1 in the WHERE clause of the same query", "correct": false},
+      {"text": "Put rnk = 1 in the GROUP BY clause", "correct": false},
+      {"text": "Put the query in a subquery or CTE and filter rnk = 1 in the outer query", "correct": true},
+      {"text": "Add rnk = 1 inside the OVER clause", "correct": false}
+    ],
+    "hints": ["WHERE is processed before window functions are calculated."],
+    "solution": {
+      "explanation_md": "Window functions are evaluated after WHERE, GROUP BY and HAVING, so the rank does not exist yet when WHERE runs. Wrapping the query in a subquery or CTE makes rnk an ordinary column that the outer query can filter. GROUP BY cannot filter on a window result. The OVER clause only defines the window, so it cannot hold a filter condition."
+    },
+    "tags": ["window-functions", "filtering"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-window-over-partition-by",
+    "question_type": "mcq",
+    "title": "Role of PARTITION BY",
+    "body_md": "In SUM(amount) OVER (PARTITION BY customer_id), what does PARTITION BY customer_id do?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It merges rows so each customer appears once", "correct": false},
+      {"text": "It sorts the final result by customer_id", "correct": false},
+      {"text": "It removes customers with a single row", "correct": false},
+      {"text": "It calculates the sum separately for each customer while keeping all rows", "correct": true}
+    ],
+    "hints": ["Think of it as splitting rows into groups just for the calculation."],
+    "solution": {
+      "explanation_md": "PARTITION BY divides the rows into groups, and the function is calculated inside each group. Every original row remains, each showing its customer's total. Merging rows is what GROUP BY does. Sorting the final output needs an ordinary ORDER BY at the end of the query. Nothing in PARTITION BY removes customers with a single row."
+    },
+    "tags": ["partition-by", "sum"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-window-over-partition-by",
+    "question_type": "short_answer",
+    "title": "GROUP BY versus window functions",
+    "body_md": "Explain the difference between GROUP BY and a window function with PARTITION BY. Give one situation where a window function is the better choice.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Compare the number of rows each approach returns."],
+    "solution": {
+      "explanation_md": "GROUP BY collapses rows, returning one row per group, and the other columns must be grouped or aggregated. A window function with PARTITION BY calculates a value across each group but keeps every original row. A window function is better when you need detail and a group summary together. For example, you may want each employee's salary next to the average salary of their department, or each employee's rank within their department. With GROUP BY you would need a join back to the original table to get both. Window functions also support running totals when ORDER BY is used inside OVER."
+    },
+    "tags": ["group-by", "window-functions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-what-is-sql",
+    "question_type": "mcq",
+    "title": "Meaning of declarative",
+    "body_md": "SQL is often called a declarative language. What does this mean?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "You describe the result you want, and the database decides how to get it", "correct": true},
+      {"text": "You must write loops that visit each row in order", "correct": false},
+      {"text": "You must choose the index that the database will use", "correct": false},
+      {"text": "It can only be used to declare variables", "correct": false}
+    ],
+    "hints": ["Think 'what' versus 'how'."],
+    "solution": {
+      "explanation_md": "In a declarative language you state what you want, and the database's optimizer chooses the plan to produce it. Writing row-by-row loops is the procedural style. You normally do not pick the index in a query, because the optimizer decides. The last option is a made-up meaning of the word."
+    },
+    "tags": ["sql", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-what-is-sql",
+    "question_type": "mcq",
+    "title": "SQL versus RDBMS",
+    "body_md": "Which statement correctly separates SQL from an RDBMS?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "SQL is the software that stores data, and an RDBMS is the language", "correct": false},
+      {"text": "SQL is a language, and an RDBMS is the software that stores data and runs SQL", "correct": true},
+      {"text": "They mean exactly the same thing", "correct": false},
+      {"text": "SQL is a type of table inside an RDBMS", "correct": false}
+    ],
+    "hints": ["MySQL, PostgreSQL and SQLite are examples of one of these."],
+    "solution": {
+      "explanation_md": "SQL is the language used to talk to a relational database. An RDBMS such as PostgreSQL or MySQL is the software that stores the data, executes SQL, enforces constraints and manages users. The first option reverses the two ideas. They are not the same thing. SQL is not a kind of table."
+    },
+    "tags": ["rdbms", "sql"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-what-is-sql",
+    "question_type": "mcq",
+    "title": "DDL or DML",
+    "body_md": "Which pair of commands contains one DDL command and one DML command?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "INSERT and UPDATE", "correct": false},
+      {"text": "CREATE and ALTER", "correct": false},
+      {"text": "DELETE and INSERT", "correct": false},
+      {"text": "CREATE and DELETE", "correct": true}
+    ],
+    "hints": ["DDL changes structure; DML changes the data inside tables."],
+    "solution": {
+      "explanation_md": "CREATE defines a structure, so it is DDL. DELETE removes rows, so it is DML. INSERT and UPDATE are both DML. CREATE and ALTER are both DDL. DELETE and INSERT are both DML. Only the CREATE and DELETE pair mixes one of each."
+    },
+    "tags": ["ddl", "dml"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-what-is-sql",
+    "question_type": "short_answer",
+    "title": "How a client talks to a database",
+    "body_md": "Describe in your own words what happens when an application sends a SQL query to a relational database, and name two things an RDBMS does besides running queries.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think of the path: client, server, plan, result."],
+    "solution": {
+      "explanation_md": "The client, such as an application using a driver or a command-line tool, sends the SQL text to the database server. The server checks the syntax and permissions, creates an execution plan, runs it against the stored data, and sends the result back to the client. Besides running queries, an RDBMS stores data safely on disk, enforces constraints such as primary keys and NOT NULL, manages many users at once, controls access with permissions, and supports transactions so groups of changes succeed or fail together."
+    },
+    "tags": ["rdbms", "client-server"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-insert",
+    "question_type": "mcq",
+    "title": "Why list the columns",
+    "body_md": "Why is it good practice to write the column list in an INSERT statement, such as INSERT INTO students (id, name) VALUES (...)?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Because INSERT does not work without it", "correct": false},
+      {"text": "It makes the insert run faster on every database", "correct": false},
+      {"text": "It keeps the statement correct if columns are later added or reordered", "correct": true},
+      {"text": "It lets you insert duplicate primary keys", "correct": false}
+    ],
+    "hints": ["Think about what happens when the table design changes later."],
+    "solution": {
+      "explanation_md": "With an explicit column list, each value is matched to a named column, so the statement keeps working if someone adds a column later. INSERT can work without a list, but then values must match the table's column order exactly, so that is not the reason. There is no guaranteed speed gain. A column list has no effect on constraints, so duplicate primary keys are still rejected."
+    },
+    "tags": ["insert", "best-practice"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-insert",
+    "question_type": "mcq",
+    "title": "Rows added by INSERT SELECT",
+    "body_md": "The students table has 5 rows, and 3 of them have marks above 80. You run INSERT INTO top_students (id, name) SELECT id, name FROM students WHERE marks > 80; into an empty top_students table. How many rows does top_students have afterwards?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "5", "correct": false},
+      {"text": "0", "correct": false},
+      {"text": "2", "correct": false},
+      {"text": "3", "correct": true}
+    ],
+    "hints": ["Only rows returned by the SELECT are inserted."],
+    "solution": {
+      "explanation_md": "The SELECT returns the 3 rows that satisfy marks > 80, and each one is inserted, so the table ends with 3 rows. The count 5 ignores the WHERE filter. The count 0 would be wrong because matching rows exist. The count 2 does not match the data given."
+    },
+    "tags": ["insert-select", "dml"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-insert",
+    "question_type": "mcq",
+    "title": "Insert that breaks a constraint",
+    "body_md": "A table has a NOT NULL column named name with no default value. You insert a row and leave out the name column. What is the most likely outcome?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The row is inserted with an empty string in name", "correct": false},
+      {"text": "The row is inserted and name is set to NULL", "correct": false},
+      {"text": "The insert fails with a constraint error", "correct": true},
+      {"text": "The database silently skips the row", "correct": false}
+    ],
+    "hints": ["A skipped column uses its default, or NULL if there is no default."],
+    "solution": {
+      "explanation_md": "A skipped column gets its default value, or NULL if none exists. NOT NULL forbids NULL and there is no default, so the insert fails with an error. The database does not invent an empty string. It cannot insert NULL here because of the constraint. It also does not silently skip the row, because it reports the failure."
+    },
+    "tags": ["insert", "constraints"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-insert",
+    "question_type": "short_answer",
+    "title": "Three ways to insert data",
+    "body_md": "Describe three ways to add rows to a table using INSERT, and mention one reason an insert might fail.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about VALUES with one row, VALUES with many rows, and a SELECT."],
+    "solution": {
+      "explanation_md": "First, insert a single row by listing columns and one set of values. Second, insert several rows in one statement by listing multiple value sets separated by commas, which is shorter than many separate statements. Third, use INSERT ... SELECT, where the rows returned by a query are inserted, which is useful for copying or archiving data. An insert can fail if it breaks a rule, for example a duplicate primary key, a NULL in a NOT NULL column, a foreign key value that does not exist in the parent table, or a value of the wrong type. Writing the column list explicitly makes statements safer."
+    },
+    "tags": ["insert", "dml"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-index-basics",
+    "question_type": "mcq",
+    "title": "Main benefit of an index",
+    "body_md": "What is the main benefit of adding an index on a column?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It lets the database find matching rows without scanning the whole table", "correct": true},
+      {"text": "It reduces the storage used by the table", "correct": false},
+      {"text": "It speeds up every INSERT statement", "correct": false},
+      {"text": "It removes the need for primary keys", "correct": false}
+    ],
+    "hints": ["Think of the index at the back of a book."],
+    "solution": {
+      "explanation_md": "An index helps the database jump to matching rows instead of reading the whole table. It does not reduce storage, because it uses extra space. It does not speed up inserts, since each insert must also update the index, so inserts usually get slower. It does not replace primary keys, which enforce uniqueness and identity."
+    },
+    "tags": ["index", "performance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-index-basics",
+    "question_type": "mcq",
+    "title": "Cost of too many indexes",
+    "body_md": "A table receives thousands of inserts and updates every minute and is rarely read. A developer adds indexes on every column. What is the most likely effect?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Writes become slower and storage use increases", "correct": true},
+      {"text": "Writes become faster because data is organized", "correct": false},
+      {"text": "Nothing changes, because indexes only matter for reads", "correct": false},
+      {"text": "The table can no longer be queried", "correct": false}
+    ],
+    "hints": ["Every write must also keep each index up to date."],
+    "solution": {
+      "explanation_md": "Each insert, update or delete must also update every affected index, so writes slow down, and the indexes consume extra disk space. Since this table is rarely read, the benefits are small while the costs are large. Writes do not become faster. Saying nothing changes ignores the write cost. The table can still be queried normally."
+    },
+    "tags": ["index", "trade-offs"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-index-basics",
+    "question_type": "mcq",
+    "title": "Where an index helps most",
+    "body_md": "Which column is the best candidate for a new index on a large orders table that is searched often?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A column that is never used in WHERE, JOIN or ORDER BY", "correct": false},
+      {"text": "A column that is frequently used in WHERE filters and has many different values", "correct": true},
+      {"text": "A column that is NULL in almost every row", "correct": false},
+      {"text": "A column that has only two possible values and is never filtered", "correct": false}
+    ],
+    "hints": ["An index helps when it narrows the search a lot."],
+    "solution": {
+      "explanation_md": "A column used often in filters with many distinct values is selective, so an index narrows the search to few rows. A column never used in queries gains nothing and only adds write cost. A column that is almost always NULL offers little to search. A column with just two values that is never filtered would add cost with no benefit."
+    },
+    "tags": ["index", "selectivity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-index-basics",
+    "question_type": "short_answer",
+    "title": "Index trade-off explained",
+    "body_md": "Explain how an index speeds up a query and what it costs. State when you would choose not to add one.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Compare a full table scan with an indexed lookup."],
+    "solution": {
+      "explanation_md": "Without an index, the database may have to scan every row to find matches. An index keeps values in a sorted structure, often a B-tree, so the database can jump to matching rows quickly, which also helps range searches and sorting. The costs are extra disk space and slower writes, because every insert, update or delete must also update the index. I would avoid adding an index on a very small table, on a column that is rarely searched, or on a table with heavy writes and few reads. Choosing indexes means balancing read speed against write cost."
+    },
+    "tags": ["index", "performance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-views",
+    "question_type": "mcq",
+    "title": "What a regular view stores",
+    "body_md": "What does a regular (non-materialized) view store?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A permanent copy of the data from the base tables", "correct": false},
+      {"text": "Only the indexes of the base tables", "correct": false},
+      {"text": "The definition of a saved query, which runs when the view is used", "correct": true},
+      {"text": "A backup of the database", "correct": false}
+    ],
+    "hints": ["A view is sometimes called a virtual table."],
+    "solution": {
+      "explanation_md": "A regular view stores a query definition. Each time you select from it, the database runs that query on the current data of the base tables. It does not keep its own copy of the data, which is what a materialized view does. It does not store indexes or act as a backup."
+    },
+    "tags": ["views", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-views",
+    "question_type": "mcq",
+    "title": "Using a view for security",
+    "body_md": "An administrator wants a user to see only the id and name columns of a students table, and not the marks column. Which is the most suitable approach?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Rename the marks column", "correct": false},
+      {"text": "Create a view with only id and name, and give the user access to the view instead of the table", "correct": true},
+      {"text": "Add an index on the marks column", "correct": false},
+      {"text": "Give the user access to the full table and ask them not to select marks", "correct": false}
+    ],
+    "hints": ["Think about hiding columns behind a saved query."],
+    "solution": {
+      "explanation_md": "A view that selects only id and name exposes just those columns. Granting access to the view and not to the base table limits what the user can see. Renaming a column does not hide it. An index only affects speed and has nothing to do with access. Asking the user to avoid a column is not a security control."
+    },
+    "tags": ["views", "security"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-views",
+    "question_type": "mcq",
+    "title": "Views that usually cannot be updated",
+    "body_md": "Which view is most likely to be non-updatable, meaning you cannot directly run INSERT, UPDATE or DELETE through it?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "A view selecting a few columns from one table with a simple WHERE filter", "correct": false},
+      {"text": "A view that selects all columns from one table", "correct": false},
+      {"text": "A view that selects department and AVG(salary) with GROUP BY department", "correct": true},
+      {"text": "A view that selects id and name from one table", "correct": false}
+    ],
+    "hints": ["Ask whether each view row maps to exactly one base table row."],
+    "solution": {
+      "explanation_md": "A view with GROUP BY and an aggregate returns summary rows, and one summary row does not map to a single base row, so the database cannot tell which rows to change. The other options are simple single-table views, which are usually updatable. Exact rules differ between databases, but aggregates, DISTINCT, GROUP BY and many joins typically make a view non-updatable."
+    },
+    "tags": ["views", "updatability"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-views",
+    "question_type": "short_answer",
+    "title": "Benefits of using views",
+    "body_md": "Give three benefits of using views in a database, and explain one common misunderstanding about them.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about simplicity, access control and reuse."],
+    "solution": {
+      "explanation_md": "Views simplify work by hiding a long join or calculation behind a short name. They support security, because you can expose only selected columns or rows to a user. They also improve consistency, because shared logic lives in one place, and they provide abstraction, since applications can keep using the view even if the table design changes underneath. A common misunderstanding is that a regular view stores its own copy of the data. It does not; it runs the saved query on current data each time, so it is not automatically faster. Another is that every view can be updated, but complex views usually cannot."
+    },
+    "tags": ["views", "benefits"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-scalar-subquery",
+    "question_type": "mcq",
+    "title": "What makes a subquery scalar",
+    "body_md": "Which description fits a scalar subquery?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It returns exactly one column and at most one row", "correct": true},
+      {"text": "It always returns every row of a table", "correct": false},
+      {"text": "It must be written in the FROM clause", "correct": false},
+      {"text": "It can only contain COUNT", "correct": false}
+    ],
+    "hints": ["Scalar means a single value."],
+    "solution": {
+      "explanation_md": "A scalar subquery produces a single value, which means one column and at most one row. Returning every row of a table would be a table result, not a single value. A subquery in FROM is a derived table, which is a different use. A scalar subquery is not limited to COUNT, because MAX, AVG or any query returning one value can work."
+    },
+    "tags": ["subquery", "scalar"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-scalar-subquery",
+    "question_type": "mcq",
+    "title": "Result of an above-average filter",
+    "body_md": "Employee salaries are 40, 50 and 90. What does this query return? SELECT salary FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "40 and 50", "correct": false},
+      {"text": "50 and 90", "correct": false},
+      {"text": "Only 90", "correct": true},
+      {"text": "All three salaries", "correct": false}
+    ],
+    "hints": ["Compute the average first: (40 + 50 + 90) / 3."],
+    "solution": {
+      "explanation_md": "The sum is 40 + 50 + 90 = 180, and 180 / 3 = 60, so the subquery returns 60. Only 90 is greater than 60. The salary 50 is below 60, so it is excluded, which rules out the second option. The first option lists the values below the average. Returning all three would mean the filter did nothing."
+    },
+    "tags": ["subquery", "average"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-scalar-subquery",
+    "question_type": "mcq",
+    "title": "Subquery returning many rows",
+    "body_md": "A query uses WHERE salary = (SELECT salary FROM employees WHERE dept = 'CS'), and three employees belong to dept CS. What is the most likely result?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The query returns rows matching the first CS salary only", "correct": false},
+      {"text": "The query returns NULL", "correct": false},
+      {"text": "An error, because the subquery returns more than one row where one value is needed", "correct": true},
+      {"text": "The query returns the average CS salary", "correct": false}
+    ],
+    "hints": ["The = operator expects one value on each side."],
+    "solution": {
+      "explanation_md": "The = operator needs a single value, but the subquery returns three rows, so most databases raise an error. Some systems might pick a row in unusual modes, but you should never rely on that. The result is not NULL, because rows exist. No averaging happens, because the query contains no AVG. To compare with several values you would use IN or an aggregate such as MAX."
+    },
+    "tags": ["subquery", "errors"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-scalar-subquery",
+    "question_type": "short_answer",
+    "title": "Scalar subquery in different clauses",
+    "body_md": "Explain where a scalar subquery can be used in a SQL statement, and describe what happens if it returns no rows.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think of SELECT, WHERE and HAVING, and of the NULL rule."],
+    "solution": {
+      "explanation_md": "A scalar subquery can appear wherever a single value is allowed. In WHERE, it can supply a value to compare with, such as the average salary. In SELECT, it can show a calculated value beside each row, such as the overall average. In HAVING, it can compare a group's aggregate with a single value. If the subquery returns no rows, its result is NULL, and a comparison with NULL is not true, so the outer condition matches nothing. If it returns more than one row, most databases raise an error. A correlated scalar subquery uses a column from the outer query and is evaluated in relation to each outer row."
+    },
+    "tags": ["subquery", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-inner-join",
+    "question_type": "mcq",
+    "title": "What INNER JOIN keeps",
+    "body_md": "Which rows does an INNER JOIN between two tables return?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "All rows from both tables, with NULL where there is no match", "correct": false},
+      {"text": "Rows where the ON condition is true in both tables", "correct": true},
+      {"text": "Only rows from the left table", "correct": false},
+      {"text": "Rows that do not match", "correct": false}
+    ],
+    "hints": ["Rows without a partner are dropped."],
+    "solution": {
+      "explanation_md": "An INNER JOIN keeps only the combinations of rows for which the ON condition is true. Returning all rows with NULLs for missing matches describes a FULL OUTER JOIN. Returning only left-table rows would not combine the tables. Returning non-matching rows is the opposite of what an inner join does."
+    },
+    "tags": ["inner-join", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-inner-join",
+    "question_type": "mcq",
+    "title": "Counting joined rows",
+    "body_md": "Table A has 3 rows with keys 1, 2 and 3. Table B has 4 rows with keys 1, 1, 2 and 4. An INNER JOIN matches A.key = B.key. How many rows does the result contain?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "2", "correct": false},
+      {"text": "4", "correct": false},
+      {"text": "3", "correct": true},
+      {"text": "7", "correct": false}
+    ],
+    "hints": ["Count matches for each key in A separately."],
+    "solution": {
+      "explanation_md": "Key 1 in A matches two rows in B, giving 2 result rows. Key 2 matches one row, giving 1. Key 3 has no match, so it adds nothing. Key 4 in B has no partner in A. The total is 2 + 1 = 3. The count 2 forgets the repeated key 1. The count 4 and the count 7 include unmatched or all rows, which an inner join does not return."
+    },
+    "tags": ["inner-join", "row-count"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-inner-join",
+    "question_type": "mcq",
+    "title": "NULL keys in a join",
+    "body_md": "A student row has dept_id = NULL. It is joined to departments with ON s.dept_id = d.id using an INNER JOIN. What happens to this student row?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It appears with the first department", "correct": false},
+      {"text": "It appears with NULL department columns", "correct": false},
+      {"text": "It appears once for every department", "correct": false},
+      {"text": "It is not in the result, because NULL does not equal any value", "correct": true}
+    ],
+    "hints": ["A comparison with NULL is never true."],
+    "solution": {
+      "explanation_md": "The condition NULL = d.id is not true for any department, so the student has no match and an inner join drops the row. Showing the row with NULL department columns happens with a LEFT JOIN, not an inner join. Matching the first department or every department would need a condition that is true, and none exists."
+    },
+    "tags": ["inner-join", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-inner-join",
+    "question_type": "short_answer",
+    "title": "Common join pitfalls",
+    "body_md": "Explain what can go wrong when joining two tables if the ON condition is missing or wrong, and how you would check your result.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about how many rows can appear."],
+    "solution": {
+      "explanation_md": "If the join condition is missing, many databases combine every row of one table with every row of the other, a cross join, so the result can become very large and meaningless. If the condition uses the wrong columns, rows are matched incorrectly and the data looks valid but is wrong. A one-to-many match also repeats rows, which can inflate counts and sums. To check the result, compare the row count with what you expect, inspect a few rows by hand, join on primary and foreign keys, qualify column names with aliases, and test with small sample data. Use an outer join if unmatched rows must appear."
+    },
+    "tags": ["inner-join", "debugging"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-create-table",
+    "question_type": "mcq",
+    "title": "Primary key and NULL",
+    "body_md": "Which statement about a PRIMARY KEY constraint is correct?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It identifies each row uniquely and cannot be NULL", "correct": true},
+      {"text": "It allows duplicate values if they are written carefully", "correct": false},
+      {"text": "It can be NULL in several rows", "correct": false},
+      {"text": "It is used only to sort rows", "correct": false}
+    ],
+    "hints": ["A primary key must tell rows apart."],
+    "solution": {
+      "explanation_md": "A primary key uniquely identifies each row, so values must be unique and cannot be NULL. Duplicate values are rejected, not allowed. NULLs are not permitted in a primary key column. A primary key is for identification and integrity, not for sorting, although it usually gets an index."
+    },
+    "tags": ["primary-key", "constraints"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-create-table",
+    "question_type": "mcq",
+    "title": "When a table-level constraint is needed",
+    "body_md": "You need a primary key made from two columns together, order_id and item_id. How must this be written in CREATE TABLE?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Write PRIMARY KEY inline on each of the two columns separately", "correct": false},
+      {"text": "Add PRIMARY KEY (order_id, item_id) as a table-level constraint", "correct": true},
+      {"text": "Use UNIQUE inline on one column and ignore the other", "correct": false},
+      {"text": "It is not possible to have a primary key on two columns", "correct": false}
+    ],
+    "hints": ["A rule involving several columns cannot sit inside a single column definition."],
+    "solution": {
+      "explanation_md": "A composite primary key covers several columns, so it is written at table level as PRIMARY KEY (order_id, item_id). Writing PRIMARY KEY inline on both columns would try to define two primary keys, which is not allowed because a table has only one. Making only one column unique does not define the combination. Composite primary keys are possible and common, for example in link tables."
+    },
+    "tags": ["composite-key", "create-table"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-create-table",
+    "question_type": "mcq",
+    "title": "Order of creating related tables",
+    "body_md": "Table students has a foreign key dept_id referencing departments(id). In what order should the tables normally be created?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "students first, then departments", "correct": false},
+      {"text": "Either order always works the same way", "correct": false},
+      {"text": "Neither can be created because of the dependency", "correct": false},
+      {"text": "departments first, then students", "correct": true}
+    ],
+    "hints": ["A foreign key points to a table that must already exist."],
+    "solution": {
+      "explanation_md": "The referenced table must exist when the foreign key is defined, so departments is created first and students afterwards. Creating students first usually fails, because the reference target is missing. The order matters, so saying either order works is wrong. The dependency does not prevent creation, since you simply create the parent table first."
+    },
+    "tags": ["foreign-key", "create-table"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-create-table",
+    "question_type": "short_answer",
+    "title": "Choosing constraints",
+    "body_md": "For a students table, explain how you would use PRIMARY KEY, NOT NULL, UNIQUE, CHECK and FOREIGN KEY, with a short reason for each.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Match each constraint to a data rule."],
+    "solution": {
+      "explanation_md": "I would make id the PRIMARY KEY so every student is uniquely identified. I would mark name as NOT NULL because every student must have one. I would make email UNIQUE so no two students share the same address. I would add a CHECK on marks, such as marks >= 0, to block invalid values. I would add a FOREIGN KEY on dept_id referencing the departments table, so a student cannot point to a department that does not exist. Constraints can be written inline for single-column rules, or at table level, which is required for rules involving several columns. Together they keep stored data valid."
+    },
+    "tags": ["constraints", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-cte",
+    "question_type": "mcq",
+    "title": "Lifetime of a CTE",
+    "body_md": "How long does a CTE defined with WITH exist?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Permanently, until it is dropped", "correct": false},
+      {"text": "For the whole database session", "correct": false},
+      {"text": "Only for the single statement that follows it", "correct": true},
+      {"text": "Until the server restarts", "correct": false}
+    ],
+    "hints": ["A CTE is a named step inside one statement."],
+    "solution": {
+      "explanation_md": "A CTE exists only while the single statement after WITH runs, and it is not saved afterwards. It is not permanent like a view or table. It does not last for the whole session. Server restarts are irrelevant because the CTE never persists."
+    },
+    "tags": ["cte", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-cte",
+    "question_type": "mcq",
+    "title": "Multiple CTEs syntax",
+    "body_md": "You need to define two CTEs, a and b, before the main query. Which form is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "WITH a AS (...), b AS (...) SELECT ...", "correct": true},
+      {"text": "WITH a AS (...) WITH b AS (...) SELECT ...", "correct": false},
+      {"text": "WITH a AS (...); WITH b AS (...); SELECT ...", "correct": false},
+      {"text": "WITH a, b AS (...) SELECT ...", "correct": false}
+    ],
+    "hints": ["Use a single WITH keyword and separate the CTEs with a comma."],
+    "solution": {
+      "explanation_md": "One WITH keyword is used, and the CTEs are separated by commas, with no comma before the final SELECT. Repeating WITH is invalid syntax. Ending each part with a semicolon splits them into separate statements, so the CTEs would not be visible to the main query. The last option does not define two separate named queries correctly."
+    },
+    "tags": ["cte", "syntax"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-cte",
+    "question_type": "mcq",
+    "title": "Best reason to use a CTE",
+    "body_md": "Which is the most reliable reason to use a CTE?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It always runs faster than any subquery", "correct": false},
+      {"text": "It permanently stores results for later queries", "correct": false},
+      {"text": "It makes a long query easier to read by splitting it into named steps", "correct": true},
+      {"text": "It removes the need for joins", "correct": false}
+    ],
+    "hints": ["CTEs are mainly about structure, not guaranteed speed."],
+    "solution": {
+      "explanation_md": "A CTE names a step so the query reads in clear parts and the same step can be reused within the statement. It is not guaranteed to be faster, because performance depends on the optimizer. It does not store results permanently. It does not remove the need for joins, and the main query often still joins to the CTE."
+    },
+    "tags": ["cte", "readability"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-cte",
+    "question_type": "short_answer",
+    "title": "Rewriting a query with a CTE",
+    "body_md": "Explain how you would use a CTE to list employees who earn more than the average salary of their own department. Describe each step in words.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Build the department averages first, then join them back."],
+    "solution": {
+      "explanation_md": "First, define a CTE with WITH that groups the employees table by department and calculates the average salary for each one, giving one row per department. Second, in the main query, join the employees table to that CTE on the department column. Third, filter with a condition that keeps only rows where the employee's salary is greater than the department average. The query then reads in two clear steps instead of one nested block. The same result could be reached with a correlated subquery or a window function, and a CTE is mainly a readability choice. It exists only for this one statement."
+    },
+    "tags": ["cte", "join"]
+  }
+]

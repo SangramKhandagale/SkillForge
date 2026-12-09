@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "oops-diamond-problem",
+    "question_type": "mcq",
+    "title": "Spotting the diamond shape",
+    "body_md": "Class B and class C both inherit from class A. Class D inherits from both B and C. What is the name of the problem this structure can cause?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Circular dependency problem", "correct": false},
+      {"text": "Diamond problem", "correct": true},
+      {"text": "Slicing problem", "correct": false},
+      {"text": "Dangling reference problem", "correct": false}
+    ],
+    "hints": ["Draw the four classes as boxes and connect them with arrows. What shape do you see?"],
+    "solution": {
+      "explanation_md": "The shape formed by A at the top, B and C in the middle, and D at the bottom is a diamond, so it is called the diamond problem. The ambiguity is that D can reach A through two paths. A circular dependency needs classes that depend on each other in a loop, which is not the case here. Slicing is about copying a derived object into a base object. A dangling reference points to memory that no longer exists."
+    },
+    "tags": ["inheritance", "diamond"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-diamond-problem",
+    "question_type": "mcq",
+    "title": "Python method resolution in a diamond",
+    "body_md": "In Python, class A defines `hello()`. B(A) and C(A) both override `hello()`. Class D is defined as `class D(B, C): pass`. What does `D().hello()` call?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A's version, because A is the original definition", "correct": false},
+      {"text": "C's version, because the last listed parent wins", "correct": false},
+      {"text": "It raises an error because the call is ambiguous", "correct": false},
+      {"text": "B's version, because B comes before C in the lookup order", "correct": true}
+    ],
+    "hints": ["Python searches classes in a fixed order called the MRO.", "For D(B, C) the order is D, B, C, A, object."],
+    "solution": {
+      "explanation_md": "Python builds a Method Resolution Order. For D(B, C) it is D, B, C, A, object. The first class in that list that defines `hello` is B, so B's version runs. A is checked last, so its version is used only if no class before it defines the method. The last listed parent does not win; the parents are checked left to right. Python does not raise an ambiguity error here because the MRO removes the ambiguity."
+    },
+    "tags": ["python", "mro"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-diamond-problem",
+    "question_type": "mcq",
+    "title": "C++ fix for duplicate base copies",
+    "body_md": "In C++, which technique makes class D hold only one shared copy of the common base class A when D inherits from B and C, which both inherit from A?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Making all methods of A static", "correct": false},
+      {"text": "Declaring A's destructor private", "correct": false},
+      {"text": "Using virtual inheritance for B and C", "correct": true},
+      {"text": "Using private inheritance for B and C", "correct": false}
+    ],
+    "hints": ["The fix is applied on the inheritance lines of the middle classes, not inside A."],
+    "solution": {
+      "explanation_md": "Writing `class B : virtual public A` and `class C : virtual public A` tells C++ to share a single A subobject in D. Without it, D contains two separate copies of A, which causes ambiguity. Making methods static changes their meaning and does not fix the structure. A private destructor would stop objects from being destroyed normally. Private inheritance only changes access rules; it still creates separate copies of A."
+    },
+    "tags": ["cpp", "virtual-inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-diamond-problem",
+    "question_type": "short_answer",
+    "title": "Why Java avoids the diamond with classes",
+    "body_md": "Explain the diamond problem in your own words and describe how Java avoids it for classes.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about how many parent classes a Java class may extend.", "Then think about what happens with interface default methods."],
+    "solution": {
+      "explanation_md": "The diamond problem appears when a class inherits from two parents that share the same ancestor. If both parents changed a method of that ancestor, the child cannot tell which version to use. Java avoids this for classes by allowing a class to extend only one class, so two class paths to one ancestor cannot exist. A class can implement many interfaces, and if two interfaces give the same default method, the compiler forces the class to override it and choose explicitly. This removes the ambiguity."
+    },
+    "tags": ["java", "inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-interfaces",
+    "question_type": "mcq",
+    "title": "What an interface describes",
+    "body_md": "Which statement best describes an interface in object-oriented programming?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A contract that lists behaviour a class must provide", "correct": true},
+      {"text": "A class that stores shared data for all its objects", "correct": false},
+      {"text": "A special object created without a constructor", "correct": false},
+      {"text": "A method that runs before every other method", "correct": false}
+    ],
+    "hints": ["Think of it as a promise about what a class can do, not how it does it."],
+    "solution": {
+      "explanation_md": "An interface specifies behaviour without giving the full implementation. Any class that implements it must supply the listed methods. It is not a data-sharing class, and it is not an object. It is also not a method that runs before others. The key idea is the contract between the interface and the classes that follow it."
+    },
+    "tags": ["interface", "abstraction"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-interfaces",
+    "question_type": "mcq",
+    "title": "Unrelated classes sharing an interface",
+    "body_md": "A `Dog` class and a `Robot` class have no common parent, but both need to be used in the same list of things that can `speak()`. What is the cleanest design?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Make Dog inherit from Robot", "correct": false},
+      {"text": "Define a Speaker interface and let both classes implement it", "correct": true},
+      {"text": "Copy the speak code into a global variable", "correct": false},
+      {"text": "Make Robot inherit from Dog", "correct": false}
+    ],
+    "hints": ["A Dog is not a kind of Robot. What can they share without a parent-child link?"],
+    "solution": {
+      "explanation_md": "An interface lets unrelated classes share a capability. Both Dog and Robot implement Speaker, so code can treat them the same way. Making one inherit from the other breaks the Is-A rule, because a dog is not a robot. Copying code into a global variable does not create a proper contract and is poor design."
+    },
+    "tags": ["interface", "polymorphism"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-interfaces",
+    "question_type": "mcq",
+    "title": "Creating objects from an interface",
+    "body_md": "In Java, what happens if you write `Speaker s = new Speaker();` where `Speaker` is an interface?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It works and creates an empty object", "correct": false},
+      {"text": "It works only if the interface has no methods", "correct": false},
+      {"text": "It compiles but fails when the program runs", "correct": false},
+      {"text": "It gives a compile error because an interface cannot be instantiated", "correct": true}
+    ],
+    "hints": ["An interface has no complete implementation to build an object from."],
+    "solution": {
+      "explanation_md": "An interface cannot be instantiated directly, so the compiler reports an error. You must create an object of a class that implements the interface, such as `Speaker s = new Dog();`. The error happens at compile time, not at runtime. Even an interface with no methods cannot be instantiated with `new`."
+    },
+    "tags": ["java", "interface"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-interfaces",
+    "question_type": "short_answer",
+    "title": "Benefit of programming to an interface",
+    "body_md": "Why is it useful to write code that depends on an interface instead of a specific class? Give a short example.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about replacing one implementation with another without changing the calling code."],
+    "solution": {
+      "explanation_md": "Depending on an interface keeps the calling code independent of how the work is done. You can swap one implementation for another without changing the caller, which makes the code easier to change and to test. For example, a method that takes a `PaymentMethod` interface can work with a card, a wallet or a test version, as long as each class implements the required methods. This reduces coupling and supports polymorphism. The caller only needs to know the contract, not the details of each class."
+    },
+    "tags": ["interface", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-is-a-vs-has-a",
+    "question_type": "mcq",
+    "title": "Choosing the relationship type",
+    "body_md": "Which pair is the best example of a Has-A relationship?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Car and Engine", "correct": true},
+      {"text": "Dog and Animal", "correct": false},
+      {"text": "Circle and Shape", "correct": false},
+      {"text": "Student and Person", "correct": false}
+    ],
+    "hints": ["Say each pair as a sentence: 'X has a Y' or 'X is a Y'."],
+    "solution": {
+      "explanation_md": "A car has an engine, so the Car class should hold an Engine object. The other pairs are Is-A relationships: a dog is an animal, a circle is a shape, and a student is a person. Those are better modelled with inheritance."
+    },
+    "tags": ["composition", "inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-is-a-vs-has-a",
+    "question_type": "mcq",
+    "title": "Fixing a poor inheritance choice",
+    "body_md": "A developer makes `Stack` inherit from `ArrayList` only to reuse its storage. This exposes methods like inserting in the middle, which a stack should not allow. What is the better design?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Keep inheritance and hope users avoid the extra methods", "correct": false},
+      {"text": "Make ArrayList inherit from Stack", "correct": false},
+      {"text": "Copy the whole ArrayList code into Stack", "correct": false},
+      {"text": "Use composition: Stack holds a list inside and exposes only push and pop", "correct": true}
+    ],
+    "hints": ["Is a stack truly a kind of list? Or does it just use one?"],
+    "solution": {
+      "explanation_md": "A stack uses a list for storage, so the relationship is Has-A, not Is-A. With composition the Stack keeps a private list and exposes only the operations it wants, such as push and pop. Inheritance leaks every list method to users. Reversing the inheritance makes no sense, and copying code creates duplicate code that is hard to maintain."
+    },
+    "tags": ["composition", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-is-a-vs-has-a",
+    "question_type": "mcq",
+    "title": "Flexibility of composition",
+    "body_md": "Which is a real advantage of composition (Has-A) over inheritance (Is-A)?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The contained part can be replaced with a different one, even at runtime", "correct": true},
+      {"text": "It always uses less memory", "correct": false},
+      {"text": "It removes the need for constructors", "correct": false},
+      {"text": "It automatically gives access to all protected members of the part", "correct": false}
+    ],
+    "hints": ["Think about swapping a part without changing the class hierarchy."],
+    "solution": {
+      "explanation_md": "With composition, the object holds a reference to a part, so you can change that reference to another compatible part, even while the program runs. Inheritance is fixed when you write the code. Composition does not always use less memory, and it does not remove constructors. It also does not give automatic access to protected members of the contained object."
+    },
+    "tags": ["composition", "flexibility"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-is-a-vs-has-a",
+    "question_type": "short_answer",
+    "title": "Deciding between inheritance and composition",
+    "body_md": "How would you decide whether to model a relationship between two classes using inheritance or composition?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Try saying the relationship as a sentence.", "Ask whether the child can always replace the parent."],
+    "solution": {
+      "explanation_md": "I would say the relationship out loud. If 'X is a Y' is always true and X can safely be used wherever Y is expected, inheritance fits. If 'X has a Y' is more natural, I would store Y inside X using composition. When unsure, I prefer composition because it is more flexible, avoids deep hierarchies and keeps classes loosely connected. I would avoid using inheritance only to reuse code. For example, Car is a Vehicle, but Car has an Engine."
+    },
+    "tags": ["design", "composition"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-this-and-self",
+    "question_type": "mcq",
+    "title": "Meaning of this or self",
+    "body_md": "Inside an instance method, what does `this` (or `self` in Python) refer to?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The parent class of the current class", "correct": false},
+      {"text": "The object on which the method was called", "correct": true},
+      {"text": "The first argument passed by the user, whatever it is", "correct": false},
+      {"text": "The class definition itself", "correct": false}
+    ],
+    "hints": ["For `c.add(2)`, which object is running the method?"],
+    "solution": {
+      "explanation_md": "`this` or `self` refers to the current object, meaning the one that the method was called on. It is not the parent class and it is not the class definition. In Python it is passed automatically as the first parameter, so it is not an ordinary user argument."
+    },
+    "tags": ["this", "self"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-this-and-self",
+    "question_type": "mcq",
+    "title": "Resolving a name clash",
+    "body_md": "In a Java constructor `Person(String name) { name = name; }` the field stays empty. What is the correct fix?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Write `this.name = name;`", "correct": true},
+      {"text": "Write `name == name;`", "correct": false},
+      {"text": "Write `static name = name;`", "correct": false},
+      {"text": "Write `name = this;`", "correct": false}
+    ],
+    "hints": ["The parameter hides the field. How can you point to the field of the current object?"],
+    "solution": {
+      "explanation_md": "The parameter `name` hides the field with the same name, so `name = name` assigns the parameter to itself and the field is never set. Writing `this.name = name;` makes it clear that the left side is the field of the current object and the right side is the parameter. The other options are either invalid or do not assign the field."
+    },
+    "tags": ["java", "this"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-this-and-self",
+    "question_type": "mcq",
+    "title": "Using this in a static method",
+    "body_md": "In Java, what happens if you use `this` inside a static method?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It refers to the most recently created object", "correct": false},
+      {"text": "It refers to the class and works normally", "correct": false},
+      {"text": "It causes a compile error because a static method has no current object", "correct": true},
+      {"text": "It becomes null at runtime", "correct": false}
+    ],
+    "hints": ["A static method can be called without creating any object."],
+    "solution": {
+      "explanation_md": "A static method belongs to the class and can run without any object, so there is no current object for `this` to point to. The compiler reports an error. It does not pick the latest object, and it does not turn into null at runtime. If you need object data, pass the object as a parameter."
+    },
+    "tags": ["java", "static"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-this-and-self",
+    "question_type": "short_answer",
+    "title": "Method chaining with the current object",
+    "body_md": "What is method chaining, and how do `this` or `self` help you build it?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about what each method returns so the next call can follow."],
+    "solution": {
+      "explanation_md": "Method chaining means calling several methods one after another in a single statement, such as `c.add(2).add(3)`. It works when each method returns the current object. By writing `return this;` in Java or `return self` in Python at the end of the method, the result of one call is the same object, so the next call can be made on it. This keeps code short and readable, and it is common in builder-style classes."
+    },
+    "tags": ["chaining", "this"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-abstract-class-vs-interface",
+    "question_type": "mcq",
+    "title": "Inheritance limit for classes",
+    "body_md": "In Java, which statement about extending and implementing is correct?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A class can extend many classes but implement only one interface", "correct": false},
+      {"text": "A class can extend only one class but implement many interfaces", "correct": true},
+      {"text": "A class can extend many abstract classes if they are in one file", "correct": false},
+      {"text": "A class can neither extend a class nor implement an interface", "correct": false}
+    ],
+    "hints": ["This rule is one reason interfaces are used to add multiple capabilities."],
+    "solution": {
+      "explanation_md": "Java allows single inheritance of classes, so a class extends only one class. It can implement as many interfaces as needed. The first option is the reverse of the rule. Having classes in one file does not change the single inheritance limit."
+    },
+    "tags": ["java", "inheritance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-abstract-class-vs-interface",
+    "question_type": "mcq",
+    "title": "When an abstract class fits better",
+    "body_md": "You are designing several related classes that must share a stored field and a finished helper method, and also force subclasses to write one method. Which is the best choice?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "An interface, because it can hold per-object fields", "correct": false},
+      {"text": "An interface, because interfaces always have constructors", "correct": false},
+      {"text": "An abstract class, because it can hold state and finished methods", "correct": true},
+      {"text": "A static class, because static classes cannot be inherited", "correct": false}
+    ],
+    "hints": ["Which of the two can keep instance fields and constructors?"],
+    "solution": {
+      "explanation_md": "An abstract class can keep instance fields, have a constructor, include finished methods and also declare abstract methods that subclasses must write. An interface cannot keep per-object state and has no constructors. A static class is not the right tool for sharing state among related objects."
+    },
+    "tags": ["abstract-class", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-abstract-class-vs-interface",
+    "question_type": "mcq",
+    "title": "Choosing an interface for a capability",
+    "body_md": "You want classes `Bird`, `Plane` and `Drone`, which are unrelated, to all offer a `fly()` behaviour. What is the best choice?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "An abstract class Flyer that all three extend", "correct": false},
+      {"text": "A Flyer interface that all three implement", "correct": true},
+      {"text": "Making Plane inherit from Bird", "correct": false},
+      {"text": "A global function with no class", "correct": false}
+    ],
+    "hints": ["These classes belong to different families. Which tool describes what they can do?"],
+    "solution": {
+      "explanation_md": "Bird, Plane and Drone are unrelated, and `fly` is a capability rather than a family trait. An interface fits well because each class can implement it and still extend its own parent if needed. Forcing them under one abstract class would tie them to a shared parent that does not make sense. A plane is not a kind of bird, so that inheritance is wrong."
+    },
+    "tags": ["interface", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-abstract-class-vs-interface",
+    "question_type": "short_answer",
+    "title": "Comparing abstract class and interface",
+    "body_md": "Give three differences between an abstract class and an interface, and say when you would choose each.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Think about state, constructors and how many you can extend or implement."],
+    "solution": {
+      "explanation_md": "First, an abstract class can hold instance fields and an interface cannot keep per-object state. Second, an abstract class can have constructors and an interface cannot. Third, a class can extend only one class in Java but can implement many interfaces. I would choose an abstract class for closely related classes that share state or finished code, expressing 'is a kind of'. I would choose an interface when unrelated classes need to follow the same contract, expressing 'can do'."
+    },
+    "tags": ["abstract-class", "interface"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-static-vs-dynamic-binding",
+    "question_type": "mcq",
+    "title": "When static binding happens",
+    "body_md": "When does static binding (early binding) take place?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "At compile time", "correct": true},
+      {"text": "At runtime, after the object is created", "correct": false},
+      {"text": "Only when the program is shutting down", "correct": false},
+      {"text": "Only when an exception is thrown", "correct": false}
+    ],
+    "hints": ["The word 'early' is a clue."],
+    "solution": {
+      "explanation_md": "Static binding is decided by the compiler before the program runs, which is why it is called early binding. Dynamic binding is the one decided at runtime based on the real object type. The other options have no connection with binding."
+    },
+    "tags": ["binding", "compile-time"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-static-vs-dynamic-binding",
+    "question_type": "mcq",
+    "title": "Which feature uses dynamic binding",
+    "body_md": "In Java, which of these is resolved using dynamic binding?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Calling a private method", "correct": false},
+      {"text": "Calling an overloaded method chosen by argument types", "correct": false},
+      {"text": "Calling a static method", "correct": false},
+      {"text": "Calling an overridden instance method through a parent reference", "correct": true}
+    ],
+    "hints": ["Runtime polymorphism depends on the actual object, not the reference type."],
+    "solution": {
+      "explanation_md": "An overridden instance method called through a parent reference is chosen at runtime based on the real object, which is dynamic binding. Private methods and static methods cannot be overridden, so they are bound at compile time. Overloaded methods are also selected by the compiler using the argument types, so they use static binding."
+    },
+    "tags": ["java", "overriding"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-static-vs-dynamic-binding",
+    "question_type": "mcq",
+    "title": "Predicting an overloading result",
+    "body_md": "In Java, a class has `void show(Object o)` and `void show(String s)`. A caller writes `Object x = \"hi\"; show(x);`. Which method is called?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "show(String s), because the real value is a String", "correct": false},
+      {"text": "show(Object o), because overloads are chosen by the declared type at compile time", "correct": true},
+      {"text": "Neither, it causes a compile error", "correct": false},
+      {"text": "Both are called one after the other", "correct": false}
+    ],
+    "hints": ["Overloading is decided by the compiler, which sees only the declared type."],
+    "solution": {
+      "explanation_md": "Overload selection is static binding. The compiler looks at the declared type of the argument, which is Object, so it picks `show(Object o)`. The real runtime value being a String does not matter for overloads. There is no ambiguity, so there is no compile error, and only one method is called."
+    },
+    "tags": ["overloading", "java"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-static-vs-dynamic-binding",
+    "question_type": "short_answer",
+    "title": "Static versus dynamic binding explained",
+    "body_md": "Explain the difference between static and dynamic binding and name which OOP features use each.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about overloading and overriding."],
+    "solution": {
+      "explanation_md": "Binding links a method call to the code that runs. Static binding is decided by the compiler at compile time, using the declared types. In Java it applies to overloaded methods, and also to static, private and final methods. Dynamic binding is decided at runtime using the real type of the object. It applies to overridden instance methods called through a parent reference and gives runtime polymorphism. Static binding is slightly faster, while dynamic binding is more flexible."
+    },
+    "tags": ["binding", "polymorphism"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-static-members",
+    "question_type": "mcq",
+    "title": "How many copies of a static variable",
+    "body_md": "A class has a static variable `count`. You create five objects of the class. How many copies of `count` exist?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Five, one per object", "correct": false},
+      {"text": "Zero until a method uses it", "correct": false},
+      {"text": "Six, one per object plus one for the class", "correct": false},
+      {"text": "One, shared by all objects", "correct": true}
+    ],
+    "hints": ["Static means it belongs to the class, not to an object."],
+    "solution": {
+      "explanation_md": "A static variable belongs to the class, so there is a single copy shared by every object. Creating more objects does not create more copies. Instance variables are the ones that get one copy per object."
+    },
+    "tags": ["static", "variables"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-static-members",
+    "question_type": "mcq",
+    "title": "Static method and instance data",
+    "body_md": "In Java, a static method tries to read an instance variable `name` directly. What happens?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It reads the name of the newest object", "correct": false},
+      {"text": "It reads a default value of null", "correct": false},
+      {"text": "It gives a compile error because no object is available", "correct": true},
+      {"text": "It converts the variable to static automatically", "correct": false}
+    ],
+    "hints": ["A static method can run without any object existing."],
+    "solution": {
+      "explanation_md": "A static method belongs to the class and may run when no object exists, so there is no specific object whose `name` could be read. The compiler rejects direct access. To use instance data, the method must receive an object as a parameter. The language never picks the newest object or converts variables on its own."
+    },
+    "tags": ["java", "static"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-static-members",
+    "question_type": "mcq",
+    "title": "Counting objects with a static field",
+    "body_md": "A Python class has `count = 0` at class level and its `__init__` does `Student.count += 1`. After creating three Student objects, what is `Student.count`?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "0", "correct": false},
+      {"text": "3", "correct": true},
+      {"text": "1", "correct": false},
+      {"text": "It raises an error", "correct": false}
+    ],
+    "hints": ["The increment is done on the class variable, so each object adds to the same value."],
+    "solution": {
+      "explanation_md": "The variable `count` lives on the class, and each call to `__init__` increases that same value by one. After three objects the value is 3. It is not 0 because the code runs every time an object is created. It is not 1 because the value is shared, not reset. No error occurs because the class variable exists."
+    },
+    "tags": ["python", "static"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-static-members",
+    "question_type": "short_answer",
+    "title": "Instance versus static members",
+    "body_md": "Explain the difference between an instance variable and a static variable, and give one good use for a static method.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about who owns the data: the object or the class."],
+    "solution": {
+      "explanation_md": "An instance variable belongs to one object, so each object has its own copy and can hold different values. A static variable belongs to the class, so one copy is shared by all objects, which suits things like a counter of created objects. A static method also belongs to the class and can be called without an object, so it is good for utility work, such as a helper that converts units. Because it has no current object, it cannot directly use instance variables."
+    },
+    "tags": ["static", "instance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-virtual-functions",
+    "question_type": "mcq",
+    "title": "Purpose of a virtual function",
+    "body_md": "What is the main purpose of a virtual function in C++?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "To hide a function from derived classes", "correct": false},
+      {"text": "To make a function run faster at compile time", "correct": false},
+      {"text": "To let the real object type decide which version runs at runtime", "correct": true},
+      {"text": "To stop a class from being inherited", "correct": false}
+    ],
+    "hints": ["It supports runtime polymorphism."],
+    "solution": {
+      "explanation_md": "A virtual function lets a call through a base pointer or reference run the version of the function that belongs to the actual object. This is runtime polymorphism. It does not hide functions, it is not about compile-time speed, and it does not prevent inheritance."
+    },
+    "tags": ["cpp", "virtual"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-virtual-functions",
+    "question_type": "mcq",
+    "title": "Output with and without virtual",
+    "body_md": "In C++, `Base` has a non-virtual function `show()` printing \"Base\". `Derived` overrides it to print \"Derived\". Code runs `Base* p = new Derived(); p->show();`. What is printed?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Base", "correct": true},
+      {"text": "Derived", "correct": false},
+      {"text": "Both, Base first", "correct": false},
+      {"text": "Nothing, it is a compile error", "correct": false}
+    ],
+    "hints": ["Without the virtual keyword, the pointer type decides at compile time."],
+    "solution": {
+      "explanation_md": "Since `show()` is not virtual, the call is bound at compile time using the pointer type, which is `Base*`. So the Base version runs and prints Base. If `show()` were marked virtual in Base, the real object type would be used and Derived would print. Nothing prints twice, and the code compiles fine."
+    },
+    "tags": ["cpp", "virtual"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-virtual-functions",
+    "question_type": "mcq",
+    "title": "Virtual destructor reason",
+    "body_md": "In C++, why should the destructor of a base class usually be virtual when you delete a derived object through a base pointer?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "So the derived class destructor also runs and cleans up properly", "correct": true},
+      {"text": "So the destructor runs twice for safety", "correct": false},
+      {"text": "So the base class cannot be copied", "correct": false},
+      {"text": "So objects are stored on the stack", "correct": false}
+    ],
+    "hints": ["Without virtual, deleting through a base pointer does not reach the derived cleanup."],
+    "solution": {
+      "explanation_md": "If the base destructor is not virtual, deleting a derived object through a base pointer is undefined behaviour, and the derived part may not be cleaned up properly. A virtual destructor makes the call reach the derived destructor first and then the base one. It does not make the destructor run twice, does not stop copying, and has nothing to do with stack storage."
+    },
+    "tags": ["cpp", "destructor"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-virtual-functions",
+    "question_type": "short_answer",
+    "title": "Virtual functions and polymorphism",
+    "body_md": "Explain how virtual functions give runtime polymorphism, using a simple Shape and Circle example.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think of a list of base pointers holding different derived objects."],
+    "solution": {
+      "explanation_md": "Suppose Shape has a virtual function `draw()` and Circle overrides it. If a Shape pointer points to a Circle object, calling `draw()` through that pointer runs the Circle version, because the choice is made at runtime using the real object type. This lets one piece of code work with many shapes without knowing the exact type. Without `virtual` in C++, the Shape version would run instead. The overriding function must have a matching signature."
+    },
+    "tags": ["polymorphism", "virtual"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-shallow-vs-deep-copy",
+    "question_type": "mcq",
+    "title": "What a shallow copy shares",
+    "body_md": "What is true about a shallow copy of an object that contains other objects?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Every inner object is duplicated", "correct": false},
+      {"text": "The inner objects are shared with the original", "correct": true},
+      {"text": "The copy cannot be changed", "correct": false},
+      {"text": "The original object is deleted", "correct": false}
+    ],
+    "hints": ["Only the outer container is new."],
+    "solution": {
+      "explanation_md": "A shallow copy creates a new outer object, but the inner objects are still the same ones used by the original. Duplicating every inner object describes a deep copy. A shallow copy can be changed, and it does not delete the original."
+    },
+    "tags": ["copy", "references"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-shallow-vs-deep-copy",
+    "question_type": "mcq",
+    "title": "Predicting a shared change in Python",
+    "body_md": "In Python: `import copy; a = [[1, 2], [3]]; b = copy.copy(a); a[0].append(9); print(b[0])`. What is printed?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "[1, 2]", "correct": false},
+      {"text": "[9]", "correct": false},
+      {"text": "[1, 2, 9]", "correct": true},
+      {"text": "An error is raised", "correct": false}
+    ],
+    "hints": ["`copy.copy` is shallow, so b[0] and a[0] are the same inner list."],
+    "solution": {
+      "explanation_md": "`copy.copy` makes a shallow copy, so `b[0]` and `a[0]` refer to the same inner list. Appending 9 through `a[0]` changes that shared list, so `b[0]` shows [1, 2, 9]. The output would be [1, 2] only with a deep copy. No error occurs because the code is valid."
+    },
+    "tags": ["python", "copy"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-shallow-vs-deep-copy",
+    "question_type": "mcq",
+    "title": "Assignment is not copying",
+    "body_md": "In Python, after `b = a` where `a` is a list, which statement is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "b is a shallow copy of a", "correct": false},
+      {"text": "b is a deep copy of a", "correct": false},
+      {"text": "b is a new empty list", "correct": false},
+      {"text": "b and a refer to the same list object", "correct": true}
+    ],
+    "hints": ["Assignment copies the reference, not the object."],
+    "solution": {
+      "explanation_md": "Assignment only makes another name for the same object, so `a` and `b` point to one list and a change through either name is visible through both. It is neither a shallow copy nor a deep copy, because no new list is created. It is also not empty, since it is the same list as `a`."
+    },
+    "tags": ["python", "references"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "oops-shallow-vs-deep-copy",
+    "question_type": "short_answer",
+    "title": "Choosing shallow or deep copy",
+    "body_md": "Explain the difference between shallow and deep copy and describe a bug that a shallow copy can cause.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think of an object that holds a list, such as a student with a list of marks."],
+    "solution": {
+      "explanation_md": "A shallow copy makes a new outer object but shares the inner objects with the original. A deep copy duplicates the inner objects as well, so the two stay independent. A bug with shallow copy: copy a student record that holds a list of marks, then add a mark to the copy. The original student's list changes too, because both share it. A deep copy avoids this, but it costs more time and memory for large data, so it should be used when independence is needed."
+    },
+    "tags": ["copy", "bugs"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-linear-search",
+    "question_type": "mcq",
+    "title": "Worst-case time of linear search",
+    "body_md": "What is the worst-case time complexity of linear search on a list of n elements?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(1)", "correct": false},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n)", "correct": true},
+      {"text": "O(n log n)", "correct": false}
+    ],
+    "hints": ["In the worst case the target is last or missing."],
+    "solution": {
+      "explanation_md": "In the worst case the search checks every element once, so the time grows in direct proportion to n, giving O(n). O(1) is the best case when the first item matches. O(log n) belongs to binary search on sorted data. O(n log n) is typical of efficient sorting, not searching."
+    },
+    "tags": ["complexity", "searching"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-linear-search",
+    "question_type": "mcq",
+    "title": "Counting comparisons",
+    "body_md": "A linear search looks for 9 in the list [4, 7, 9, 2, 5], checking items from left to right and stopping when found. How many comparisons are made?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "2", "correct": false},
+      {"text": "3", "correct": true},
+      {"text": "4", "correct": false},
+      {"text": "5", "correct": false}
+    ],
+    "hints": ["Compare 4, then 7, then the next item."],
+    "solution": {
+      "explanation_md": "The search compares 9 with 4 (no), then with 7 (no), then with 9 (yes) and stops. That is 3 comparisons. The remaining items 2 and 5 are never checked because the search stops at the match. The answer 5 would apply only if the target were last or missing."
+    },
+    "tags": ["searching", "tracing"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-linear-search",
+    "question_type": "mcq",
+    "title": "Does linear search need sorted data",
+    "body_md": "Which statement about linear search is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It works only on sorted data", "correct": false},
+      {"text": "It works on both sorted and unsorted data", "correct": true},
+      {"text": "It works only on arrays of numbers", "correct": false},
+      {"text": "It needs extra memory proportional to n", "correct": false}
+    ],
+    "hints": ["The method only compares items one at a time. Does order matter to it?"],
+    "solution": {
+      "explanation_md": "Linear search compares each item with the target in turn, so it does not rely on any order and works on sorted and unsorted data. Binary search is the one that needs sorted data. Linear search also works for any comparable values, not just numbers, and it needs only O(1) extra space."
+    },
+    "tags": ["searching", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-linear-search",
+    "question_type": "short_answer",
+    "title": "When to use linear search",
+    "body_md": "When is linear search a good choice, and how does it compare with binary search?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about sorted versus unsorted data and the size of the list."],
+    "solution": {
+      "explanation_md": "Linear search is a good choice when the data is unsorted, the list is small, or you search only once, since sorting first would cost more than scanning. It is simple and needs no extra space. Its worst-case time is O(n). Binary search is faster at O(log n), but it needs the data to be sorted and to allow direct access by index. So if you search the same large sorted data many times, binary search is better."
+    },
+    "tags": ["searching", "comparison"]
+  }
+]

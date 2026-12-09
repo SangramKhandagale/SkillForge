@@ -1,0 +1,342 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "hr-career-goals-five-years",
+    "question_type": "hr",
+    "title": "Five-Year Vision for a Fresher",
+    "body_md": "The interviewer asks: \"Where do you see yourself in five years?\" You are applying for a junior software role. How would you answer?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": [
+      "Think in steps: learn first, contribute next, lead later.",
+      "Connect your plan to skills the role can help you build."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Current focus, mid-term growth, long-term goal, link to the role.\n\n**Model answer:** \"In the first year, I want to learn the tools and processes and become reliable at my tasks. In the next two to three years, I would like to build strong skills in one area, such as backend development, and own small features from start to finish. In five years, I hope to be a dependable engineer who can guide newcomers. This role looks like a good place to grow in that direction.\"\n\n**Key points:** Be realistic, focus on learning and contribution, and avoid promising specific titles."
+    },
+    "tags": ["career-goals", "growth"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-career-goals-five-years",
+    "question_type": "hr",
+    "title": "Aligning Goals With the Employer",
+    "body_md": "The interviewer says: \"How do your career goals fit with what our company can offer you?\" How would you respond?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Research the role and company before the interview.",
+      "Mention both what you want to learn and what you can give back."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Your goal, what you learned about the role, how the two match, what you will contribute.\n\n**Model answer:** \"I want to grow into a strong data professional. From the job description, I see this role involves working with real datasets and learning from experienced teammates. That matches my goal of building practical skills beyond college projects. In return, I can bring discipline, curiosity and a willingness to learn quickly.\"\n\n**Key points:** Show you have researched the role, make the link specific, and show you are thinking about contribution as well as your own growth."
+    },
+    "tags": ["career-goals", "role-fit"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-career-goals-five-years",
+    "question_type": "hr",
+    "title": "Handling Uncertain Career Plans",
+    "body_md": "You are not fully sure about your long-term path. The interviewer asks about your career goals. How can you answer honestly without sounding directionless?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Honesty and direction can go together.",
+      "Focus on the near-term goals you are sure about."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Be honest about what is uncertain, share what you are clear about, and show how you will explore.\n\n**Model answer:** \"I am still exploring which area suits me best. What I am clear about is that I want to build strong fundamentals, learn from my team and take on responsibility step by step. Over the first couple of years, I plan to try different kinds of tasks and then go deeper into the area where I do my best work.\"\n\n**Key points:** Avoid saying only \"I don't know\". Show a learning plan and a clear near-term focus."
+    },
+    "tags": ["career-goals", "honesty"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-career-goals-five-years",
+    "question_type": "short_answer",
+    "title": "Why Realistic Goals Matter",
+    "body_md": "In 3 to 5 sentences, explain why an answer to a career goals question should be realistic and tied to the role rather than ambitious but vague.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": [
+      "Think about what the interviewer is trying to judge.",
+      "Consider how unrealistic claims may sound."
+    ],
+    "solution": {
+      "explanation_md": "A realistic, role-linked answer shows that you have thought about your path and understand how careers grow. Interviewers use this question to judge motivation, maturity and fit. Claims like becoming a director in two years can sound unrealistic and suggest you do not understand the work. Vague answers do not show real planning. A good answer describes steps such as learning, contributing and then leading, and links them to skills the role offers. This makes you look committed, grounded and likely to grow with the team."
+    },
+    "tags": ["career-goals", "interview-basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-relocation-willingness",
+    "question_type": "hr",
+    "title": "Open to Relocating",
+    "body_md": "The interviewer asks: \"Are you willing to relocate to another city if the role requires it?\" You are open to moving. How would you answer?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": [
+      "Be clear and positive.",
+      "A short follow-up question shows interest."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Direct yes, a brief reason, a thoughtful follow-up.\n\n**Model answer:** \"Yes, I am open to relocating. I see it as a chance to learn, meet new people and grow in a new environment. Could you tell me which locations the team is considering and whether the move would be permanent or for a fixed period?\"\n\n**Key points:** Answer directly, stay positive, and ask a practical question. Only say yes if you truly mean it, because the answer can affect your offer later."
+    },
+    "tags": ["relocation", "flexibility"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-relocation-willingness",
+    "question_type": "hr",
+    "title": "Preferring to Stay in Your City",
+    "body_md": "You prefer to stay in your current city for family reasons. The interviewer asks about relocation. How can you answer honestly and politely?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Be honest without sounding rigid.",
+      "Mention any flexibility you genuinely have."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Honest preference, short reason, flexibility you can offer, interest in the role.\n\n**Model answer:** \"I would prefer to stay in this city for family reasons. However, I am genuinely interested in this role, and I am open to short-term travel or discussing a move later if it becomes necessary. Could you tell me how often the role might involve other locations?\"\n\n**Key points:** Do not pretend to agree if you cannot. Keep the tone respectful, avoid long personal details, and show you are still keen on the work."
+    },
+    "tags": ["relocation", "honesty"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-relocation-willingness",
+    "question_type": "hr",
+    "title": "Working From Another Office Location",
+    "body_md": "The interviewer says: \"Our team sits at a different branch. Would you be comfortable working from there?\" How would you respond?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Think about practical points such as travel and living costs.",
+      "Ask for clarity about timelines and expectations."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Show willingness or state limits, then ask practical questions.\n\n**Model answer:** \"I am comfortable working from a different branch if the role needs it. I would like to understand a few details, such as the location, the expected duration and whether the arrangement is fixed or flexible. This helps me plan properly and be ready to contribute from the start.\"\n\n**Key points:** Show a practical mindset, avoid complaining about locations, and keep questions about benefits polite and brief, usually after the offer stage."
+    },
+    "tags": ["relocation", "office-location"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-relocation-willingness",
+    "question_type": "short_answer",
+    "title": "Why Honesty Matters in Relocation Answers",
+    "body_md": "In 3 to 5 sentences, explain why you should not say yes to relocation if you do not truly intend to move.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": [
+      "Think about what happens after joining.",
+      "Consider trust and planning for both sides."
+    ],
+    "solution": {
+      "explanation_md": "Saying yes when you mean no can cause problems later. If you refuse a posting after joining, the employer may feel misled, and it can harm trust and your reputation. The company also plans teams and budgets around your answer, so a false yes wastes their effort. It is better to be honest about your limits, explain them politely and mention any flexibility you do have. Honest answers help both sides decide whether the role is a good fit before commitments are made."
+    },
+    "tags": ["relocation", "integrity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-challenge-overcome",
+    "question_type": "hr",
+    "title": "A Difficult Team Project",
+    "body_md": "Tell me about a challenge you faced in a team project and how you handled it. Describe how you would structure your answer.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": [
+      "Use the STAR method: Situation, Task, Action, Result.",
+      "Spend most of your time on your own actions."
+    ],
+    "solution": {
+      "explanation_md": "**Structure (STAR):** Situation, Task, Action, Result with a lesson.\n\n**Model answer:** \"In my final-year project, a teammate left two weeks before the deadline. I took responsibility for the database module and helped integrate the parts. I listed pending tasks, shared them among the team and held short daily check-ins. We submitted on time, and I learned how planning and regular communication help a team under pressure.\"\n\n**Key points:** Use a real example, show your own role, avoid blaming others and end with a clear learning."
+    },
+    "tags": ["challenge", "star-method"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-challenge-overcome",
+    "question_type": "hr",
+    "title": "Learning Something Difficult Quickly",
+    "body_md": "Describe a time you had to learn something difficult in a short time. What did you do and what was the outcome?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Explain your learning plan step by step.",
+      "Mention what you would do differently next time."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Situation, your learning plan, result, reflection.\n\n**Model answer:** \"For an internship task, I had to learn basic SQL in one week. I broke the topic into small parts, practised daily with sample data and asked a senior for feedback on my queries. By the end of the week, I could write the reports needed. I learned that regular small practice works better than last-minute study.\"\n\n**Key points:** Show initiative, a clear method and honest reflection. Keep it specific rather than general."
+    },
+    "tags": ["challenge", "learning"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-challenge-overcome",
+    "question_type": "hr",
+    "title": "A Setback or Failure",
+    "body_md": "Tell me about a time something did not go as planned for you. How did you respond and what did you learn?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Choose a real example and own your part in it.",
+      "End with what you changed afterwards."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Brief situation, what went wrong, your response, what you changed.\n\n**Model answer:** \"In a college hackathon, our demo failed because I had not tested the final build. I stayed calm, explained the issue to the judges and showed the working parts. Afterwards, I started testing earlier and keeping a checklist before any submission. Since then, my project demos have gone more smoothly.\"\n\n**Key points:** Take responsibility without blaming others, stay calm in the story and show clear growth from the experience."
+    },
+    "tags": ["challenge", "setback"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-challenge-overcome",
+    "question_type": "short_answer",
+    "title": "Common Errors in Challenge Stories",
+    "body_md": "In 3 to 5 sentences, explain two common mistakes candidates make when answering \"Tell me about a challenge you overcame\" and how to avoid them.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": [
+      "Think about whose actions the story focuses on.",
+      "Think about how the story ends."
+    ],
+    "solution": {
+      "explanation_md": "One common mistake is blaming others or using only \"we\", which hides your own role. To avoid it, describe what you personally did and stay neutral about other people. Another mistake is leaving out the result and the lesson, so the story feels unfinished. End by saying what happened and what you learned. Also choose a challenge that truly needed effort, keep the story to about one or two minutes and use a clear structure such as STAR."
+    },
+    "tags": ["challenge", "common-mistakes"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-hobbies-and-interests",
+    "question_type": "hr",
+    "title": "Tell Me About Your Hobbies",
+    "body_md": "The interviewer asks: \"What do you like to do in your free time?\" How would you answer so that it feels genuine and useful?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": [
+      "Pick a real hobby you can discuss easily.",
+      "Link it to a quality in one sentence."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Name the hobby, add a small detail, link it to a quality.\n\n**Model answer:** \"I enjoy playing cricket with my college team on weekends. I have played for about six years. It taught me teamwork and how to stay calm under pressure, which helps me in group projects.\"\n\n**Key points:** Keep it short, truthful and friendly. The link to a quality should feel natural and not forced."
+    },
+    "tags": ["hobbies", "personality"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-hobbies-and-interests",
+    "question_type": "hr",
+    "title": "Hobby That Shows Transferable Skills",
+    "body_md": "The interviewer says: \"How does your hobby help you in a work setting?\" Pick any hobby and explain the connection.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Choose one or two skills, not a long list.",
+      "Support the claim with a small example."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Hobby, skill it builds, short example, link to work.\n\n**Model answer:** \"I like solving chess puzzles. It helps me think a few steps ahead and stay patient when a problem looks hard. For example, in a coding assignment, I broke a tricky problem into smaller steps instead of rushing. I try to bring that calm, step-by-step thinking to my work.\"\n\n**Key points:** Be specific, avoid exaggerating and show one genuine link between the hobby and workplace habits."
+    },
+    "tags": ["hobbies", "transferable-skills"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-hobbies-and-interests",
+    "question_type": "hr",
+    "title": "Not Having an Obvious Hobby",
+    "body_md": "You do not have a unique or impressive hobby. The interviewer asks about your interests. How can you answer honestly and still make a good impression?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Simple hobbies are fine if you describe them well.",
+      "Details make a simple answer memorable."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Choose something real, add a personal detail, show what it gives you.\n\n**Model answer:** \"I enjoy cooking simple meals for my family on weekends. I started during college and now try one new recipe each month. It keeps me creative and teaches me to plan and manage time.\"\n\n**Key points:** You do not need an unusual hobby. Honesty, small details and enthusiasm matter more. Avoid saying \"nothing\" or inventing interests you cannot discuss."
+    },
+    "tags": ["hobbies", "honesty"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-hobbies-and-interests",
+    "question_type": "short_answer",
+    "title": "Why Interviewers Ask About Hobbies",
+    "body_md": "In 3 to 5 sentences, explain why an interviewer asks about hobbies and what a good answer should include.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": [
+      "Think beyond technical skills.",
+      "Consider what makes an answer feel genuine."
+    ],
+    "solution": {
+      "explanation_md": "Interviewers ask about hobbies to understand your personality, interests and balance outside work. The answer can also show qualities such as discipline, creativity or teamwork. It helps start a relaxed conversation. A good answer names one to three real hobbies, adds a small detail such as how long you have done it, and links it to a useful quality in one sentence. It should be honest, short and easy for you to discuss if follow-up questions come."
+    },
+    "tags": ["hobbies", "interview-basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-skills-on-resume",
+    "question_type": "hr",
+    "title": "Explaining a Skill on Your Resume",
+    "body_md": "The interviewer points to \"Python\" on your resume and says: \"Tell me about your experience with it.\" How would you answer?",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": [
+      "Cover what it is, where you used it and your honest level.",
+      "Use a real project or practice example."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Basics, real usage, honest level, what you are still learning.\n\n**Model answer:** \"Python is a general-purpose language known for readable code. I used it in my mini project to read a CSV file and count records by category. I am comfortable with lists, dictionaries and functions, and I am still learning topics like decorators.\"\n\n**Key points:** Give a concrete example, describe your level honestly and show willingness to keep learning."
+    },
+    "tags": ["resume", "skills"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-skills-on-resume",
+    "question_type": "hr",
+    "title": "Asked About a Tool You Barely Know",
+    "body_md": "The interviewer asks a detailed question about a tool listed on your resume, and you realise you only know the basics. How would you handle it?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Do not bluff.",
+      "Show how you would find or learn the answer."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Be honest, share what you do know, explain how you would learn the rest.\n\n**Model answer:** \"I have used this tool mainly for basic tasks, so I have not worked with that feature yet. I understand the core idea and have used it in a small project. For the feature you mentioned, I would check the official documentation, try it on sample data and ask a teammate for guidance.\"\n\n**Key points:** Honesty builds trust. Showing a learning method is better than guessing. Afterwards, consider adjusting your resume to match your real level."
+    },
+    "tags": ["resume", "honesty"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-skills-on-resume",
+    "question_type": "hr",
+    "title": "Proving Your Skill Level With Examples",
+    "body_md": "The interviewer says: \"You have listed SQL as a skill. How would you prove that you are comfortable with it?\" How would you respond?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": [
+      "Give a specific example rather than only a definition.",
+      "Mention both strengths and areas you are improving."
+    ],
+    "solution": {
+      "explanation_md": "**Structure:** Brief definition, concrete example, strengths, growth area.\n\n**Model answer:** \"SQL is used to store, query and manage data in relational databases. In my college project, I wrote queries using joins and grouping to build reports from student records. I am comfortable with filtering, joins and aggregation. I am still practising more advanced topics like window functions.\"\n\n**Key points:** Real examples are more convincing than memorised definitions. Use plain words such as \"comfortable\" instead of overclaiming \"expert\"."
+    },
+    "tags": ["resume", "evidence"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-skills-on-resume",
+    "question_type": "short_answer",
+    "title": "Preparing Your Resume Skills",
+    "body_md": "In 3 to 5 sentences, describe how you would prepare before an interview so that you can confidently discuss every skill on your resume.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": [
+      "Go through the resume line by line.",
+      "Prepare more than just definitions."
+    ],
+    "solution": {
+      "explanation_md": "I would read my resume line by line and keep only skills I can explain. For each skill, I would prepare the basics, one real example from a project or practice task, and an honest view of my level. I would revise key concepts and details of my projects, since interviewers often ask follow-up questions. I would also practise explaining each skill aloud in simple words. If there are skills I barely know, I would either learn them properly or remove them."
+    },
+    "tags": ["resume", "preparation"]
+  }
+]

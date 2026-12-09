@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "sql-limit-top-offset",
+    "question_type": "mcq",
+    "title": "Row-limiting keyword in SQL Server",
+    "body_md": "Which keyword does SQL Server use in the SELECT list to return only the first few rows?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "LIMIT", "correct": false},
+      {"text": "TOP", "correct": true},
+      {"text": "FIRST_ROWS", "correct": false},
+      {"text": "MAXROWS", "correct": false}
+    ],
+    "hints": ["Think of the dialect that writes SELECT TOP 5 ..."],
+    "solution": {
+      "explanation_md": "SQL Server uses `TOP n` right after SELECT. `LIMIT` belongs to MySQL, PostgreSQL and SQLite, so it is a plausible but wrong choice for SQL Server. FIRST_ROWS and MAXROWS are not SQL keywords for limiting rows in a SELECT."
+    },
+    "tags": ["top", "dialects"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-limit-top-offset",
+    "question_type": "mcq",
+    "title": "Which rows does LIMIT 2 OFFSET 3 return",
+    "body_md": "A query sorts students by marks in descending order and ends with `LIMIT 2 OFFSET 3`. Which rows of the sorted result are returned?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Rows 1 and 2", "correct": false},
+      {"text": "Rows 3 and 4", "correct": false},
+      {"text": "Rows 4 and 5", "correct": true},
+      {"text": "Rows 5 and 6", "correct": false}
+    ],
+    "hints": ["OFFSET tells you how many rows are skipped first."],
+    "solution": {
+      "explanation_md": "OFFSET 3 skips the first three rows, so the output starts at row 4. LIMIT 2 then returns two rows: rows 4 and 5. Rows 3 and 4 would need OFFSET 2, and rows 5 and 6 would need OFFSET 4. Rows 1 and 2 would need OFFSET 0."
+    },
+    "tags": ["offset", "limit"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-limit-top-offset",
+    "question_type": "mcq",
+    "title": "Why top-N needs ORDER BY",
+    "body_md": "Why should a 'top 3 highest salaries' query include an ORDER BY clause along with LIMIT or TOP?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Without ORDER BY the row order is not guaranteed, so the 'top' rows would be arbitrary", "correct": true},
+      {"text": "LIMIT always causes a syntax error without ORDER BY", "correct": false},
+      {"text": "ORDER BY makes the database return more rows than requested", "correct": false},
+      {"text": "ORDER BY is needed only to rename columns in the output", "correct": false}
+    ],
+    "hints": ["What does 'top' mean if no sorting rule is given?"],
+    "solution": {
+      "explanation_md": "A table has no built-in order for query results. Without ORDER BY, the database may return any rows, so 'top 3' has no meaning. In MySQL, LIMIT works without ORDER BY, so it is not always a syntax error (although SQL Server's OFFSET and FETCH do need ORDER BY). ORDER BY does not add rows, and it does not rename columns."
+    },
+    "tags": ["order-by", "top-n"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-limit-top-offset",
+    "question_type": "short_answer",
+    "title": "Pagination with LIMIT and OFFSET",
+    "body_md": "Explain how pagination works with LIMIT and OFFSET. If each page shows 10 rows, which OFFSET gives page 3?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Skip all rows that belong to earlier pages."],
+    "solution": {
+      "explanation_md": "Pagination splits a sorted result into pages. First, use ORDER BY on a column that gives a stable order, so rows do not move between pages. LIMIT sets the page size, and OFFSET skips the rows of earlier pages. The formula is OFFSET = (page number - 1) x page size. For page 3 with 10 rows per page, the offset is (3 - 1) x 10 = 20, so the query ends with LIMIT 10 OFFSET 20 and returns rows 21 to 30. In SQL Server or standard SQL the same idea is written OFFSET 20 ROWS FETCH NEXT 10 ROWS ONLY. Without ORDER BY, pages could overlap or miss rows."
+    },
+    "tags": ["pagination", "offset"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-query-optimization-tips",
+    "question_type": "mcq",
+    "title": "Why avoid SELECT star",
+    "body_md": "What is the main reason experienced developers avoid `SELECT *` in queries that run often?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It is a syntax error in most databases", "correct": false},
+      {"text": "It deletes unused columns from the table", "correct": false},
+      {"text": "It always sorts the result by the first column", "correct": false},
+      {"text": "It reads and sends more data than needed, which wastes time and memory", "correct": true}
+    ],
+    "hints": ["Think about how much data travels from the database to the application."],
+    "solution": {
+      "explanation_md": "SELECT * fetches every column, even ones you never use, so more data is read, moved and stored. It is valid SQL, so it is not a syntax error. It never deletes columns and does not sort results."
+    },
+    "tags": ["select", "performance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-query-optimization-tips",
+    "question_type": "mcq",
+    "title": "Choosing a helpful tuning habit",
+    "body_md": "Which habit is most likely to make a query on a large table faster?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Using WHERE to remove unneeded rows as early as possible", "correct": true},
+      {"text": "Creating an index on every column of every table", "correct": false},
+      {"text": "Wrapping indexed columns in functions inside WHERE", "correct": false},
+      {"text": "Replacing every simple condition with a subquery", "correct": false}
+    ],
+    "hints": ["Less data to process usually means less work."],
+    "solution": {
+      "explanation_md": "Filtering early means fewer rows are read, joined and sorted. Indexing every column slows inserts and updates and uses extra storage. Wrapping an indexed column in a function can stop many databases from using the index. Needless subqueries usually make queries harder to read and optimize."
+    },
+    "tags": ["where", "performance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-query-optimization-tips",
+    "question_type": "mcq",
+    "title": "Viewing the execution plan",
+    "body_md": "Which command is commonly used in databases such as MySQL and PostgreSQL to see how a query will be executed?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "DESCRIBE", "correct": false},
+      {"text": "SHOW TABLES", "correct": false},
+      {"text": "EXPLAIN", "correct": true},
+      {"text": "COMMIT", "correct": false}
+    ],
+    "hints": ["The command name is a verb that asks the database to say what it plans to do."],
+    "solution": {
+      "explanation_md": "EXPLAIN shows the execution plan the database intends to use, which helps you spot full scans or missing indexes. DESCRIBE shows a table's structure, not a query plan. SHOW TABLES lists tables. COMMIT saves a transaction and has nothing to do with plans."
+    },
+    "tags": ["explain", "execution-plan"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-query-optimization-tips",
+    "question_type": "short_answer",
+    "title": "Four simple tuning habits",
+    "body_md": "Name four simple habits that help a SQL query run faster and briefly explain why each helps.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about columns, rows, indexes and measuring."],
+    "solution": {
+      "explanation_md": "First, select only the columns you need instead of SELECT *, so less data is read and sent. Second, filter early with WHERE so fewer rows are joined, grouped and sorted. Third, use indexes on columns often used in WHERE, JOIN and ORDER BY, but not on everything, because indexes slow writes and use space. Fourth, limit the result when you only need a few rows. A bonus habit is to check the plan with EXPLAIN instead of guessing. Also avoid needless subqueries when a simple join or condition does the job."
+    },
+    "tags": ["tuning", "best-practices"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-aliases",
+    "question_type": "mcq",
+    "title": "Purpose of AS",
+    "body_md": "What does the keyword AS do in `SELECT salary * 12 AS yearly_salary FROM employees`?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It permanently renames the salary column in the table", "correct": false},
+      {"text": "It gives the calculated column a temporary name in the result", "correct": true},
+      {"text": "It creates a new column in the employees table", "correct": false},
+      {"text": "It multiplies the value by twelve", "correct": false}
+    ],
+    "hints": ["The multiplication comes from the * operator."],
+    "solution": {
+      "explanation_md": "AS creates an alias, a temporary label that exists only for this query's output. The table is not changed, so it is not a permanent rename and no new column is created. The multiplication is done by the * operator, not by AS."
+    },
+    "tags": ["alias", "as"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-aliases",
+    "question_type": "mcq",
+    "title": "Why a self-join needs aliases",
+    "body_md": "In a self-join that matches each employee with their manager from the same table, why are table aliases required?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Aliases make the query run twice as fast", "correct": false},
+      {"text": "Aliases are required to create indexes on the table", "correct": false},
+      {"text": "Aliases change the data type of the joined columns", "correct": false},
+      {"text": "The same table appears twice, so aliases tell the two copies apart", "correct": true}
+    ],
+    "hints": ["How would the database know which copy of the table you mean?"],
+    "solution": {
+      "explanation_md": "In a self-join the same table is used twice, once for the employee and once for the manager. Different aliases such as e and m let you refer to each copy clearly. Aliases do not speed up the query, do not create indexes and do not change data types."
+    },
+    "tags": ["self-join", "alias"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-aliases",
+    "question_type": "mcq",
+    "title": "Alias used in WHERE",
+    "body_md": "In standard SQL, why does `SELECT salary * 12 AS yearly FROM employees WHERE yearly > 500000` usually fail?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "WHERE cannot be used with multiplication", "correct": false},
+      {"text": "Aliases can only be used with the DISTINCT keyword", "correct": false},
+      {"text": "WHERE is processed before SELECT, so the alias does not exist yet", "correct": true},
+      {"text": "The alias name yearly is a reserved word in every database", "correct": false}
+    ],
+    "hints": ["Think about the logical order in which clauses run."],
+    "solution": {
+      "explanation_md": "Logically, WHERE runs before SELECT, and the alias is created in SELECT. So the alias is not available in WHERE. You can repeat the expression (`salary * 12 > 500000`) instead. WHERE can work with arithmetic, aliases have no DISTINCT restriction, and 'yearly' is not a reserved word."
+    },
+    "tags": ["alias", "where"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-aliases",
+    "question_type": "short_answer",
+    "title": "Column alias versus table alias",
+    "body_md": "Explain the difference between a column alias and a table alias. Give one use for each.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["One improves output headings, the other shortens or separates table names."],
+    "solution": {
+      "explanation_md": "A column alias is a temporary name for a column or an expression in the output. For example, `salary * 12 AS yearly_salary` gives a calculated value a readable heading. A table alias is a temporary short name for a table inside one query, such as `employees e`. It makes long queries shorter and is required in a self-join, where the same table is used twice, for example e for the employee copy and m for the manager copy. Both exist only while the query runs and do not change the real names stored in the database."
+    },
+    "tags": ["alias", "self-join"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-unique-check-default-not-null",
+    "question_type": "mcq",
+    "title": "Requiring a value in a column",
+    "body_md": "Which constraint makes sure a column can never be left empty (NULL)?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "NOT NULL", "correct": true},
+      {"text": "UNIQUE", "correct": false},
+      {"text": "DEFAULT", "correct": false},
+      {"text": "CHECK", "correct": false}
+    ],
+    "hints": ["The name of the constraint says what it forbids."],
+    "solution": {
+      "explanation_md": "NOT NULL rejects any row where the column has no value. UNIQUE blocks duplicate values but is a different rule. DEFAULT only supplies a value when none is given. CHECK tests a condition, which is not the same as requiring a value."
+    },
+    "tags": ["not-null", "constraints"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-unique-check-default-not-null",
+    "question_type": "mcq",
+    "title": "Effect of DEFAULT on omitted column",
+    "body_md": "A column `status` was created with `DEFAULT 'active'`. An INSERT statement does not mention the status column at all. What value is stored?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "NULL", "correct": false},
+      {"text": "'active'", "correct": true},
+      {"text": "An empty string", "correct": false},
+      {"text": "The insert fails with an error", "correct": false}
+    ],
+    "hints": ["DEFAULT fills in a value when the column is left out."],
+    "solution": {
+      "explanation_md": "When a column is left out of an INSERT, the database uses its DEFAULT value, here 'active'. NULL would be stored only if there were no default. An empty string is a different value and is not used. The insert does not fail, because omitting a column with a default is allowed."
+    },
+    "tags": ["default", "insert"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-unique-check-default-not-null",
+    "question_type": "mcq",
+    "title": "CHECK constraint violation",
+    "body_md": "A table has the rule `CHECK (age >= 18)`. What happens when you try to insert a row with age 15?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The row is inserted with age set to NULL", "correct": false},
+      {"text": "The row is inserted with age changed to 18", "correct": false},
+      {"text": "The row is inserted and a warning is stored in another table", "correct": false},
+      {"text": "The database rejects the insert with an error", "correct": true}
+    ],
+    "hints": ["Constraints are rules the database enforces, not suggestions."],
+    "solution": {
+      "explanation_md": "A CHECK constraint makes the database reject any row that breaks the condition, so the insert fails with an error. The database does not silently change the value to NULL or 18, and it does not store the row with a warning."
+    },
+    "tags": ["check", "data-integrity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-unique-check-default-not-null",
+    "question_type": "short_answer",
+    "title": "UNIQUE versus PRIMARY KEY",
+    "body_md": "How is a UNIQUE constraint different from a PRIMARY KEY?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Compare how many are allowed per table and what they mean for NULL."],
+    "solution": {
+      "explanation_md": "Both stop duplicate values in a column. A table can have only one primary key, but it can have many UNIQUE constraints. A primary key identifies each row and cannot contain NULL, while a UNIQUE column may allow NULL, though the exact handling of NULLs can differ between databases. A primary key is also normally the column other tables point to using foreign keys. In short, use the primary key for the main row identity and UNIQUE for other columns that must not repeat, such as an email address."
+    },
+    "tags": ["unique", "primary-key"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-multi-table-joins",
+    "question_type": "mcq",
+    "title": "Counting joins for four tables",
+    "body_md": "You want to combine four tables in a single chain. How many JOIN clauses (each with its own ON condition) do you normally need?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "1", "correct": false},
+      {"text": "2", "correct": false},
+      {"text": "3", "correct": true},
+      {"text": "4", "correct": false}
+    ],
+    "hints": ["The first table needs no JOIN; each extra table adds one."],
+    "solution": {
+      "explanation_md": "The first table starts the query, and every extra table needs one JOIN. With four tables that gives three JOIN clauses. One or two joins would leave tables unconnected. Four joins would be needed for five tables."
+    },
+    "tags": ["joins", "chaining"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-multi-table-joins",
+    "question_type": "mcq",
+    "title": "WHERE after a LEFT JOIN",
+    "body_md": "You LEFT JOIN customers to orders to keep customers without orders. Then you add `WHERE orders.status = 'shipped'`. What is the usual effect?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Customers without orders are removed, so it behaves like an inner join", "correct": true},
+      {"text": "Customers without orders appear twice", "correct": false},
+      {"text": "The query becomes a CROSS JOIN", "correct": false},
+      {"text": "Nothing changes because WHERE ignores NULL values", "correct": false}
+    ],
+    "hints": ["Unmatched customers have NULL in the orders columns."],
+    "solution": {
+      "explanation_md": "For customers with no orders, orders.status is NULL, and a comparison with NULL is not true, so WHERE removes those rows. The LEFT JOIN then acts like an inner join. Rows are not duplicated, no CROSS JOIN is created, and WHERE does not ignore the NULLs. Put the condition in the ON clause if you want to keep unmatched customers."
+    },
+    "tags": ["left-join", "where"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-multi-table-joins",
+    "question_type": "mcq",
+    "title": "Repeated rows from one-to-many",
+    "body_md": "A customer has 3 orders. After joining customers to orders with an inner join on customer_id, how many times does that customer's row appear in the result?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Once", "correct": false},
+      {"text": "Twice", "correct": false},
+      {"text": "Never", "correct": false},
+      {"text": "Three times", "correct": true}
+    ],
+    "hints": ["The join creates one output row per matching pair."],
+    "solution": {
+      "explanation_md": "A join produces one output row for each matching pair. One customer matched with 3 orders gives 3 rows, each repeating the customer's details. This is correct behaviour, but it can surprise you when counting or summing. 'Once' ignores the three matches, and 'never' would only happen if there were no match."
+    },
+    "tags": ["joins", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-multi-table-joins",
+    "question_type": "short_answer",
+    "title": "Avoiding lost rows in chained joins",
+    "body_md": "When joining three tables, how can you avoid accidentally losing rows that you meant to keep with a LEFT JOIN?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Look at later INNER JOINs and conditions placed in WHERE."],
+    "solution": {
+      "explanation_md": "Joins are applied one after another, so a later join can undo an earlier one. If you use LEFT JOIN from table A to B to keep unmatched rows, a following INNER JOIN to table C, or a WHERE condition on columns of B or C, can remove the rows with NULLs. To avoid this, use LEFT JOIN for the later joins as well when you still want those rows. Put filters on the right-side tables in the ON clause instead of WHERE. Finally, check the row counts after each join to catch lost or duplicated rows."
+    },
+    "tags": ["left-join", "multi-table"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-case-expression",
+    "question_type": "mcq",
+    "title": "CASE with no match and no ELSE",
+    "body_md": "A CASE expression has no ELSE part, and none of its WHEN conditions are true for a row. What does CASE return for that row?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "0", "correct": false},
+      {"text": "An empty string", "correct": false},
+      {"text": "NULL", "correct": true},
+      {"text": "An error", "correct": false}
+    ],
+    "hints": ["The result is 'no value'."],
+    "solution": {
+      "explanation_md": "Without an ELSE, a CASE that finds no matching condition returns NULL. It does not return 0 or an empty string, and it does not raise an error. This is why adding an ELSE is a good habit."
+    },
+    "tags": ["case", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-case-expression",
+    "question_type": "mcq",
+    "title": "Two true conditions in CASE",
+    "body_md": "In a searched CASE, a row satisfies two different WHEN conditions. Which result is returned?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The result of the first true WHEN, reading from top to bottom", "correct": true},
+      {"text": "The result of the last true WHEN", "correct": false},
+      {"text": "Both results, combined into one value", "correct": false},
+      {"text": "The ELSE result", "correct": false}
+    ],
+    "hints": ["CASE stops once it finds a match."],
+    "solution": {
+      "explanation_md": "CASE checks conditions from top to bottom and returns the result of the first one that is true. It does not look at later conditions. It does not return the last match or combine results, and ELSE is used only when nothing matches. So the order of WHEN lines matters."
+    },
+    "tags": ["case", "evaluation-order"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-case-expression",
+    "question_type": "mcq",
+    "title": "Choosing the CASE form for ranges",
+    "body_md": "You want to label marks as 'A' for 90 and above, and 'B' for 75 and above. Which form of CASE suits this best?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Simple CASE, which compares one expression to listed values", "correct": false},
+      {"text": "Searched CASE, which evaluates full conditions such as marks >= 90", "correct": true},
+      {"text": "Neither; ranges need two separate queries", "correct": false},
+      {"text": "CASE cannot be used in a SELECT list", "correct": false}
+    ],
+    "hints": ["Ranges need comparison operators, not just equality."],
+    "solution": {
+      "explanation_md": "The searched CASE lets each WHEN hold a full condition, so ranges like `marks >= 90` work. The simple form only checks equality against listed values, so it does not suit ranges. Ranges do not need two queries, and CASE can be used in a SELECT list."
+    },
+    "tags": ["case", "searched-case"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-case-expression",
+    "question_type": "short_answer",
+    "title": "Simple versus searched CASE",
+    "body_md": "Explain the difference between simple CASE and searched CASE, and mention one common mistake with CASE.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["One compares a single expression to values; the other tests conditions."],
+    "solution": {
+      "explanation_md": "Simple CASE takes one expression and compares it for equality with listed values, for example a department id with 1, 2 or 3. Searched CASE has no expression after CASE. Each WHEN holds its own full condition, so it can handle ranges, AND, OR and other tests. Both return the result of the first match, then the ELSE value, or NULL if there is no ELSE. A common mistake is wrong condition order, such as testing marks >= 75 before marks >= 90, which gives high scores the lower label. Forgetting END is another frequent error."
+    },
+    "tags": ["case", "conditions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-union-union-all",
+    "question_type": "mcq",
+    "title": "Which operator keeps duplicates",
+    "body_md": "Which operator combines two result sets and keeps duplicate rows?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "UNION", "correct": false},
+      {"text": "INTERSECT", "correct": false},
+      {"text": "JOIN", "correct": false},
+      {"text": "UNION ALL", "correct": true}
+    ],
+    "hints": ["The extra word in the name tells you it keeps everything."],
+    "solution": {
+      "explanation_md": "UNION ALL stacks the results and keeps every row, including duplicates. UNION removes duplicates. INTERSECT returns only rows common to both results. JOIN adds columns side by side and does not stack rows."
+    },
+    "tags": ["union-all", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-union-union-all",
+    "question_type": "mcq",
+    "title": "Rule for combining queries",
+    "body_md": "Which rule must be followed when combining two SELECT statements with UNION?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Each query must return the same number of columns with compatible data types", "correct": true},
+      {"text": "Both queries must read from the same table", "correct": false},
+      {"text": "Both queries must have identical column names", "correct": false},
+      {"text": "Both queries must contain an ORDER BY clause", "correct": false}
+    ],
+    "hints": ["Think about stacking two lists: the columns must line up."],
+    "solution": {
+      "explanation_md": "To stack results, the column count must match and the types in each position must be compatible. The queries can read from different tables. Column names may differ, and the final names come from the first query. ORDER BY is not required, and when used it normally goes at the very end."
+    },
+    "tags": ["union", "rules"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-union-union-all",
+    "question_type": "mcq",
+    "title": "Why UNION ALL is usually faster",
+    "body_md": "Why is UNION ALL generally faster than UNION?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It reads only the first query", "correct": false},
+      {"text": "It automatically uses an index on every column", "correct": false},
+      {"text": "It skips the extra step of finding and removing duplicate rows", "correct": true},
+      {"text": "It sorts the result in a more efficient way", "correct": false}
+    ],
+    "hints": ["Think about what UNION does that UNION ALL does not."],
+    "solution": {
+      "explanation_md": "UNION has to detect and remove duplicates, which takes extra work. UNION ALL simply appends the rows. It still reads both queries, it does not create indexes, and it does not promise sorted output."
+    },
+    "tags": ["union", "performance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-union-union-all",
+    "question_type": "short_answer",
+    "title": "UNION compared with JOIN",
+    "body_md": "How is UNION different from JOIN? When would you choose UNION ALL over UNION?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["One adds rows, the other adds columns."],
+    "solution": {
+      "explanation_md": "UNION stacks the rows of two queries on top of each other, so both must have the same number of compatible columns. JOIN places columns from two tables side by side by matching rows on a condition. UNION also removes duplicate rows, whereas UNION ALL keeps all rows. Choose UNION ALL when duplicates are fine or when you know the queries cannot return duplicates, because it skips the duplicate check and is usually faster. Choose UNION when you need a list of distinct rows from several sources."
+    },
+    "tags": ["union", "join"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-order-of-execution",
+    "question_type": "mcq",
+    "title": "First clause in logical order",
+    "body_md": "Which clause is processed first in the logical order of execution of a SELECT query?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "SELECT", "correct": false},
+      {"text": "FROM", "correct": true},
+      {"text": "ORDER BY", "correct": false},
+      {"text": "HAVING", "correct": false}
+    ],
+    "hints": ["The database must know the source tables before it can do anything else."],
+    "solution": {
+      "explanation_md": "FROM (with any JOINs) is processed first, because the database needs the source rows. SELECT is written first but processed after WHERE, GROUP BY and HAVING. ORDER BY comes near the end, and HAVING comes after grouping."
+    },
+    "tags": ["execution-order", "from"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-order-of-execution",
+    "question_type": "mcq",
+    "title": "ORDER BY can use aliases",
+    "body_md": "Why can ORDER BY use a column alias created in SELECT, while WHERE cannot?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "ORDER BY is allowed to rename columns itself", "correct": false},
+      {"text": "WHERE only works on text columns", "correct": false},
+      {"text": "Aliases are stored in the table permanently", "correct": false},
+      {"text": "ORDER BY runs after SELECT, but WHERE runs before it", "correct": true}
+    ],
+    "hints": ["An alias exists only after SELECT has been processed."],
+    "solution": {
+      "explanation_md": "The alias is created during SELECT. ORDER BY is processed afterwards, so the alias exists by then. WHERE is processed earlier, so the alias does not exist yet. ORDER BY does not rename anything, WHERE works with all data types, and aliases are not stored permanently."
+    },
+    "tags": ["execution-order", "alias"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-order-of-execution",
+    "question_type": "mcq",
+    "title": "Filtering groups after aggregation",
+    "body_md": "Which clause is used to filter groups after GROUP BY, using an aggregate such as COUNT(*)?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "HAVING", "correct": true},
+      {"text": "WHERE", "correct": false},
+      {"text": "FROM", "correct": false},
+      {"text": "DISTINCT", "correct": false}
+    ],
+    "hints": ["This clause runs after groups are formed."],
+    "solution": {
+      "explanation_md": "HAVING runs after GROUP BY and can test aggregate values such as COUNT(*). WHERE runs before grouping and filters individual rows, so it cannot use aggregates on groups. FROM chooses tables, and DISTINCT removes duplicate rows, not groups by a condition."
+    },
+    "tags": ["having", "group-by"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-order-of-execution",
+    "question_type": "short_answer",
+    "title": "Describe the logical order of a query",
+    "body_md": "Describe the logical order in which SQL clauses are processed, and explain why using a SELECT alias in WHERE fails in standard SQL.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Remember that written order is not processing order."],
+    "solution": {
+      "explanation_md": "The logical order is FROM (and JOIN), WHERE, GROUP BY, HAVING, SELECT, ORDER BY, and then row limiting such as LIMIT, TOP or FETCH. Each step works on the output of the previous step. FROM gets the rows, WHERE filters rows, GROUP BY forms groups, HAVING filters groups, SELECT picks columns and creates aliases, and ORDER BY sorts the result. An alias is created in SELECT, which happens after WHERE. So when WHERE runs, the alias does not exist yet, and the query fails in standard SQL. Repeat the expression in WHERE instead."
+    },
+    "tags": ["execution-order", "where"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-join-types-compared",
+    "question_type": "mcq",
+    "title": "What INNER JOIN returns",
+    "body_md": "What does an INNER JOIN between two tables return?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "All rows from both tables, with NULLs where there is no match", "correct": false},
+      {"text": "All rows from the left table only", "correct": false},
+      {"text": "Only the rows that have a match in both tables", "correct": true},
+      {"text": "Every row of one table paired with every row of the other", "correct": false}
+    ],
+    "hints": ["Think of the overlap between the two tables."],
+    "solution": {
+      "explanation_md": "INNER JOIN keeps only the rows that satisfy the join condition in both tables. The first option describes a FULL JOIN. The second describes part of a LEFT JOIN idea (all left rows, though matched right values are also shown). The last option describes a CROSS JOIN."
+    },
+    "tags": ["inner-join", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-join-types-compared",
+    "question_type": "mcq",
+    "title": "LEFT JOIN with an unmatched row",
+    "body_md": "Table students has Asha and Ravi. Table marks has a row only for Asha. In `students LEFT JOIN marks`, what appears for Ravi's score?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "NULL, and Ravi's row is still in the result", "correct": true},
+      {"text": "0, and Ravi's row is still in the result", "correct": false},
+      {"text": "Ravi's row is removed from the result", "correct": false},
+      {"text": "The query fails because there is no match", "correct": false}
+    ],
+    "hints": ["LEFT JOIN keeps every row from the left table."],
+    "solution": {
+      "explanation_md": "A LEFT JOIN keeps all rows of the left table (students). When there is no match in marks, the right-side columns are filled with NULL, not 0. Removing Ravi would be the behaviour of an INNER JOIN. A missing match is not an error."
+    },
+    "tags": ["left-join", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-join-types-compared",
+    "question_type": "mcq",
+    "title": "Size of a CROSS JOIN",
+    "body_md": "Table A has 3 rows and table B has 4 rows. How many rows does `A CROSS JOIN B` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "3 rows", "correct": false},
+      {"text": "4 rows", "correct": false},
+      {"text": "7 rows", "correct": false},
+      {"text": "12 rows", "correct": true}
+    ],
+    "hints": ["Every row of A is paired with every row of B."],
+    "solution": {
+      "explanation_md": "A CROSS JOIN pairs each row of one table with each row of the other, so the count is 3 x 4 = 12. Adding the counts (7) is a common mistake, because that would be stacking rows, as in UNION ALL. 3 or 4 rows would be possible only with a matching condition."
+    },
+    "tags": ["cross-join", "cartesian-product"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-join-types-compared",
+    "question_type": "short_answer",
+    "title": "LEFT JOIN versus FULL JOIN",
+    "body_md": "Explain the difference between LEFT JOIN and FULL JOIN. Mention one practical point about FULL JOIN support.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about which table's unmatched rows are kept."],
+    "solution": {
+      "explanation_md": "A LEFT JOIN keeps all rows from the left table. If a left row has no match, the right-side columns are NULL, and unmatched rows from the right table are dropped. A FULL JOIN keeps all rows from both tables, filling NULLs on whichever side has no match. So it combines the effect of a left and a right join. A practical point is that not every database supports FULL JOIN directly. For example, MySQL does not, so people often combine a LEFT JOIN and a RIGHT JOIN with UNION to get the same result."
+    },
+    "tags": ["left-join", "full-join"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-common-theory-questions",
+    "question_type": "mcq",
+    "title": "Primary key properties",
+    "body_md": "Which statement about a primary key is correct?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A table can have several primary keys", "correct": false},
+      {"text": "It uniquely identifies each row and cannot be NULL", "correct": true},
+      {"text": "It may contain duplicate values if the table is small", "correct": false},
+      {"text": "It always refers to a column in another table", "correct": false}
+    ],
+    "hints": ["A table has exactly one main identity for its rows."],
+    "solution": {
+      "explanation_md": "A primary key uniquely identifies each row and cannot hold NULL. A table has only one primary key, although that key may use more than one column. Duplicates are never allowed, whatever the table size. Referring to another table's column is the job of a foreign key."
+    },
+    "tags": ["primary-key", "keys"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-common-theory-questions",
+    "question_type": "mcq",
+    "title": "DELETE, TRUNCATE and DROP",
+    "body_md": "Which command removes the data and also the table structure itself?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "DELETE without a WHERE clause", "correct": false},
+      {"text": "TRUNCATE", "correct": false},
+      {"text": "UPDATE with NULL values", "correct": false},
+      {"text": "DROP TABLE", "correct": true}
+    ],
+    "hints": ["After this command, the table no longer exists."],
+    "solution": {
+      "explanation_md": "DROP TABLE removes the table completely, including its structure and data. DELETE without WHERE removes all rows but keeps the table. TRUNCATE also empties the table and keeps its structure. UPDATE only changes values and removes nothing."
+    },
+    "tags": ["drop", "truncate", "delete"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-common-theory-questions",
+    "question_type": "mcq",
+    "title": "Testing for NULL correctly",
+    "body_md": "Which condition correctly finds rows where a column has no value?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "column IS NULL", "correct": true},
+      {"text": "column = NULL", "correct": false},
+      {"text": "column == NULL", "correct": false},
+      {"text": "column EQUALS NULL", "correct": false}
+    ],
+    "hints": ["NULL means unknown, so normal equality does not work with it."],
+    "solution": {
+      "explanation_md": "NULL means unknown, so it must be tested with IS NULL (or IS NOT NULL). A comparison like `= NULL` never evaluates to true, so it returns no rows. `==` is not SQL syntax, and EQUALS is not a SQL operator."
+    },
+    "tags": ["null", "conditions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-common-theory-questions",
+    "question_type": "short_answer",
+    "title": "Primary key versus foreign key",
+    "body_md": "Explain the difference between a primary key and a foreign key, with a small example.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["One identifies rows in its own table; the other points to another table."],
+    "solution": {
+      "explanation_md": "A primary key uniquely identifies each row in its own table. It cannot be NULL, and each table has only one. A foreign key is a column in one table that refers to the primary key of another table, linking the two. For example, in a customers table, customer_id is the primary key. In an orders table, customer_id is a foreign key pointing to customers. The foreign key ensures an order cannot refer to a customer who does not exist, which keeps the data consistent. The same customer_id can appear many times in orders, but only once in customers."
+    },
+    "tags": ["primary-key", "foreign-key"]
+  }
+]

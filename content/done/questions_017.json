@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "sql-count-variants",
+    "question_type": "mcq",
+    "title": "Counting rows with COUNT(*)",
+    "body_md": "A table `students` has 5 rows. The `city` column contains NULL in 2 of those rows. What does `SELECT COUNT(*) FROM students;` return?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "3", "correct": false},
+      {"text": "2", "correct": false},
+      {"text": "5", "correct": true},
+      {"text": "It returns NULL", "correct": false}
+    ],
+    "hints": ["COUNT(*) does not look at any single column."],
+    "solution": {
+      "explanation_md": "COUNT(*) counts rows, no matter what values the columns hold. The table has 5 rows, so the answer is 5. The answer 3 would be the result of COUNT(city), which skips NULLs. The answer 2 is just the number of NULLs. COUNT never returns NULL on a table with rows, and even on an empty table it returns 0."
+    },
+    "tags": ["count", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-count-variants",
+    "question_type": "mcq",
+    "title": "COUNT(column) with NULL values",
+    "body_md": "A column `phone` in table `customers` holds these values in 6 rows: `111`, `222`, `NULL`, `222`, `NULL`, `333`. What does `SELECT COUNT(phone) FROM customers;` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "6", "correct": false},
+      {"text": "4", "correct": true},
+      {"text": "3", "correct": false},
+      {"text": "2", "correct": false}
+    ],
+    "hints": ["COUNT(column) skips NULLs but does not remove duplicates."],
+    "solution": {
+      "explanation_md": "COUNT(phone) counts the rows where phone is not NULL. There are 4 such rows: 111, 222, 222 and 333. Duplicates are still counted. The answer 6 is what COUNT(*) gives. The answer 3 is what COUNT(DISTINCT phone) gives, because 222 is repeated. The answer 2 is the number of NULLs and is not what COUNT(phone) measures."
+    },
+    "tags": ["count", "null", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-count-variants",
+    "question_type": "mcq",
+    "title": "COUNT(DISTINCT) result",
+    "body_md": "A column `grade` has these values in 7 rows: `A`, `B`, `A`, `NULL`, `C`, `B`, `NULL`. What does `SELECT COUNT(DISTINCT grade) FROM results;` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "3", "correct": true},
+      {"text": "4", "correct": false},
+      {"text": "5", "correct": false},
+      {"text": "7", "correct": false}
+    ],
+    "hints": ["List the unique values first, and decide whether NULL counts as a value."],
+    "solution": {
+      "explanation_md": "COUNT(DISTINCT grade) counts unique non-NULL values. The unique non-NULL grades are A, B and C, so the result is 3. The answer 4 wrongly counts NULL as a value. The answer 5 is COUNT(grade), which counts non-NULL rows including duplicates. The answer 7 is COUNT(*), which counts every row."
+    },
+    "tags": ["count", "distinct", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-count-variants",
+    "question_type": "short_answer",
+    "title": "Explain the three COUNT forms",
+    "body_md": "Explain the difference between `COUNT(*)`, `COUNT(column)` and `COUNT(DISTINCT column)`. Mention how each treats NULLs and duplicate values.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about rows versus values.", "Use a small example column with a NULL and a repeated value."],
+    "solution": {
+      "explanation_md": "COUNT(*) counts rows. It includes rows that have NULLs and rows that repeat values. COUNT(column) counts the rows where that column is not NULL, so NULLs are skipped, but duplicate values are still counted. COUNT(DISTINCT column) counts the different non-NULL values, so both NULLs and duplicates are ignored. For example, if a column has A, A, NULL, B, then COUNT(*) is 4, COUNT(column) is 3 and COUNT(DISTINCT column) is 2. On an empty table, all three return 0."
+    },
+    "tags": ["count", "null", "distinct"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-delete-duplicates",
+    "question_type": "mcq",
+    "title": "Purpose of ROW_NUMBER for duplicates",
+    "body_md": "When removing duplicate rows, why is `ROW_NUMBER() OVER (PARTITION BY email ORDER BY id)` useful?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It deletes the duplicate rows by itself", "correct": false},
+      {"text": "It numbers rows inside each email group so extra copies can be found", "correct": true},
+      {"text": "It sorts the whole table permanently by id", "correct": false},
+      {"text": "It adds a unique constraint on the email column", "correct": false}
+    ],
+    "hints": ["ROW_NUMBER is a window function that only labels rows."],
+    "solution": {
+      "explanation_md": "ROW_NUMBER with PARTITION BY gives each row a number within its group of equal emails. The first row in each group gets 1, and any row with a number above 1 is an extra copy that can be deleted. The function itself never deletes anything. It does not permanently sort the table, because the ORDER BY applies only inside the window. It also does not create a constraint, which would need ALTER TABLE."
+    },
+    "tags": ["row-number", "duplicates", "window-function"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-delete-duplicates",
+    "question_type": "mcq",
+    "title": "Choosing which duplicate to keep",
+    "body_md": "A table has rows with duplicate emails. You number rows with `ROW_NUMBER() OVER (PARTITION BY email ORDER BY id)` and delete rows where the number is greater than 1. Which row is kept in each group?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The row with the largest id", "correct": false},
+      {"text": "A random row chosen by the database", "correct": false},
+      {"text": "The row with the smallest id", "correct": true},
+      {"text": "None, because all rows in the group are deleted", "correct": false}
+    ],
+    "hints": ["Rows are numbered following ORDER BY id in ascending order."],
+    "solution": {
+      "explanation_md": "ORDER BY id sorts each group from the smallest id upward, so the row with the smallest id gets number 1 and is kept. Only rows numbered above 1 are deleted. The choice is not random, because the ORDER BY makes it predictable. To keep the largest id instead, you would write ORDER BY id DESC. Not all rows are deleted, since the row numbered 1 never matches the condition."
+    },
+    "tags": ["duplicates", "row-number"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-delete-duplicates",
+    "question_type": "mcq",
+    "title": "Duplicate removal using a self-join",
+    "body_md": "In a self-join approach to remove duplicate emails while keeping the row with the smallest id, which condition identifies the rows to delete?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "a.email = b.email AND a.id > b.id, delete a", "correct": true},
+      {"text": "a.email = b.email AND a.id < b.id, delete a", "correct": false},
+      {"text": "a.email <> b.email AND a.id > b.id, delete a", "correct": false},
+      {"text": "a.id = b.id, delete a", "correct": false}
+    ],
+    "hints": ["A row to delete must have another row with the same email and a smaller id."],
+    "solution": {
+      "explanation_md": "Joining the table to itself as a and b with a.email = b.email and a.id > b.id finds every row a for which a smaller-id copy b exists. Deleting those rows a keeps only the smallest id in each group. The option with a.id < b.id would delete the smaller ids and keep the largest. The option with different emails would match unrelated rows. The option a.id = b.id only matches each row to itself, so it finds no duplicates."
+    },
+    "tags": ["self-join", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-delete-duplicates",
+    "question_type": "short_answer",
+    "title": "Safe process for removing duplicates",
+    "body_md": "Describe how you would safely remove duplicate rows from a table while keeping exactly one copy of each. Include at least two safety steps.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Decide what makes two rows the same, and which one to keep.", "Think about checking before you delete."],
+    "solution": {
+      "explanation_md": "First decide which columns define a duplicate, for example email, and which copy to keep, for example the smallest id. Then number the rows in each group using ROW_NUMBER with PARTITION BY on those columns and ORDER BY on the id. Run a SELECT first to view the rows where the number is above 1 and confirm they are the right ones. Take a backup or copy of the table, and run the DELETE inside a transaction so you can roll back if the result looks wrong. After deleting, verify with a GROUP BY and HAVING query that no duplicates remain. Consider adding a unique constraint to prevent them in future."
+    },
+    "tags": ["duplicates", "safety"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-delete",
+    "question_type": "mcq",
+    "title": "DELETE without WHERE",
+    "body_md": "What happens when you run `DELETE FROM orders;` with no WHERE clause?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The statement fails with a syntax error", "correct": false},
+      {"text": "The table is dropped from the database", "correct": false},
+      {"text": "Only the first row is deleted", "correct": false},
+      {"text": "All rows are deleted but the table structure remains", "correct": true}
+    ],
+    "hints": ["DELETE works on rows, not on the table definition."],
+    "solution": {
+      "explanation_md": "Without a WHERE clause, DELETE applies to every row, so the table becomes empty. The table itself, with its columns and constraints, still exists. Dropping the table needs DROP TABLE. The statement is valid syntax, so it does not fail. It also does not delete just one row, because there is no limit unless you add one in a database that supports it."
+    },
+    "tags": ["delete", "where"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-delete",
+    "question_type": "mcq",
+    "title": "DELETE versus TRUNCATE versus DROP",
+    "body_md": "Which statement correctly describes the difference between DELETE, TRUNCATE and DROP TABLE?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "DELETE can remove selected rows, TRUNCATE removes all rows, DROP TABLE removes the table itself", "correct": true},
+      {"text": "DELETE removes the table, TRUNCATE removes selected rows, DROP removes all rows", "correct": false},
+      {"text": "All three remove only rows and keep the table", "correct": false},
+      {"text": "DELETE and DROP are the same, and only TRUNCATE uses WHERE", "correct": false}
+    ],
+    "hints": ["Only one of the three accepts a WHERE clause."],
+    "solution": {
+      "explanation_md": "DELETE can use WHERE to remove only chosen rows. TRUNCATE removes all rows from a table but keeps the table structure. DROP TABLE removes the table definition and its data completely. The other options mix up these roles. TRUNCATE does not accept a WHERE clause, and DROP does not just remove rows."
+    },
+    "tags": ["delete", "truncate", "drop"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-delete",
+    "question_type": "mcq",
+    "title": "Foreign key blocking a delete",
+    "body_md": "A table `orders` has a foreign key `customer_id` that refers to `customers(id)`, with no cascade rule. You try to delete a customer who still has orders. What usually happens?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The customer is deleted and the orders are silently kept with a dangling reference", "correct": false},
+      {"text": "The database deletes all the orders automatically", "correct": false},
+      {"text": "The delete is rejected with a foreign key constraint error", "correct": true},
+      {"text": "The customer id in the orders is changed to 0", "correct": false}
+    ],
+    "hints": ["Think about what a foreign key is meant to protect."],
+    "solution": {
+      "explanation_md": "A foreign key keeps child rows pointing to valid parent rows. If no cascade or set-null rule is defined, deleting a parent that still has child rows is rejected with a constraint error. Dangling references are exactly what foreign keys prevent. Orders are only deleted automatically if ON DELETE CASCADE is defined. The database never changes ids to 0 by itself."
+    },
+    "tags": ["delete", "foreign-key"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-delete",
+    "question_type": "short_answer",
+    "title": "Preventing accidental data loss with DELETE",
+    "body_md": "A colleague must delete all cancelled orders from a production table. Explain the risks of the DELETE statement and how to carry it out safely.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about the missing WHERE clause.", "Think about checking first and being able to undo."],
+    "solution": {
+      "explanation_md": "The biggest risk is forgetting or mistyping the WHERE clause, which deletes every row. Other risks are a condition that matches more rows than intended and foreign key effects on related tables. To be safe, first run a SELECT with the same WHERE condition and check the rows and the count. Take a backup, or at least copy the rows to be deleted. Run the DELETE inside a transaction, check the number of affected rows, and only then commit. If the count looks wrong, roll back. Where possible, also consider a soft delete using a status column."
+    },
+    "tags": ["delete", "safety"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-correlated-subquery",
+    "question_type": "mcq",
+    "title": "Defining a correlated subquery",
+    "body_md": "What makes a subquery \"correlated\"?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It is written inside the FROM clause", "correct": false},
+      {"text": "It returns more than one column", "correct": false},
+      {"text": "It always uses the EXISTS keyword", "correct": false},
+      {"text": "It refers to a column from the outer query", "correct": true}
+    ],
+    "hints": ["Ask whether the inner query could run on its own."],
+    "solution": {
+      "explanation_md": "A correlated subquery uses a column from the outer query, so it cannot run independently. Its position in FROM does not matter, because a subquery in FROM can be uncorrelated. The number of columns returned is unrelated. EXISTS is often used with correlated subqueries, but it is not required, as the salary comparison with a department average shows."
+    },
+    "tags": ["subquery", "correlated"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-correlated-subquery",
+    "question_type": "mcq",
+    "title": "Reading a correlated subquery",
+    "body_md": "Consider:\n\n`SELECT name FROM employees e WHERE salary > (SELECT AVG(salary) FROM employees WHERE dept_id = e.dept_id);`\n\nWhat does this query return?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Employees earning more than the average salary of the whole company", "correct": false},
+      {"text": "Employees earning more than the average salary of their own department", "correct": true},
+      {"text": "The employee with the highest salary in each department", "correct": false},
+      {"text": "Employees earning exactly the average of their department", "correct": false}
+    ],
+    "hints": ["Look at what `dept_id = e.dept_id` does inside the subquery."],
+    "solution": {
+      "explanation_md": "For each outer employee e, the subquery calculates the average salary of employees with the same dept_id. The outer row is kept only if its salary is greater than that average. So the comparison is against the department average, not the company average, which would need an uncorrelated subquery. The query does not pick only the top earner, since anyone above the average qualifies. Strict greater than also excludes employees earning exactly the average."
+    },
+    "tags": ["subquery", "correlated"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-correlated-subquery",
+    "question_type": "mcq",
+    "title": "Correlated subquery with EXISTS",
+    "body_md": "You want all customers who have placed at least one order. Which query is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "SELECT name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);", "correct": true},
+      {"text": "SELECT name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id <> c.id);", "correct": false},
+      {"text": "SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);", "correct": false},
+      {"text": "SELECT name FROM customers c WHERE c.id = (SELECT customer_id FROM orders);", "correct": false}
+    ],
+    "hints": ["The inner query must link each order to the current customer."],
+    "solution": {
+      "explanation_md": "The first query links orders to the current customer with o.customer_id = c.id, and EXISTS is true when at least one matching order is found. The second uses <>, which would be true for almost any customer if any other customer has orders. The third uses NOT EXISTS, so it returns customers with no orders. The fourth compares one id with a subquery that can return many rows, which can cause an error and is not correlated to each customer."
+    },
+    "tags": ["exists", "correlated"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-correlated-subquery",
+    "question_type": "short_answer",
+    "title": "Correlated subquery execution and performance",
+    "body_md": "Explain how a correlated subquery is evaluated logically and why it may be slow on a large table. Name one alternative approach.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think of an outer loop and an inner query repeated for each outer row.", "Joins or window functions may help."],
+    "solution": {
+      "explanation_md": "Logically, the database takes each row of the outer query, passes its value to the inner query, and runs the inner query to decide whether to keep that row. This means the inner query is evaluated once per outer row, which can be costly when the outer table has millions of rows, especially without a helpful index on the linking column. In practice, an optimizer may rewrite the query into a join, so the real behaviour varies. Common alternatives are a JOIN with a grouped derived table, or a window function such as AVG with OVER (PARTITION BY dept_id). Indexing the correlated column also helps."
+    },
+    "tags": ["subquery", "performance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-date-time-functions",
+    "question_type": "mcq",
+    "title": "Getting the current date",
+    "body_md": "Which of these is a standard SQL way to get the current date?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "TODAY_DATE()", "correct": false},
+      {"text": "CURRENT_DATE", "correct": true},
+      {"text": "GET_DATE_NOW", "correct": false},
+      {"text": "DATE_TODAY", "correct": false}
+    ],
+    "hints": ["It is a keyword written without parentheses in standard SQL."],
+    "solution": {
+      "explanation_md": "CURRENT_DATE is part of standard SQL and is supported by many databases such as PostgreSQL and MySQL. The other names are not real SQL functions or keywords. Some databases also provide their own options, such as NOW() in MySQL and PostgreSQL or GETDATE() in SQL Server, but the invented names listed here do not exist."
+    },
+    "tags": ["date", "current-date"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-date-time-functions",
+    "question_type": "mcq",
+    "title": "Extracting a year from a date",
+    "body_md": "In standard SQL and in PostgreSQL, which expression returns the year from a column `order_date`?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "EXTRACT(YEAR FROM order_date)", "correct": true},
+      {"text": "GETYEAR(order_date, 'yyyy')", "correct": false},
+      {"text": "SUBSTRING_YEAR(order_date)", "correct": false},
+      {"text": "YEAR_OF(order_date)", "correct": false}
+    ],
+    "hints": ["The function name is EXTRACT, and it uses the FROM keyword."],
+    "solution": {
+      "explanation_md": "EXTRACT(YEAR FROM order_date) is the standard form and works in PostgreSQL and in MySQL. Some databases also offer YEAR(order_date) as a shortcut. The other options are not real SQL functions. Remember that syntax for date functions differs between databases, so you should check the one you use."
+    },
+    "tags": ["date", "extract"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-date-time-functions",
+    "question_type": "mcq",
+    "title": "Date difference in MySQL",
+    "body_md": "In MySQL, a table has `start_date = '2024-03-01'` and `end_date = '2024-03-11'`. What does `SELECT DATEDIFF(end_date, start_date);` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "-10", "correct": false},
+      {"text": "11", "correct": false},
+      {"text": "1", "correct": false},
+      {"text": "10", "correct": true}
+    ],
+    "hints": ["MySQL DATEDIFF returns the first date minus the second date, in days."],
+    "solution": {
+      "explanation_md": "MySQL DATEDIFF(a, b) returns a minus b in days. From 1 March to 11 March is 10 days, so the result is 10. The answer -10 would result if the arguments were reversed. The answer 11 wrongly counts both end days. The answer 1 would apply if only the month part were compared. Note that SQL Server uses a different argument order, DATEDIFF(day, start, end)."
+    },
+    "tags": ["date", "datediff"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-date-time-functions",
+    "question_type": "short_answer",
+    "title": "Orders from the last 30 days",
+    "body_md": "Describe in words how you would find all orders placed in the last 30 days, and mention one pitfall related to dates versus timestamps. Do not write code.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["You need the current date and a way to subtract 30 days.", "Think about what happens to the time part of a timestamp."],
+    "solution": {
+      "explanation_md": "Take the current date or timestamp, subtract an interval of 30 days to get a start point, and select orders whose order date is greater than or equal to that start point. The function names differ by database, for example INTERVAL arithmetic in PostgreSQL, DATE_SUB or DATE_ADD in MySQL, and DATEADD in SQL Server. A common pitfall is comparing a timestamp column with a plain date. A value such as today at 3 pm is greater than today at midnight, so an upper limit written as a date can miss rows from the last day. Another pitfall is ignoring time zones."
+    },
+    "tags": ["date", "interval"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-key-types",
+    "question_type": "mcq",
+    "title": "Defining a candidate key",
+    "body_md": "Which statement best defines a candidate key?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Any column that holds text data", "correct": false},
+      {"text": "A minimal set of columns that uniquely identifies every row", "correct": true},
+      {"text": "A column that refers to another table", "correct": false},
+      {"text": "Any set of columns, minimal or not, that is unique", "correct": false}
+    ],
+    "hints": ["The word \"minimal\" matters here."],
+    "solution": {
+      "explanation_md": "A candidate key is a minimal set of columns that uniquely identifies rows. Minimal means no column can be removed without losing uniqueness. The last option describes a super key, which need not be minimal. The option about referring to another table describes a foreign key. Data type has nothing to do with being a key."
+    },
+    "tags": ["keys", "candidate-key"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-key-types",
+    "question_type": "mcq",
+    "title": "Identifying an alternate key",
+    "body_md": "A table `employees(emp_id, email, name)` has two unique columns: `emp_id` and `email`. The designer chooses `emp_id` as the primary key. What is `email`?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A foreign key", "correct": false},
+      {"text": "A composite key", "correct": false},
+      {"text": "An alternate key", "correct": true},
+      {"text": "A super key that is not a candidate key", "correct": false}
+    ],
+    "hints": ["Both columns are candidate keys, but only one becomes primary."],
+    "solution": {
+      "explanation_md": "Both emp_id and email are candidate keys. The one chosen as primary is emp_id, so the remaining candidate key, email, is the alternate key. It is not a foreign key because it does not refer to another table. It is not composite because it has one column. It is not a super key that fails to be a candidate key, because by itself it is already minimal."
+    },
+    "tags": ["keys", "alternate-key"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-key-types",
+    "question_type": "mcq",
+    "title": "Composite key example",
+    "body_md": "In a table `enrollments(student_id, course_id, grade)`, a student can take many courses and a course can have many students, but a student enrolls in a given course only once. Which choice is the best key?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "student_id alone", "correct": false},
+      {"text": "grade alone", "correct": false},
+      {"text": "course_id alone", "correct": false},
+      {"text": "(student_id, course_id) together", "correct": true}
+    ],
+    "hints": ["Check which single columns repeat across rows."],
+    "solution": {
+      "explanation_md": "student_id repeats when a student takes several courses, and course_id repeats when many students join one course, so neither is unique alone. Together, the pair (student_id, course_id) is unique under the stated rule, which makes it a composite key. The grade column can repeat across many rows and cannot identify a row."
+    },
+    "tags": ["keys", "composite-key"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-key-types",
+    "question_type": "short_answer",
+    "title": "Super key versus candidate key",
+    "body_md": "Explain the relationship between a super key and a candidate key. Use a small example table to support your answer.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Every candidate key is a super key, but the reverse is not true."],
+    "solution": {
+      "explanation_md": "A super key is any set of columns whose values are unique for every row. A candidate key is a super key that is minimal, meaning that removing any column breaks uniqueness. So every candidate key is a super key, but not every super key is a candidate key. Example: in students(student_id, email, name), if student_id is unique, then student_id is a candidate key. The set (student_id, name) is also a super key because it is unique, but it is not minimal, since name can be removed. The designer then picks one candidate key as the primary key."
+    },
+    "tags": ["keys", "super-key"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-concurrency-anomalies",
+    "question_type": "mcq",
+    "title": "Spotting a dirty read",
+    "body_md": "Transaction A updates a balance from 100 to 50 but has not committed. Transaction B reads 50. Then A rolls back. Which problem happened to B?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Phantom read", "correct": false},
+      {"text": "Lost commit", "correct": false},
+      {"text": "Non-repeatable read", "correct": false},
+      {"text": "Dirty read", "correct": true}
+    ],
+    "hints": ["B read data that was never committed."],
+    "solution": {
+      "explanation_md": "A dirty read happens when a transaction reads uncommitted data from another transaction. B saw 50, a value that was rolled back and never became real. A non-repeatable read involves committed changes between two reads of the same row. A phantom read involves a changed set of rows. Lost commit is not one of the standard read anomalies."
+    },
+    "tags": ["transactions", "dirty-read"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-concurrency-anomalies",
+    "question_type": "mcq",
+    "title": "Spotting a non-repeatable read",
+    "body_md": "Transaction A reads a product price and sees 200. Transaction B updates the same price to 250 and commits. A reads the same row again and sees 250. Which anomaly is this?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Non-repeatable read", "correct": true},
+      {"text": "Dirty read", "correct": false},
+      {"text": "Phantom read", "correct": false},
+      {"text": "Deadlock", "correct": false}
+    ],
+    "hints": ["The same row gave two different values, and the change was committed."],
+    "solution": {
+      "explanation_md": "In a non-repeatable read, the same row is read twice in one transaction and returns different values because another transaction committed a change in between. It is not a dirty read, because the changed value was committed. It is not a phantom read, because the issue concerns one row's value, not the set of rows matching a condition. A deadlock is when transactions wait for each other forever, which did not happen here."
+    },
+    "tags": ["transactions", "non-repeatable-read"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-concurrency-anomalies",
+    "question_type": "mcq",
+    "title": "Spotting a phantom read",
+    "body_md": "Transaction A runs `SELECT * FROM orders WHERE amount > 500` and gets 3 rows. Transaction B inserts a new order with amount 700 and commits. A runs the same query again and gets 4 rows. Which anomaly is this?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Dirty read", "correct": false},
+      {"text": "Phantom read", "correct": true},
+      {"text": "Non-repeatable read of a single row", "correct": false},
+      {"text": "Rollback anomaly", "correct": false}
+    ],
+    "hints": ["A new row appeared in the result set."],
+    "solution": {
+      "explanation_md": "A phantom read occurs when repeating the same query inside one transaction returns a different set of rows, because another transaction inserted or deleted matching rows and committed. Here a new matching row appeared. It is not a dirty read, since the inserted row was committed. It differs from a non-repeatable read, which is about an existing row changing value. Rollback anomaly is not a standard term for this."
+    },
+    "tags": ["transactions", "phantom-read"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-concurrency-anomalies",
+    "question_type": "short_answer",
+    "title": "Isolation levels and anomalies",
+    "body_md": "Explain the trade-off between using a stricter transaction isolation level and a looser one. Mention at least two of the three read anomalies in your answer.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Stricter levels block more anomalies but may cost performance."],
+    "solution": {
+      "explanation_md": "Isolation levels control how much concurrent transactions can see of each other's work. A looser level such as READ UNCOMMITTED allows dirty reads, where uncommitted data is visible, and gives high concurrency. A stricter level such as SERIALIZABLE aims to prevent dirty reads, non-repeatable reads and phantom reads, so results are more reliable. The cost is that stricter levels may use more locking or cause more waiting, retries or aborts, so throughput can fall. The SQL standard defines the levels, but real databases implement them differently, so you should read the documentation. Choose the lowest level that still protects the correctness your application needs."
+    },
+    "tags": ["transactions", "isolation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-command-categories",
+    "question_type": "mcq",
+    "title": "Which command is DDL",
+    "body_md": "Which of the following statements belongs to DDL (Data Definition Language)?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "INSERT", "correct": false},
+      {"text": "ALTER", "correct": true},
+      {"text": "COMMIT", "correct": false},
+      {"text": "GRANT", "correct": false}
+    ],
+    "hints": ["DDL commands change the structure of database objects."],
+    "solution": {
+      "explanation_md": "ALTER changes the structure of an object such as a table, so it is DDL. INSERT is DML because it adds data. COMMIT is TCL because it saves a transaction. GRANT is DCL because it gives permissions."
+    },
+    "tags": ["ddl", "commands"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-command-categories",
+    "question_type": "mcq",
+    "title": "Which command is TCL",
+    "body_md": "Which group of commands belongs to TCL (Transaction Control Language)?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "GRANT, REVOKE", "correct": false},
+      {"text": "INSERT, UPDATE, DELETE", "correct": false},
+      {"text": "COMMIT, ROLLBACK, SAVEPOINT", "correct": true},
+      {"text": "CREATE, DROP, TRUNCATE", "correct": false}
+    ],
+    "hints": ["TCL commands decide whether changes are saved or undone."],
+    "solution": {
+      "explanation_md": "COMMIT, ROLLBACK and SAVEPOINT manage transactions, so they are TCL. GRANT and REVOKE are DCL because they manage permissions. INSERT, UPDATE and DELETE are DML because they change data. CREATE, DROP and TRUNCATE are usually listed under DDL."
+    },
+    "tags": ["tcl", "commands"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-command-categories",
+    "question_type": "mcq",
+    "title": "Classifying TRUNCATE",
+    "body_md": "In the usual classification of SQL commands, where does `TRUNCATE TABLE` belong?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "DML", "correct": false},
+      {"text": "DCL", "correct": false},
+      {"text": "DQL", "correct": false},
+      {"text": "DDL", "correct": true}
+    ],
+    "hints": ["It empties a table in a way that is not a normal row-by-row data change."],
+    "solution": {
+      "explanation_md": "TRUNCATE is usually classified as DDL, even though it removes data, because it works at the table level rather than deleting selected rows. DELETE is the DML command for removing rows. DCL deals with permissions, and DQL deals with reading data through SELECT. Some sources may classify things slightly differently, but DDL is the common answer."
+    },
+    "tags": ["ddl", "truncate"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-command-categories",
+    "question_type": "short_answer",
+    "title": "Explaining the five command groups",
+    "body_md": "Briefly explain the five SQL command groups DDL, DML, DQL, DCL and TCL, and give one example command for each.",
+    "difficulty": "easy",
+    "estimated_minutes": 4,
+    "hints": ["Think about what each group is used for: structure, data, reading, permissions, transactions."],
+    "solution": {
+      "explanation_md": "DDL (Data Definition Language) defines or changes structure, for example CREATE TABLE. DML (Data Manipulation Language) changes data in tables, for example INSERT or UPDATE. DQL (Data Query Language) reads data, and its main command is SELECT. DCL (Data Control Language) controls access and permissions, for example GRANT. TCL (Transaction Control Language) manages transactions, for example COMMIT or ROLLBACK. Some books place SELECT under DML, so the number of groups can vary between sources."
+    },
+    "tags": ["commands", "classification"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-group-by",
+    "question_type": "mcq",
+    "title": "Output rows of GROUP BY",
+    "body_md": "A table `employees` has 3 distinct values in the `dept` column across 10 rows. How many rows does `SELECT dept, COUNT(*) FROM employees GROUP BY dept;` return?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "10", "correct": false},
+      {"text": "1", "correct": false},
+      {"text": "3", "correct": true},
+      {"text": "13", "correct": false}
+    ],
+    "hints": ["GROUP BY returns one row per group."],
+    "solution": {
+      "explanation_md": "GROUP BY produces one output row for each distinct group. With 3 distinct dept values, the result has 3 rows, each with a count of its group. It would return 10 rows only without grouping. It would return 1 row if there were no GROUP BY and only an aggregate was selected. The number 13 has no meaning here."
+    },
+    "tags": ["group-by", "aggregate"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-group-by",
+    "question_type": "mcq",
+    "title": "Valid SELECT with GROUP BY",
+    "body_md": "Table `employees(name, dept, salary)`. Which query follows the standard rule for GROUP BY?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "SELECT name, SUM(salary) FROM employees GROUP BY dept;", "correct": false},
+      {"text": "SELECT dept, name FROM employees GROUP BY dept;", "correct": false},
+      {"text": "SELECT dept, AVG(salary) FROM employees GROUP BY dept;", "correct": true},
+      {"text": "SELECT salary FROM employees GROUP BY dept;", "correct": false}
+    ],
+    "hints": ["Each selected column must be grouped or inside an aggregate function."],
+    "solution": {
+      "explanation_md": "In the correct query, dept is in the GROUP BY and salary is inside AVG, so every selected item has a single value per group. In the first option, name is neither grouped nor aggregated. In the second, name is again ungrouped. In the fourth, salary is ungrouped. Standard SQL rejects these, although some databases allow them in relaxed modes, which can give unreliable results."
+    },
+    "tags": ["group-by", "select-rule"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-group-by",
+    "question_type": "mcq",
+    "title": "WHERE versus HAVING",
+    "body_md": "You want only departments that have more than 5 employees. Which is the correct way to filter?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "WHERE COUNT(*) > 5 before GROUP BY", "correct": false},
+      {"text": "HAVING COUNT(*) > 5 after GROUP BY", "correct": true},
+      {"text": "ORDER BY COUNT(*) > 5", "correct": false},
+      {"text": "GROUP BY COUNT(*) > 5", "correct": false}
+    ],
+    "hints": ["The condition applies to groups, not to individual rows."],
+    "solution": {
+      "explanation_md": "HAVING filters groups after aggregation, so HAVING COUNT(*) > 5 keeps only departments with more than 5 rows. WHERE filters individual rows before grouping, so aggregate functions are not allowed in it. ORDER BY only sorts results and does not remove groups. GROUP BY expects columns or expressions to group on, not a filter condition."
+    },
+    "tags": ["group-by", "having"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-group-by",
+    "question_type": "short_answer",
+    "title": "Explain GROUP BY with WHERE and HAVING",
+    "body_md": "Explain how GROUP BY works and how WHERE and HAVING differ when used in the same query. Mention the rule for columns in the SELECT list.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about the order: filter rows, group, filter groups."],
+    "solution": {
+      "explanation_md": "GROUP BY collects rows with the same values in the chosen columns into groups, and aggregate functions such as COUNT, SUM or AVG then give one result per group. WHERE runs first and filters individual rows before grouping, so it cannot use aggregate functions. HAVING runs after grouping and filters whole groups, often using aggregates. For example, you can use WHERE to ignore inactive employees and HAVING to keep only departments with more than five of the remaining employees. In the SELECT list, every column must either appear in GROUP BY or be inside an aggregate function, because each group produces a single output row."
+    },
+    "tags": ["group-by", "where", "having"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-stored-procedures",
+    "question_type": "mcq",
+    "title": "What is a stored procedure",
+    "body_md": "What is a stored procedure?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A saved, named block of SQL kept in the database that can be called with parameters", "correct": true},
+      {"text": "A backup copy of a table stored on disk", "correct": false},
+      {"text": "A type of index used to speed up searches", "correct": false},
+      {"text": "A rule that stops duplicate values in a column", "correct": false}
+    ],
+    "hints": ["Think of it as a reusable routine stored inside the database."],
+    "solution": {
+      "explanation_md": "A stored procedure is a named set of SQL statements saved in the database. You run it by calling its name, and it can accept parameters. A backup copy of a table is unrelated to procedures. An index speeds up lookups and does not run logic. A rule that prevents duplicates describes a unique constraint."
+    },
+    "tags": ["stored-procedure", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-stored-procedures",
+    "question_type": "mcq",
+    "title": "Benefit of stored procedures",
+    "body_md": "Which is a genuine advantage of using stored procedures?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "They make the code identical across all database systems", "correct": false},
+      {"text": "They remove the need for any testing", "correct": false},
+      {"text": "They can reduce network calls and let you grant access to a routine instead of to tables", "correct": true},
+      {"text": "They always run faster than any plain query", "correct": false}
+    ],
+    "hints": ["Think about what the application sends to the server and about permissions."],
+    "solution": {
+      "explanation_md": "A procedure lets an application send one call instead of many statements, which can reduce network traffic. You can also give a user permission to run the procedure without giving direct table access. Syntax is not the same across databases, so the portability claim is wrong. Procedures still need testing. They are not always faster than a plain query, because speed depends on the work being done."
+    },
+    "tags": ["stored-procedure", "advantages"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-stored-procedures",
+    "question_type": "mcq",
+    "title": "Stored procedure versus view",
+    "body_md": "Which statement correctly compares a stored procedure with a view?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A view takes parameters, but a procedure does not", "correct": false},
+      {"text": "A procedure can contain several statements and logic, while a view stores a single query", "correct": true},
+      {"text": "Both are the same thing under different names", "correct": false},
+      {"text": "A view can contain loops, but a procedure cannot", "correct": false}
+    ],
+    "hints": ["A view is a saved SELECT. A procedure is a saved routine."],
+    "solution": {
+      "explanation_md": "A view stores one SELECT query that you can use like a table. A stored procedure is a routine that can hold several statements, conditions, loops and parameters, depending on the database. The claim that a view takes parameters while a procedure does not is reversed. They are different objects, not the same thing. Loops belong to procedural code in procedures, not to views."
+    },
+    "tags": ["stored-procedure", "view"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-stored-procedures",
+    "question_type": "short_answer",
+    "title": "Pros and cons of stored procedures",
+    "body_md": "Give two advantages and two disadvantages of using stored procedures in an application.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about reuse and network calls, then portability and maintenance."],
+    "solution": {
+      "explanation_md": "Advantages: first, reuse, because logic is written once and called from many places. Second, fewer network round trips, since one call can run many statements, and access can be controlled by giving users permission to run the procedure instead of touching tables. Disadvantages: first, portability, because procedural syntax differs between databases, so moving to another system can be costly. Second, maintenance, because logic in the database can be harder to version, test and debug than application code, and too much business logic there can become messy. A balanced design keeps heavy data work in procedures when it helps and the rest in application code."
+    },
+    "tags": ["stored-procedure", "trade-offs"]
+  }
+]

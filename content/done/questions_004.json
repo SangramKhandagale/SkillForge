@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "verbal-one-word-substitution",
+    "question_type": "mcq",
+    "title": "Lover of books",
+    "body_md": "Choose the single word that best replaces the phrase: **a person who loves books**.",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Bibliographer", "correct": false},
+      {"text": "Bibliophile", "correct": true},
+      {"text": "Librarian", "correct": false},
+      {"text": "Biologist", "correct": false}
+    ],
+    "hints": ["The ending -phile means a lover of something."],
+    "solution": {
+      "explanation_md": "**Bibliophile** is right because *biblio* relates to books and *-phile* means lover. A bibliographer writes or studies lists of books. A librarian looks after a library. A biologist studies living things."
+    },
+    "tags": ["vocabulary", "word-roots"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-one-word-substitution",
+    "question_type": "mcq",
+    "title": "Fear of open spaces",
+    "body_md": "Which word means **an abnormal fear of open or crowded public places**?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Claustrophobia", "correct": false},
+      {"text": "Xenophobia", "correct": false},
+      {"text": "Agoraphobia", "correct": true},
+      {"text": "Acrophobia", "correct": false}
+    ],
+    "hints": ["Think of which phobia is the opposite of fear of closed spaces."],
+    "solution": {
+      "explanation_md": "**Agoraphobia** is the fear of open or crowded public places. Claustrophobia is the fear of closed spaces. Xenophobia is fear or dislike of strangers or foreigners. Acrophobia is the fear of heights."
+    },
+    "tags": ["phobias", "vocabulary"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-one-word-substitution",
+    "question_type": "mcq",
+    "title": "Speech without preparation",
+    "body_md": "Choose the one word for: **something said or done without any preparation**.",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Soliloquy", "correct": false},
+      {"text": "Eulogy", "correct": false},
+      {"text": "Monologue", "correct": false},
+      {"text": "Impromptu", "correct": true}
+    ],
+    "hints": ["The right word describes a speech given on the spot."],
+    "solution": {
+      "explanation_md": "**Impromptu** means done without preparation. A soliloquy is speaking one's thoughts aloud when alone. A eulogy is a speech praising someone who has died. A monologue is a long speech by one person, and it may be fully planned."
+    },
+    "tags": ["vocabulary", "speech"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-one-word-substitution",
+    "question_type": "short_answer",
+    "title": "Using word roots",
+    "body_md": "Explain how knowing word roots can help you solve one word substitution questions. Use the words **philanthropist** and **claustrophobia** as examples.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Break each word into two parts and give the meaning of each part."],
+    "solution": {
+      "explanation_md": "Many English words are built from Greek or Latin parts. If you know the parts, you can guess the meaning of a new word. In *philanthropist*, *phil* means love and *anthropos* means human. So the word means a person who loves humankind and often gives money or help to others. In *claustrophobia*, *claustro* relates to a closed space and *phobia* means fear. So it means fear of enclosed places. During a test, match the parts of each option with the key words in the phrase. This also helps you remove wrong options quickly."
+    },
+    "tags": ["word-roots", "strategy"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-subject-verb-agreement",
+    "question_type": "mcq",
+    "title": "List of names",
+    "body_md": "Choose the correct verb: *The list of names ___ on the notice board.*",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "are", "correct": false},
+      {"text": "is", "correct": true},
+      {"text": "were", "correct": false},
+      {"text": "have been", "correct": false}
+    ],
+    "hints": ["Find the real subject. It is not the noun right before the verb."],
+    "solution": {
+      "explanation_md": "The real subject is **list**, which is singular, so the verb is **is**. The phrase *of names* only adds detail. The options *are*, *were* and *have been* are plural, so they do not match the subject."
+    },
+    "tags": ["subject-verb", "grammar"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-subject-verb-agreement",
+    "question_type": "mcq",
+    "title": "Neither teacher nor students",
+    "body_md": "Choose the correct verb: *Neither the teacher nor the students ___ aware of the change in the timetable.*",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "was", "correct": false},
+      {"text": "is", "correct": false},
+      {"text": "were", "correct": true},
+      {"text": "has been", "correct": false}
+    ],
+    "hints": ["With neither...nor, the verb agrees with the subject closest to it."],
+    "solution": {
+      "explanation_md": "With *neither...nor*, the verb agrees with the nearer subject. The nearer subject is **students**, which is plural. The sentence is also in the past, so the answer is **were**. The options *was*, *is* and *has been* are singular."
+    },
+    "tags": ["subject-verb", "neither-nor"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-subject-verb-agreement",
+    "question_type": "mcq",
+    "title": "Each of the candidates",
+    "body_md": "Choose the correct verb: *Each of the candidates ___ given a separate number.*",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "were", "correct": false},
+      {"text": "are", "correct": false},
+      {"text": "have been", "correct": false},
+      {"text": "was", "correct": true}
+    ],
+    "hints": ["The word each is always treated as singular."],
+    "solution": {
+      "explanation_md": "The subject is **each**, which is singular, so the verb must be singular: **was**. The plural noun *candidates* comes after *of* and does not decide the verb. The options *were*, *are* and *have been* are all plural."
+    },
+    "tags": ["subject-verb", "singular-subjects"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-subject-verb-agreement",
+    "question_type": "short_answer",
+    "title": "Uncountable and collective nouns",
+    "body_md": "Why is the sentence *The news are good* wrong? Give the corrected sentence. Then explain how to choose the verb when the subject is a collective noun such as *committee*.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Ask whether news can be counted. For collective nouns, ask whether the group acts as one unit."],
+    "solution": {
+      "explanation_md": "*News* is an uncountable noun. It looks plural because it ends in s, but it is treated as singular. The correct sentence is *The news is good*. A collective noun names a group. If the group acts as one unit, use a singular verb, as in *The committee has approved the plan*. If the members act separately, a plural verb is possible, as in *The committee are arguing among themselves*, though this is less common. In most test questions, treat the collective noun as singular unless the sentence clearly shows the members acting individually."
+    },
+    "tags": ["subject-verb", "collective-nouns"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-pipes-cisterns",
+    "question_type": "mcq",
+    "title": "Two inlet pipes together",
+    "body_md": "Pipe A can fill a tank in 10 hours and pipe B can fill it in 15 hours. If both are opened together, how long will they take to fill the empty tank?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "6 hours", "correct": true},
+      {"text": "5 hours", "correct": false},
+      {"text": "12.5 hours", "correct": false},
+      {"text": "25 hours", "correct": false}
+    ],
+    "hints": ["Find the part of the tank each pipe fills in one hour, then add."],
+    "solution": {
+      "explanation_md": "In one hour, A fills 1/10 and B fills 1/15. Together: 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6. So the tank is filled in **6 hours**. The value 12.5 is the simple average of 10 and 15, which is wrong. The value 25 comes from adding the times, which is also wrong. Add rates, not times."
+    },
+    "tags": ["pipes", "rates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-pipes-cisterns",
+    "question_type": "mcq",
+    "title": "Inlet and outlet together",
+    "body_md": "Pipe A can fill a tank in 12 hours. Pipe C can empty the full tank in 18 hours. If both are opened together when the tank is empty, how long will the tank take to fill?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "30 hours", "correct": false},
+      {"text": "6 hours", "correct": false},
+      {"text": "36 hours", "correct": true},
+      {"text": "72 hours", "correct": false}
+    ],
+    "hints": ["The outlet removes water, so subtract its rate."],
+    "solution": {
+      "explanation_md": "Net work in one hour = 1/12 - 1/18 = 3/36 - 2/36 = 1/36. So the tank fills in **36 hours**. The value 30 is just 12 + 18. The value 6 is 18 - 12, which treats times like rates. The value 72 has no basis in the rates."
+    },
+    "tags": ["pipes", "outlet"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-pipes-cisterns",
+    "question_type": "mcq",
+    "title": "Tank with a leak",
+    "body_md": "A pipe fills a tank in 6 hours. Because of a leak at the bottom, it takes 8 hours to fill the tank. If the tank is full and the pipe is closed, how long will the leak take to empty it?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "14 hours", "correct": false},
+      {"text": "2 hours", "correct": false},
+      {"text": "48 hours", "correct": false},
+      {"text": "24 hours", "correct": true}
+    ],
+    "hints": ["Pipe rate minus leak rate equals the net rate with the leak."],
+    "solution": {
+      "explanation_md": "Pipe rate = 1/6 per hour. Net rate with the leak = 1/8 per hour. Leak rate = 1/6 - 1/8 = 4/24 - 3/24 = 1/24 per hour. So the leak empties a full tank in **24 hours**. The value 2 is just 8 - 6. The value 14 is 6 + 8. The value 48 is 6 x 8, which is not meaningful here."
+    },
+    "tags": ["pipes", "leak"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-pipes-cisterns",
+    "question_type": "short_answer",
+    "title": "Alternate opening of pipes",
+    "body_md": "Pipe A fills an empty tank in 12 minutes. Pipe B empties a full tank in 20 minutes. They are opened alternately for 1 minute each, starting with A. How long does the tank take to fill? Show your steps.",
+    "difficulty": "hard",
+    "estimated_minutes": 5,
+    "hints": ["Find the net gain in one 2-minute cycle. Then check the last cycle carefully, because the tank may fill while A is open."],
+    "solution": {
+      "explanation_md": "A fills 1/12 per minute and B empties 1/20 per minute. In one 2-minute cycle the net gain is 1/12 - 1/20 = 5/60 - 3/60 = 2/60 = 1/30. After 28 cycles (56 minutes) the tank is 28/30 = 56/60 full. In cycle 28 the peak was only 54/60 + 5/60 = 59/60, so it was not yet full. Now A opens again. Remaining = 4/60. A fills 5/60 per minute, so it needs 4/5 = 0.8 minute. Total time = 56 + 0.8 = **56.8 minutes** (56 minutes 48 seconds)."
+    },
+    "tags": ["pipes", "alternate-pipes"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-fill-in-the-blanks",
+    "question_type": "mcq",
+    "title": "Fell asleep",
+    "body_md": "Choose the word that correctly fills the blank: *She was so tired that she ___ asleep as soon as she sat down.*",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "fall", "correct": false},
+      {"text": "fallen", "correct": false},
+      {"text": "fell", "correct": true},
+      {"text": "falls", "correct": false}
+    ],
+    "hints": ["Look at the tense of the verb sat in the same sentence."],
+    "solution": {
+      "explanation_md": "The sentence is in the past tense (*was*, *sat*), so the blank needs the past form **fell**. The word *fall* is the base form. The word *fallen* is a past participle and needs a helping verb like *had*. The word *falls* is the present tense."
+    },
+    "tags": ["tenses", "grammar"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-fill-in-the-blanks",
+    "question_type": "mcq",
+    "title": "Although the report was lengthy",
+    "body_md": "Choose the word that best completes the sentence: *Although the report was lengthy, it was ___ and easy to follow.*",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "clear", "correct": true},
+      {"text": "vague", "correct": false},
+      {"text": "chaotic", "correct": false},
+      {"text": "tedious", "correct": false}
+    ],
+    "hints": ["The word although shows a contrast. Also notice the phrase easy to follow."],
+    "solution": {
+      "explanation_md": "*Although* shows contrast with *lengthy*, which sounds negative. So the blank needs a positive idea, and *easy to follow* supports it. **Clear** fits. The words *vague*, *chaotic* and *tedious* are all negative, so they do not give the contrast and they clash with *easy to follow*."
+    },
+    "tags": ["context-clues", "connectors"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-fill-in-the-blanks",
+    "question_type": "mcq",
+    "title": "Not only did he finish",
+    "body_md": "Choose the correct word: *Not only did he finish the project early, ___ he also helped his teammates with theirs.*",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "nor", "correct": false},
+      {"text": "or", "correct": false},
+      {"text": "than", "correct": false},
+      {"text": "but", "correct": true}
+    ],
+    "hints": ["Not only is usually paired with another word that adds a second point."],
+    "solution": {
+      "explanation_md": "*Not only* is paired with **but** (as in *not only... but also*), which adds a second positive point. The word *nor* pairs with *neither*. The word *or* pairs with *either*. The word *than* is used for comparisons."
+    },
+    "tags": ["word-pairs", "grammar"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-fill-in-the-blanks",
+    "question_type": "short_answer",
+    "title": "Approach to a blank",
+    "body_md": "Describe a three-step method for solving fill in the blanks questions. Then apply it to this sentence and name a suitable word: *Despite her ___ efforts, the team failed to meet the deadline.*",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["The word despite shows that the result is the opposite of what you would expect."],
+    "solution": {
+      "explanation_md": "Step 1: Read the whole sentence and decide what kind of word is needed (noun, verb, adjective). Step 2: Look for clues such as connectors (*despite*, *but*, *because*) and the tone of the sentence. Step 3: Test each option in the gap and read the full sentence again. In the example, *despite* shows contrast. The team failed, so the blank needs a positive word about effort. A good choice is **tireless** or **sincere**. A negative word like *careless* would not give the contrast that *despite* signals."
+    },
+    "tags": ["strategy", "context-clues"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-seating-linear",
+    "question_type": "mcq",
+    "title": "Middle seat of five",
+    "body_md": "Five people A, B, C, D and E sit in a row, all facing north. A sits at the extreme left end. B sits immediately to the right of A. E sits at the extreme right end. C sits immediately to the left of E. Who sits in the middle?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A", "correct": false},
+      {"text": "B", "correct": false},
+      {"text": "C", "correct": false},
+      {"text": "D", "correct": true}
+    ],
+    "hints": ["Draw five boxes and number them 1 to 5 from the left."],
+    "solution": {
+      "explanation_md": "Seat 1 = A, seat 2 = B, seat 5 = E, seat 4 = C (immediately left of E). The only person left is D, so D takes seat 3. The final order is A, B, D, C, E. The middle seat is seat 3, so the answer is **D**. The other options sit in seats 1, 2 and 4."
+    },
+    "tags": ["seating", "linear"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-seating-linear",
+    "question_type": "mcq",
+    "title": "Six in a row",
+    "body_md": "Six people P, Q, R, S, T and U sit in a row facing north. R sits third from the left. Q sits immediately to the right of R. T sits at the extreme right end. S sits to the left of R but not at the extreme left end. U does not sit next to T. Who sits at the extreme left end?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "U", "correct": true},
+      {"text": "P", "correct": false},
+      {"text": "S", "correct": false},
+      {"text": "Q", "correct": false}
+    ],
+    "hints": ["Number seats 1 to 6 from the left and fix R, Q and T first."],
+    "solution": {
+      "explanation_md": "R = seat 3, Q = seat 4, T = seat 6. S is left of R but not at the extreme left, so S = seat 2. P and U remain for seats 1 and 5. Seat 5 is next to T, and U must not be next to T, so U = seat 1 and P = seat 5. The order is U, S, R, Q, P, T. The extreme left is **U**. P sits in seat 5, S in seat 2 and Q in seat 4."
+    },
+    "tags": ["seating", "linear"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-seating-linear",
+    "question_type": "mcq",
+    "title": "Swapping places",
+    "body_md": "Eight people sit in a row facing north. X is third from the left end and Y is second from the right end. If X and Y exchange their places, what will be X's position from the left end?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "2nd", "correct": false},
+      {"text": "7th", "correct": true},
+      {"text": "6th", "correct": false},
+      {"text": "3rd", "correct": false}
+    ],
+    "hints": ["Convert Y's position from the right into a position from the left."],
+    "solution": {
+      "explanation_md": "Position from the left = total - position from the right + 1. For Y: 8 - 2 + 1 = 7, so Y is 7th from the left. After the swap, X takes Y's seat, so X is **7th** from the left. The option 6th forgets the +1. The option 2nd is Y's position from the right, and 3rd is X's old position."
+    },
+    "tags": ["seating", "positions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-seating-linear",
+    "question_type": "short_answer",
+    "title": "Facing opposite directions",
+    "body_md": "In a two-row seating problem, row 1 faces south and row 2 faces north. Explain how left and right work for the two rows, and say who sits opposite a person at the extreme left end of row 1 from row 1's own point of view.",
+    "difficulty": "hard",
+    "estimated_minutes": 4,
+    "hints": ["Imagine standing in each row and pointing to your left."],
+    "solution": {
+      "explanation_md": "Left and right depend on the direction a person faces. People facing south have east on their left. People facing north have west on their left. So the two rows have opposite views of left and right. The person at the extreme left end of row 1 sits at the east end of the room. The person directly opposite sits at the east end of row 2. For row 2, east is on the right side, so this person sits at the **extreme right end of row 2**. Always note each row's facing direction first, then convert clues for each row separately."
+    },
+    "tags": ["seating", "two-rows"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-idioms-phrases",
+    "question_type": "mcq",
+    "title": "Once in a blue moon",
+    "body_md": "What does the idiom **once in a blue moon** mean?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Very often", "correct": false},
+      {"text": "Very rarely", "correct": true},
+      {"text": "Only at night", "correct": false},
+      {"text": "Suddenly", "correct": false}
+    ],
+    "hints": ["A blue moon is an unusual event that does not happen often."],
+    "solution": {
+      "explanation_md": "The idiom means something that happens **very rarely**. A blue moon is an uncommon event. *Very often* is the opposite meaning. *Only at night* takes the word moon too literally. *Suddenly* describes speed, not how often something happens."
+    },
+    "tags": ["idioms", "meaning"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-idioms-phrases",
+    "question_type": "mcq",
+    "title": "Beat around the bush",
+    "body_md": "What does the idiom **to beat around the bush** mean?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "To search carefully for something", "correct": false},
+      {"text": "To speak very loudly", "correct": false},
+      {"text": "To work in a garden", "correct": false},
+      {"text": "To avoid coming to the main point", "correct": true}
+    ],
+    "hints": ["Think about someone who talks about everything except the real topic."],
+    "solution": {
+      "explanation_md": "To beat around the bush means to **avoid coming to the main point** and talk around it. The other options either read the idiom word by word (working in a garden) or describe unrelated actions (searching carefully, speaking loudly)."
+    },
+    "tags": ["idioms", "meaning"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-idioms-phrases",
+    "question_type": "mcq",
+    "title": "Bite the bullet",
+    "body_md": "In which sentence is the idiom **bite the bullet** used with the correct meaning?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "I decided to bite the bullet and tell my manager about the mistake.", "correct": true},
+      {"text": "He bit the bullet because he was very hungry.", "correct": false},
+      {"text": "She bit the bullet and finished her lunch quickly.", "correct": false},
+      {"text": "They bit the bullet to celebrate their win.", "correct": false}
+    ],
+    "hints": ["The idiom is about facing something unpleasant with courage."],
+    "solution": {
+      "explanation_md": "To bite the bullet means to face an unpleasant or difficult task bravely. The first sentence fits because telling a manager about a mistake is uncomfortable. The other sentences use the idiom for hunger, eating quickly or celebrating, which have nothing to do with facing something difficult."
+    },
+    "tags": ["idioms", "usage"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-idioms-phrases",
+    "question_type": "short_answer",
+    "title": "Keeping idioms fixed",
+    "body_md": "Explain the meaning of the idiom **the ball is in your court** and write one sentence using it. Then explain why you should not change the words of an idiom.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about whose turn it is to act next."],
+    "solution": {
+      "explanation_md": "*The ball is in your court* means it is now your turn to make a decision or take action. Example: *We have sent our offer, so now the ball is in your court.* Idioms are fixed expressions. Their meaning belongs to the whole phrase, not to the separate words. If you change a word, as in *the ball is in your garden*, the phrase loses its meaning and sounds wrong to listeners. That is why it is best to learn each idiom with its exact wording and a sample sentence."
+    },
+    "tags": ["idioms", "usage"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-articles-determiners",
+    "question_type": "mcq",
+    "title": "An honest girl",
+    "body_md": "Choose the correct article: *She is ___ honest girl.*",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "a", "correct": false},
+      {"text": "the", "correct": false},
+      {"text": "an", "correct": true},
+      {"text": "no article is needed", "correct": false}
+    ],
+    "hints": ["Listen to the first sound of the word honest, not its first letter."],
+    "solution": {
+      "explanation_md": "The word *honest* starts with a vowel sound because the h is silent. So the correct article is **an**. The article *a* is used before a consonant sound. The article *the* would point to a specific, known girl, which the sentence does not say. A singular countable noun needs an article here."
+    },
+    "tags": ["articles", "grammar"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-articles-determiners",
+    "question_type": "mcq",
+    "title": "Money left for lunch",
+    "body_md": "Choose the correct word: *I don't have ___ money left to buy lunch.*",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "much", "correct": true},
+      {"text": "many", "correct": false},
+      {"text": "a few", "correct": false},
+      {"text": "several", "correct": false}
+    ],
+    "hints": ["Is money counted one by one in this sentence? Decide if it is countable."],
+    "solution": {
+      "explanation_md": "*Money* is uncountable, and the sentence is negative, so **much** is the right choice. The words *many*, *a few* and *several* are used with plural countable nouns, such as *coins* or *notes*, so they do not fit with *money*."
+    },
+    "tags": ["quantifiers", "uncountable-nouns"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-articles-determiners",
+    "question_type": "mcq",
+    "title": "Few friends in the city",
+    "body_md": "Choose the correct word: *He has ___ friends in the city, so he often feels lonely.*",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "a little", "correct": false},
+      {"text": "a few", "correct": false},
+      {"text": "little", "correct": false},
+      {"text": "few", "correct": true}
+    ],
+    "hints": ["The result is that he feels lonely. Which word means almost none?"],
+    "solution": {
+      "explanation_md": "*Friends* is countable and plural, so we use *few* or *a few*. Since he feels lonely, the meaning is negative (almost no friends), so **few** is correct. The phrase *a few* would mean some friends, which does not match feeling lonely. The words *little* and *a little* are only for uncountable nouns."
+    },
+    "tags": ["quantifiers", "countable-nouns"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-articles-determiners",
+    "question_type": "short_answer",
+    "title": "A few versus few",
+    "body_md": "Explain the difference between **few** and **a few**, and between **little** and **a little**. Give one example sentence for each pair.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about whether the speaker feels there is enough or not enough."],
+    "solution": {
+      "explanation_md": "*A few* and *a little* have a positive feel. They mean some, and it is enough. *Few* and *little* have a negative feel. They mean almost none. Use *few* and *a few* with plural countable nouns. Use *little* and *a little* with uncountable nouns. Examples: *I have a few ideas, so let us begin.* *Few people attended the meeting, so it was cancelled.* *There is a little milk left, so we can make tea.* *There is little time left, so we must hurry.*"
+    },
+    "tags": ["quantifiers", "grammar"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-time-speed-distance",
+    "question_type": "mcq",
+    "title": "Convert km/h to m/s",
+    "body_md": "A cyclist rides at 72 km/h. What is the speed in metres per second?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "25 m/s", "correct": false},
+      {"text": "20 m/s", "correct": true},
+      {"text": "18 m/s", "correct": false},
+      {"text": "40 m/s", "correct": false}
+    ],
+    "hints": ["To convert km/h to m/s, multiply by 5/18."],
+    "solution": {
+      "explanation_md": "Speed in m/s = 72 x 5/18 = 4 x 5 = **20 m/s**. The value 25 comes from using the wrong factor. The value 18 is a mix-up of the numbers in the factor. The value 40 comes from multiplying by 5/9 instead of 5/18."
+    },
+    "tags": ["unit-conversion", "speed"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-time-speed-distance",
+    "question_type": "mcq",
+    "title": "Average speed on a round trip",
+    "body_md": "A car travels 60 km at 30 km/h and then returns the same 60 km at 60 km/h. What is its average speed for the whole journey?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "45 km/h", "correct": false},
+      {"text": "50 km/h", "correct": false},
+      {"text": "36 km/h", "correct": false},
+      {"text": "40 km/h", "correct": true}
+    ],
+    "hints": ["Average speed is total distance divided by total time."],
+    "solution": {
+      "explanation_md": "Time going = 60/30 = 2 hours. Time returning = 60/60 = 1 hour. Total distance = 120 km and total time = 3 hours. Average speed = 120/3 = **40 km/h**. The value 45 is the simple average of 30 and 60, which is wrong because more time was spent at the slower speed."
+    },
+    "tags": ["average-speed", "speed"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-time-speed-distance",
+    "question_type": "mcq",
+    "title": "Train crossing a platform",
+    "body_md": "A train 150 m long runs at 54 km/h. How long will it take to completely cross a platform that is 150 m long?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "20 seconds", "correct": true},
+      {"text": "10 seconds", "correct": false},
+      {"text": "30 seconds", "correct": false},
+      {"text": "25 seconds", "correct": false}
+    ],
+    "hints": ["The distance to cover is the train length plus the platform length."],
+    "solution": {
+      "explanation_md": "Speed = 54 x 5/18 = 15 m/s. Distance to cross = 150 + 150 = 300 m. Time = 300/15 = **20 seconds**. The value 10 seconds uses only the train length (150/15), which forgets the platform. The other values come from calculation errors."
+    },
+    "tags": ["trains", "unit-conversion"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-time-speed-distance",
+    "question_type": "short_answer",
+    "title": "Two trains meeting",
+    "body_md": "Two stations are 300 km apart. A train leaves the first station at 45 km/h and another leaves the second station at 55 km/h at the same time, travelling towards each other. After how long do they meet, and how far from the first station? Show your steps.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["When objects move towards each other, add their speeds."],
+    "solution": {
+      "explanation_md": "When two objects move towards each other, their speeds add up. Relative speed = 45 + 55 = 100 km/h. They must together cover 300 km, so time = 300/100 = **3 hours**. Distance from the first station = speed of the first train x time = 45 x 3 = **135 km**. As a check, the second train covers 55 x 3 = 165 km. Then 135 + 165 = 300 km, which is the full distance between the stations."
+    },
+    "tags": ["relative-speed", "meeting-problems"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-di-pie-charts",
+    "question_type": "mcq",
+    "title": "Angle to percentage",
+    "body_md": "In a pie chart, one slice has a central angle of 72 degrees. What percentage of the whole does this slice represent?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "15%", "correct": false},
+      {"text": "25%", "correct": false},
+      {"text": "20%", "correct": true},
+      {"text": "72%", "correct": false}
+    ],
+    "hints": ["The whole circle is 360 degrees, which stands for 100 percent."],
+    "solution": {
+      "explanation_md": "Percentage = (72/360) x 100 = **20%**. The value 72% wrongly treats the angle as a percentage. The values 15% and 25% would need angles of 54 degrees and 90 degrees."
+    },
+    "tags": ["pie-chart", "angles"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-di-pie-charts",
+    "question_type": "mcq",
+    "title": "Rent from the budget",
+    "body_md": "A pie chart shows a monthly family budget of Rs. 4,80,000. The slice for rent has a central angle of 105 degrees. How much is spent on rent?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Rs. 1,20,000", "correct": false},
+      {"text": "Rs. 1,40,000", "correct": true},
+      {"text": "Rs. 1,60,000", "correct": false},
+      {"text": "Rs. 1,05,000", "correct": false}
+    ],
+    "hints": ["Value = (angle / 360) x total."],
+    "solution": {
+      "explanation_md": "Rent = (105/360) x 4,80,000 = (7/24) x 4,80,000. First, 4,80,000 / 24 = 20,000. Then 20,000 x 7 = **Rs. 1,40,000**. The value Rs. 1,05,000 wrongly uses the angle as an amount. The values Rs. 1,20,000 and Rs. 1,60,000 correspond to angles of 90 and 120 degrees."
+    },
+    "tags": ["pie-chart", "values"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-di-pie-charts",
+    "question_type": "mcq",
+    "title": "Women in IT and Sales",
+    "body_md": "A pie chart shows how 2,400 employees of a company are spread across departments. The IT slice has an angle of 108 degrees and the Sales slice has an angle of 90 degrees. In IT, 40% of the employees are women. In Sales, 60% of the employees are women. How many more women are there in Sales than in IT?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": [
+      {"text": "96", "correct": false},
+      {"text": "60", "correct": false},
+      {"text": "48", "correct": false},
+      {"text": "72", "correct": true}
+    ],
+    "hints": ["First turn each angle into the number of employees, then take the women percentage of each."],
+    "solution": {
+      "explanation_md": "IT employees = (108/360) x 2,400 = 0.3 x 2,400 = 720. Women in IT = 40% of 720 = 288. Sales employees = (90/360) x 2,400 = 600. Women in Sales = 60% of 600 = 360. Difference = 360 - 288 = **72**. A wrong answer such as 48 can come from comparing percentages directly instead of using each department's own total."
+    },
+    "tags": ["pie-chart", "combined-data"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-di-pie-charts",
+    "question_type": "short_answer",
+    "title": "Percentage and angle of a slice",
+    "body_md": "A company's total expenses are Rs. 2,400 and marketing costs Rs. 840. Find the percentage of the marketing slice and the angle it takes in a pie chart. Explain how you can check your answer.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Percentage = part / total x 100. Then multiply the percentage by 3.6 for the angle."],
+    "solution": {
+      "explanation_md": "Percentage = (840/2,400) x 100 = **35%**. Since 1% equals 3.6 degrees, the angle = 35 x 3.6 = **126 degrees**. As a check, use the angle formula in the other direction: (126/360) x 100 = 35%, which matches. You can also check the value: 35% of 2,400 = 840, which is the original figure. Finally, in a complete chart, all slice percentages should add up to 100% and all angles should add up to 360 degrees."
+    },
+    "tags": ["pie-chart", "percentages"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-hcf-lcm",
+    "question_type": "mcq",
+    "title": "HCF of 36 and 48",
+    "body_md": "What is the HCF of 36 and 48?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "6", "correct": false},
+      {"text": "18", "correct": false},
+      {"text": "24", "correct": false},
+      {"text": "12", "correct": true}
+    ],
+    "hints": ["Write each number as a product of primes and take the common part."],
+    "solution": {
+      "explanation_md": "36 = 2^2 x 3^2 and 48 = 2^4 x 3. The common primes with the smallest powers are 2^2 and 3, so HCF = 4 x 3 = **12**. The value 6 is a common factor but not the highest. The values 18 and 24 do not divide both numbers: 18 does not divide 48 and 24 does not divide 36."
+    },
+    "tags": ["hcf", "factors"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-hcf-lcm",
+    "question_type": "mcq",
+    "title": "Bells ringing together",
+    "body_md": "Three bells ring at intervals of 6, 8 and 12 minutes. They ring together at 9:00 a.m. At what time will they next ring together?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "9:12 a.m.", "correct": false},
+      {"text": "9:18 a.m.", "correct": false},
+      {"text": "9:24 a.m.", "correct": true},
+      {"text": "9:48 a.m.", "correct": false}
+    ],
+    "hints": ["Meeting again after fixed intervals points to the LCM."],
+    "solution": {
+      "explanation_md": "The bells ring together again after the LCM of 6, 8 and 12 minutes. 6 = 2 x 3, 8 = 2^3 and 12 = 2^2 x 3. LCM = 2^3 x 3 = 24 minutes. So the next time is 9:00 + 24 minutes = **9:24 a.m.** The time 9:12 is a multiple of 6 and 12 but not of 8. The time 9:18 is a multiple of 6 only. The time 9:48 is a common meeting time but not the next one."
+    },
+    "tags": ["lcm", "word-problems"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-hcf-lcm",
+    "question_type": "mcq",
+    "title": "Square tiles for a floor",
+    "body_md": "A floor is 8 m 40 cm long and 6 m 30 cm wide. It is to be covered with square tiles of the largest possible size, with no cutting. How many tiles are needed?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": [
+      {"text": "6", "correct": false},
+      {"text": "12", "correct": true},
+      {"text": "15", "correct": false},
+      {"text": "48", "correct": false}
+    ],
+    "hints": ["Convert both sizes to centimetres. The largest square side is the HCF."],
+    "solution": {
+      "explanation_md": "Length = 840 cm and width = 630 cm. 840 = 2^3 x 3 x 5 x 7 and 630 = 2 x 3^2 x 5 x 7. HCF = 2 x 3 x 5 x 7 = 210 cm, which is the largest tile side. Tiles along the length = 840/210 = 4. Tiles along the width = 630/210 = 3. Total = 4 x 3 = **12 tiles**. The value 48 is what you would get with tiles of side 105 cm, which are not the largest possible."
+    },
+    "tags": ["hcf", "word-problems"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-hcf-lcm",
+    "question_type": "short_answer",
+    "title": "Number with equal remainders",
+    "body_md": "Find the smallest number which leaves a remainder of 5 when divided by 12, 15 and 20. Explain your method and check the answer.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["First find a number divisible by all three, then adjust for the remainder."],
+    "solution": {
+      "explanation_md": "A number that leaves the same remainder 5 with each divisor is of the form (a common multiple) + 5. The smallest common multiple is the LCM. 12 = 2^2 x 3, 15 = 3 x 5 and 20 = 2^2 x 5. LCM = 2^2 x 3 x 5 = 60. So the smallest number is 60 + 5 = **65**. Check: 65 = 5 x 12 + 5, 65 = 4 x 15 + 5 and 65 = 3 x 20 + 5. Each remainder is 5, which is smaller than every divisor, so the answer is valid."
+    },
+    "tags": ["lcm", "remainders"]
+  }
+]

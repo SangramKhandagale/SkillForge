@@ -72,7 +72,12 @@ export default function QueryForm() {
           {state.results.map((r) => (
             <div key={r.term} className="rounded border border-gray-700 p-3">
               <p className="font-medium">{r.term}</p>
-              {r.matches.length === 0 ? (
+                           {r.subject && (
+                <p className="text-sm text-green-400">
+                  Whole subject: {r.subject.name} ({r.subject.topics} topics). Your plan will use the most important ones first.
+                </p>
+              )}
+              {r.matches.length === 0 && !r.subject ? (
                 <p className="text-sm text-yellow-400">No material yet. We have noted this.</p>
               ) : (
                 <ul className="mt-1 text-sm text-gray-300">

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "../login/actions";
+import PlanView, { type PlanDayView } from "./plan-view";
 
 export default function DashboardPage() {
   return (
@@ -15,11 +16,12 @@ export default function DashboardPage() {
 }
 
 type TaskRow = {
+  id: string;
   status: string;
   task_type: string;
   estimated_minutes: number | null;
   sort_order: number;
-  topics: { name: string } | null;
+  topics: { name: string; slug: string } | null;
 };
 type DayRow = {
   day_number: number;
@@ -55,28 +57,39 @@ async function DashboardContent() {
 
   if (!roadmap) redirect("/query");
 
-  const { data: dayData } = await supabase
-    .from("roadmap_days")
-    .select("day_number, notes, roadmap_tasks(status, task_type, estimated_minutes, sort_order, topics(name))")
-    .eq("roadmap_id", roadmap.id)
-    .order("day_number");
+  const [{ data: dayData }, { data: lastQuery }, { data: subjectRows }] = await Promise.all([
+    supabase
+      .from("roadmap_days")
+      .select("day_number, notes, roadmap_tasks(id, status, task_type, estimated_minutes, sort_order, topics(name,slug))")
+      .eq("roadmap_id", roadmap.id)
+      .order("day_number"),
+    supabase
+      .from("student_queries")
+      .select("extracted_json")
+      .eq("status", "confirmed")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+    supabase.from("subjects").select("slug, name"),
+  ]);
+
   const days = (dayData ?? []) as unknown as DayRow[];
-
-  const { data: lastQuery } = await supabase
-    .from("student_queries")
-    .select("extracted_json")
-    .eq("status", "confirmed")
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
   const planResult = (lastQuery?.extracted_json as { plan_result?: PlanResult } | null)?.plan_result;
-
-  const { data: subjectRows } = await supabase.from("subjects").select("slug, name");
   const subjectName = new Map((subjectRows ?? []).map((s) => [s.slug as string, s.name as string]));
 
-  const allTasks = days.flatMap((d) => d.roadmap_tasks);
-  const doneTasks = allTasks.filter((t) => t.status === "done").length;
-  const percent = allTasks.length ? Math.round((doneTasks / allTasks.length) * 100) : 0;
+  const dayViews: PlanDayView[] = days.map((d) => ({
+    day_number: d.day_number,
+    notes: d.notes,
+    tasks: [...d.roadmap_tasks]
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map((t) => ({
+        id: t.id,
+        status: t.status,
+        name: t.topics?.name ?? null,
+        slug: t.topics?.slug ?? null,
+        minutes: t.estimated_minutes,
+      })),
+  }));
 
   return (
     <>
@@ -116,43 +129,7 @@ async function DashboardContent() {
           </div>
         )}
 
-        <div>
-          <div className="mb-1 flex justify-between text-sm">
-            <span>{doneTasks} of {allTasks.length} tasks done</span>
-            <span>{percent}%</span>
-          </div>
-          <div className="h-3 w-full rounded bg-gray-700">
-            <div className="h-3 rounded bg-green-500" style={{ width: `${percent}%` }} />
-          </div>
-        </div>
-
-        <ul className="flex flex-col gap-2">
-          {days.map((d) => {
-            const tasks = [...d.roadmap_tasks].sort((a, b) => a.sort_order - b.sort_order);
-            const done = tasks.filter((t) => t.status === "done").length;
-            return (
-              <li key={d.day_number} className="rounded border border-gray-700 p-3">
-                <details>
-                  <summary className="flex cursor-pointer justify-between gap-3">
-                    <span>
-                      Day {d.day_number}
-                      {d.notes ? `: ${d.notes}` : ""}
-                    </span>
-                    <span className="text-gray-400">{done}/{tasks.length}</span>
-                  </summary>
-                  <ul className="mt-2 flex flex-col gap-1 text-sm text-gray-300">
-                    {tasks.map((t, i) => (
-                      <li key={i} className="flex justify-between gap-3">
-                        <span>{t.topics?.name ?? "Revision and self-test"}</span>
-                        <span className="text-gray-500">{t.estimated_minutes ?? "?"} min</span>
-                      </li>
-                    ))}
-                  </ul>
-                </details>
-              </li>
-            );
-          })}
-        </ul>
+        <PlanView days={dayViews} />
 
         {planResult && (planResult.left_out_count ?? 0) > 0 && (
           <details className="text-sm text-yellow-400">

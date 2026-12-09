@@ -1,0 +1,562 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "hr-star-method",
+    "question_type": "hr",
+    "title": "Deadline pressure story",
+    "body_md": "Tell me about a time you had to finish a task under a tight deadline. Answer using the STAR method.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Pick one real example from a project, lab or event.", "Spend most of your time on the Action step."],
+    "solution": {
+      "explanation_md": "Structure: Situation (one or two lines of background), Task (what you were responsible for), Action (the steps you personally took), Result (the outcome and a lesson).\n\nKey points: choose a real, specific example such as a college project demo that was moved earlier. Say \"I\" when describing your actions, for example prioritising the most important work, asking for help where needed and checking progress often. End with a clear result, such as finishing on time, and one thing you learned about planning. Keep the answer to about two minutes."
+    },
+    "tags": ["star", "behavioural"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-star-method",
+    "question_type": "hr",
+    "title": "Learning from a mistake",
+    "body_md": "Describe a time you made a mistake in a project or assignment. How did you handle it? Use the STAR structure.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Choose a genuine but modest mistake.", "Focus on how you fixed it and what changed afterwards."],
+    "solution": {
+      "explanation_md": "Structure: Situation (what the project was), Task (your responsibility), Action (how you noticed the mistake, told the right person and corrected it), Result (the effect and what you now do differently).\n\nKey points: be honest and take ownership without blaming others. For example, you may have submitted a report with wrong data, noticed it, informed your guide and sent a corrected version. Show that you learned something practical, such as double-checking work before submission. Interviewers value honesty and growth more than a perfect record."
+    },
+    "tags": ["star", "behavioural"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-star-method",
+    "question_type": "hr",
+    "title": "Taking initiative example",
+    "body_md": "Give an example of a time you took the lead or showed initiative without being asked. Answer in STAR format.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Leadership can be small, such as organising a study group.", "State a measurable or visible result if you can."],
+    "solution": {
+      "explanation_md": "Structure: Situation (what was missing or not working), Task (what you decided to take on), Action (the specific steps you took to start and organise things), Result (what improved).\n\nKey points: show that you noticed a need yourself. For example, you may have seen classmates struggling with a topic and organised weekly revision sessions. Describe how you planned it, invited people and shared notes. Mention the result, such as better test scores or positive feedback. Stay humble and credit the people who helped."
+    },
+    "tags": ["star", "initiative"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-star-method",
+    "question_type": "short_answer",
+    "title": "Why Action gets most time",
+    "body_md": "In the STAR method, why should you spend the most time on the Action part of your answer?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Think about what the interviewer wants to learn about you."],
+    "solution": {
+      "explanation_md": "The Action part shows what you personally did, and that is what the interviewer is trying to assess. Situation and Task only give background, so they should be brief. Result shows the outcome, but the Action explains how you reached it and reveals your skills, thinking and behaviour. Use \"I\" to make your own contribution clear instead of only saying \"we\". A detailed Action section also makes your story believable and gives the interviewer material for follow-up questions. A good balance is a short setup, a detailed action, and a clear result."
+    },
+    "tags": ["star", "structure"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-teamwork-experience",
+    "question_type": "hr",
+    "title": "Team project role",
+    "body_md": "Tell me about a team project you worked on. What was your role and how did you contribute to the result?",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Name your exact responsibility.", "Credit teammates fairly."],
+    "solution": {
+      "explanation_md": "Structure: the team goal, your specific role, your actions, and the final result.\n\nKey points: describe the project in one or two sentences, such as a group app or a college event. State your part clearly, for example designing the database or managing the schedule. Explain how you worked with others by sharing updates, helping a teammate or testing each other's work. Finish with the outcome and what you learned about teamwork. Avoid taking all the credit; mention what the team achieved together while keeping your own contribution visible."
+    },
+    "tags": ["teamwork", "behavioural"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-teamwork-experience",
+    "question_type": "hr",
+    "title": "Handling a disagreement",
+    "body_md": "Describe a time you disagreed with a teammate. How did you handle it?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Stay calm and factual; do not blame the other person.", "Show how the problem was resolved."],
+    "solution": {
+      "explanation_md": "Structure: the situation and the point of disagreement, how you listened, the steps you took to resolve it, and the result.\n\nKey points: show respect for the other person's view. For example, you may have asked each person to explain their idea, then suggested a small test or a vote based on the project goal. Focus on the problem, not the person. Mention that the team moved forward and the relationship stayed positive. End with a lesson, such as the value of listening first and agreeing on shared goals."
+    },
+    "tags": ["teamwork", "conflict"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-teamwork-experience",
+    "question_type": "hr",
+    "title": "Working with a weak performer",
+    "body_md": "Suppose one member of your team is not completing their share of the work. What would you do?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Start by understanding the reason.", "Escalate only after trying to help."],
+    "solution": {
+      "explanation_md": "Structure: understand, support, then escalate if needed.\n\nKey points: first talk to the teammate privately and politely to find the reason, since they may have a personal problem or may be confused about the task. Offer help, such as clarifying the work or splitting it into smaller parts. Agree on clear deadlines. If the problem continues and affects the team, inform the guide or team lead calmly with facts, not complaints. Protect the project goal while staying respectful. This shows maturity, empathy and responsibility."
+    },
+    "tags": ["teamwork", "situational"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-teamwork-experience",
+    "question_type": "short_answer",
+    "title": "Why avoid only saying we",
+    "body_md": "Why is it a problem to say only \"we did this\" when describing a team project in an interview?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Think about what the interviewer wants to evaluate."],
+    "solution": {
+      "explanation_md": "Interviewers are hiring you, not your whole team, so they need to know what you personally did. If you only say \"we\", they cannot judge your skills, responsibility or effort. It may also sound as if you are hiding a small contribution. A better answer first describes the team goal, then clearly states your own role and actions using \"I\", and also credits teammates where it is fair. This gives a balanced and honest picture of both your teamwork and your individual contribution."
+    },
+    "tags": ["teamwork", "communication"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-interview-rounds-overview",
+    "question_type": "hr",
+    "title": "Preparing for all rounds",
+    "body_md": "You have an upcoming hiring process with a test, a technical interview and an HR interview. How will you prepare for each stage?",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Match your preparation to what each round checks."],
+    "solution": {
+      "explanation_md": "Structure: take each round in turn and explain what you will do.\n\nKey points: for the online test, practise aptitude, reasoning and basic subject questions with a time limit. For the technical interview, revise core subjects and be ready to explain your projects clearly. For the HR interview, prepare a self introduction, strengths, goals and a few STAR stories. Also confirm the process and instructions given by the employer. Finally, plan your time so that no round is ignored, and rest well before each stage."
+    },
+    "tags": ["rounds", "preparation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-interview-rounds-overview",
+    "question_type": "hr",
+    "title": "Handling rejection in a round",
+    "body_md": "Imagine you do not clear one round of a hiring process. How will you respond and what will you do next?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Show a positive, practical attitude.", "Mention learning from the experience."],
+    "solution": {
+      "explanation_md": "Structure: acceptance, reflection, action.\n\nKey points: accept the result calmly without blaming others. Reflect on what may have gone wrong, such as time management in the test or unclear project explanations. If feedback is available, ask for it politely. Then make a plan, for example more timed practice or mock interviews, and keep applying to other opportunities. Show that you see each round as a chance to learn. This tells the interviewer you are resilient and keep improving."
+    },
+    "tags": ["rounds", "resilience"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-interview-rounds-overview",
+    "question_type": "hr",
+    "title": "Campus versus off-campus",
+    "body_md": "Which would you prefer, campus hiring or off-campus hiring, and why? Give a balanced answer.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Mention at least one point for each route.", "Avoid criticising either."],
+    "solution": {
+      "explanation_md": "Structure: describe both, give a preference, justify it.\n\nKey points: campus hiring is convenient because the process happens in college and is arranged in advance, but the number of employers is limited. Off-campus hiring gives access to more employers and roles, but you must find openings and apply on your own. A balanced candidate may say they will use both: take part in campus drives and also apply through job portals and referrals. Give a reason that shows initiative and flexibility."
+    },
+    "tags": ["rounds", "hiring"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-interview-rounds-overview",
+    "question_type": "short_answer",
+    "title": "Purpose of screening stages",
+    "body_md": "Why do employers usually use several rounds instead of a single interview? Answer briefly.",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Think about different skills and large numbers of applicants."],
+    "solution": {
+      "explanation_md": "Employers use several rounds because each round checks a different skill. A test can screen many applicants quickly on basic ability, a technical interview checks subject knowledge and problem solving, and an HR round checks communication, attitude and fit with the role. Multiple stages also make the decision fairer and more reliable than one short conversation, and they save time because only suitable candidates move forward. The exact rounds differ between employers, so candidates should always check the official process."
+    },
+    "tags": ["rounds", "process"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "self-introduction",
+    "question_type": "hr",
+    "title": "Tell me about yourself",
+    "body_md": "Please introduce yourself in about one minute. What would you include?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Use Present, Past and Future.", "Keep it relevant to the role."],
+    "solution": {
+      "explanation_md": "Structure: Present, Past, Future.\n\nKey points: start with your name, current course and main interest. Then mention relevant skills, a project or an internship, and one achievement. Finish with what you want to do next and why the role interests you. Keep it to about a minute, in a natural tone. Avoid reading your resume line by line and avoid personal details that are not relevant. Only mention things you can explain if asked a follow-up question."
+    },
+    "tags": ["introduction", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "self-introduction",
+    "question_type": "hr",
+    "title": "Introduction without experience",
+    "body_md": "You have no work experience. How would you give your self introduction so that it still sounds strong?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Projects, coursework and activities count.", "Show willingness to learn."],
+    "solution": {
+      "explanation_md": "Structure: education, evidence of skills, goal.\n\nKey points: do not apologise for having no experience. Begin with your education and then highlight academic projects, certifications, workshops, club activities or self-learning. Explain the skills these gave you, such as problem solving or teamwork. Connect them to the role and finish with your eagerness to learn and contribute. This shows that you have prepared, have real examples and have the right attitude, which matters a lot for freshers."
+    },
+    "tags": ["introduction", "freshers"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "self-introduction",
+    "question_type": "hr",
+    "title": "Tailoring to the role",
+    "body_md": "How would you change your self introduction for a role that is different from your main field of study? Answer as you would in an interview.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Look for transferable skills.", "Explain your interest honestly."],
+    "solution": {
+      "explanation_md": "Structure: acknowledge your background, show the link, state your motivation.\n\nKey points: be honest about your field, then highlight transferable skills such as communication, analysis, learning ability or relevant projects. Explain what drew you to the new role, for example a course, a workshop or a project that sparked your interest. Mention any steps you have already taken to prepare. This turns a possible weakness into a sign of curiosity and effort, while keeping your answer truthful and focused on the role."
+    },
+    "tags": ["introduction", "tailoring"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "self-introduction",
+    "question_type": "short_answer",
+    "title": "Why not recite the resume",
+    "body_md": "Why should a self introduction not be a word-for-word reading of your resume?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["The interviewer already has the resume."],
+    "solution": {
+      "explanation_md": "The interviewer already has your resume, so reading it repeats what they can see and adds nothing new. A self introduction should be a short spoken summary that highlights the most relevant points and shows your personality, communication and priorities. It should also connect your background to the role. Reading line by line can sound robotic, take too long and hide your strengths. A natural summary of about one minute helps the interviewer choose good follow-up questions."
+    },
+    "tags": ["introduction", "mistakes"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-salary-expectations",
+    "question_type": "hr",
+    "title": "Expected salary answer",
+    "body_md": "The interviewer asks, \"What salary are you expecting?\" How would you respond?",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Mention research and flexibility.", "A range is safer than one fixed figure."],
+    "solution": {
+      "explanation_md": "Structure: show research, give a range, stay flexible.\n\nKey points: say that you have researched typical pay for similar roles and locations and that you are looking at a reasonable range. Add that you are open to discussing it based on the responsibilities and the full package, including learning opportunities. It is also fine to politely ask what range the company has planned. Stay calm and respectful. Do not name an unrealistic figure or say \"anything is fine\"."
+    },
+    "tags": ["salary", "negotiation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-salary-expectations",
+    "question_type": "hr",
+    "title": "Offer below expectation",
+    "body_md": "The company offers a salary lower than what you hoped for. How would you handle the discussion?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Stay polite and thankful.", "Think about the whole package."],
+    "solution": {
+      "explanation_md": "Structure: thank, understand, discuss, decide.\n\nKey points: begin by thanking them for the offer and showing interest in the role. Ask about the full package, including training, growth and benefits. Politely explain your expectation using your research and the value you can bring, and ask whether there is any room to adjust. Listen to their reasons. Then decide calmly based on the whole opportunity, not only the number. Avoid ultimatums, comparisons with friends or an angry tone."
+    },
+    "tags": ["salary", "negotiation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-salary-expectations",
+    "question_type": "hr",
+    "title": "Money versus learning",
+    "body_md": "Would you choose a higher-paying role with little learning or a lower-paying role with strong learning? Explain your thinking.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Give reasons, not just a choice.", "Mention your personal situation honestly."],
+    "solution": {
+      "explanation_md": "Structure: state your choice, give reasons, show balance.\n\nKey points: there is no single correct answer, but your reasoning matters. Many freshers value learning because early skills help long-term growth, while pay is also important for needs and stability. You can say that you would look at both, and that for a first job strong learning and mentoring carry great weight, as long as the pay meets basic needs. Be honest and avoid sounding only money-focused or ignoring practical needs."
+    },
+    "tags": ["salary", "priorities"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-salary-expectations",
+    "question_type": "short_answer",
+    "title": "Why research salary first",
+    "body_md": "Why is it useful to research salary ranges before an interview?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Think about confidence and realistic numbers."],
+    "solution": {
+      "explanation_md": "Research helps you give a realistic and confident answer instead of guessing. It prevents you from asking for an amount that is far too high, which may seem unrealistic, or far too low, which may undervalue you. You can use job portals, salary reports and advice from seniors or alumni, while remembering these are only rough guides. Research also shows the interviewer that you are prepared and professional, and it helps you judge whether an offer is fair."
+    },
+    "tags": ["salary", "preparation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-resume-walkthrough",
+    "question_type": "hr",
+    "title": "Walk me through your resume",
+    "body_md": "Please walk me through your resume. How would you guide the interviewer through it?",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Go section by section.", "Give more time to projects."],
+    "solution": {
+      "explanation_md": "Structure: education, skills, projects, experience, achievements.\n\nKey points: summarise your education in a sentence or two, then mention the main skills you really use. Spend the most time on one or two projects, explaining the problem, your role, what you built and the result. Briefly cover internships, training or activities, and mention achievements only if they add value. Do not read word for word. Speak naturally and be ready to explain every line, since follow-up questions will come from what you say."
+    },
+    "tags": ["resume", "walkthrough"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-resume-walkthrough",
+    "question_type": "hr",
+    "title": "Explaining a project",
+    "body_md": "Pick the main project on your resume and explain it to someone who is not from your field.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Avoid jargon.", "Cover problem, your role and outcome."],
+    "solution": {
+      "explanation_md": "Structure: problem, solution, your role, outcome.\n\nKey points: start with the problem in simple words, such as students having no easy way to practise questions. Explain what you built in everyday language and what your own part was. Mention the result, such as how many people used it or what feedback you received. Avoid heavy technical terms, or explain them quickly. This shows that you truly understand your work and can communicate clearly with different audiences."
+    },
+    "tags": ["resume", "projects"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-resume-walkthrough",
+    "question_type": "hr",
+    "title": "Gaps or weak areas",
+    "body_md": "Your resume shows a gap in your studies or a low score in one semester. How would you explain it if asked?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Be honest and brief.", "Focus on what you did afterwards."],
+    "solution": {
+      "explanation_md": "Structure: honest reason, what you did, what changed.\n\nKey points: state the reason briefly and truthfully without making excuses or blaming others, such as a health issue or a difficult subject. Then explain what you did to recover, for example extra practice, courses or improved results later. End by showing how you are stronger now. Keep a calm, confident tone. Never lie or hide facts, because interviewers can check, and honesty builds trust."
+    },
+    "tags": ["resume", "honesty"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-resume-walkthrough",
+    "question_type": "short_answer",
+    "title": "Why know every line",
+    "body_md": "Why should you be able to explain every line on your own resume?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Think about follow-up questions."],
+    "solution": {
+      "explanation_md": "Interviewers usually ask follow-up questions based on what is written in the resume. If you cannot explain a skill, project or achievement you listed, it may seem that you exaggerated or do not understand your own work, which hurts trust. Being able to explain every line shows honesty, preparation and confidence. It also lets you guide the conversation toward your strengths. So include only what is true, and revise each point before the interview."
+    },
+    "tags": ["resume", "preparation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-why-should-we-hire-you",
+    "question_type": "hr",
+    "title": "Hire you answer",
+    "body_md": "Why should we hire you for this role?",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Match your strengths to the job needs.", "Add a short proof."],
+    "solution": {
+      "explanation_md": "Structure: role needs, your match, proof.\n\nKey points: show that you understand what the role requires from the job description. Pick two or three relevant strengths, such as quick learning, a technical skill and teamwork. Support each with a short example from a project, internship or activity. End with your enthusiasm to contribute and grow. Keep it to about a minute, stay confident and honest, and do not criticise other candidates."
+    },
+    "tags": ["hiring", "pitch"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-why-should-we-hire-you",
+    "question_type": "hr",
+    "title": "Fresher with no experience",
+    "body_md": "We usually prefer candidates with experience. Why should we choose a fresher like you?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Stay positive and respectful.", "Highlight learning ability and proof."],
+    "solution": {
+      "explanation_md": "Structure: acknowledge, reframe, prove.\n\nKey points: respect the concern calmly and agree that experience has value. Then explain what you offer: strong fundamentals, fast learning, fresh energy and willingness to be trained. Back this with proof, such as projects, certifications or quick learning of a new tool. Mention that you are keen to follow processes and take feedback. Avoid sounding defensive or claiming to match experienced people in every way."
+    },
+    "tags": ["hiring", "freshers"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-why-should-we-hire-you",
+    "question_type": "hr",
+    "title": "Standing out from others",
+    "body_md": "Many candidates have similar marks and skills. What makes you different?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Focus on your own story, not on comparing.", "Use a specific example."],
+    "solution": {
+      "explanation_md": "Structure: one distinct quality, proof, link to the role.\n\nKey points: do not compare yourself with other candidates or put them down. Instead, choose something genuine that is yours, such as a project built from personal interest, consistent self-learning, leadership in an activity or a unique combination of skills. Give a short example that proves it, then explain how it helps in the role. Keep the tone confident but humble, and avoid vague claims like \"I am different because I am hardworking\"."
+    },
+    "tags": ["hiring", "differentiation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-why-should-we-hire-you",
+    "question_type": "short_answer",
+    "title": "Why add proof",
+    "body_md": "Why is it important to back your claims with examples when answering \"Why should we hire you?\"",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Anyone can say they are hardworking."],
+    "solution": {
+      "explanation_md": "Claims alone are easy to make, so interviewers cannot rely on them. A short example, such as a project, a task you completed or a skill you learned quickly, gives evidence that the claim is real. Examples also make your answer specific and memorable, and they show how your skill could help in the role. They give the interviewer something concrete for follow-up questions as well. Without proof, an answer can sound generic and unconvincing."
+    },
+    "tags": ["hiring", "evidence"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-questions-to-ask-interviewer",
+    "question_type": "hr",
+    "title": "Your questions for us",
+    "body_md": "Do you have any questions for us? Tell us what you would ask and why.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Prepare questions about role, team and growth.", "Avoid asking only about leave or pay."],
+    "solution": {
+      "explanation_md": "Structure: two or three thoughtful questions with a short reason.\n\nKey points: ask about the role, for example what a typical week looks like. Ask about learning, such as the training or mentoring for new joiners. You can also ask what success looks like in the first six months. Briefly explain that you want to understand expectations and prepare well. Avoid questions already answered earlier, and do not begin with salary or holidays. Thank the interviewer at the end."
+    },
+    "tags": ["questions", "closing"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-questions-to-ask-interviewer",
+    "question_type": "hr",
+    "title": "Question from the conversation",
+    "body_md": "During the interview, the interviewer mentioned a new team project. Create a follow-up question you could ask at the end and explain why it is a good one.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Refer to something the interviewer said.", "Ask about skills or learning related to it."],
+    "solution": {
+      "explanation_md": "Structure: reference what you heard, ask a focused question, explain the purpose.\n\nKey points: a good example is, \"You mentioned the new project earlier. What skills would help a new team member contribute to it?\" It is strong because it shows you listened carefully and are thinking about how to add value. It also gives you useful information about expectations. Questions linked to the actual conversation are more impressive than a memorised list because they feel genuine and specific."
+    },
+    "tags": ["questions", "listening"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-questions-to-ask-interviewer",
+    "question_type": "hr",
+    "title": "Questions to avoid",
+    "body_md": "Which kinds of questions would you avoid asking the interviewer, and what would you ask instead?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about questions that show low effort or poor timing."],
+    "solution": {
+      "explanation_md": "Structure: what to avoid, why, and better alternatives.\n\nKey points: avoid questions whose answers are easy to find on the company website or were already covered, because they suggest low preparation. Avoid opening with pay, leave or holidays, since this can seem like your main interest. Avoid negative or tricky questions about the company. Instead ask about the role, team, learning opportunities, expectations and next steps. Those questions show curiosity, respect and genuine interest."
+    },
+    "tags": ["questions", "mistakes"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-questions-to-ask-interviewer",
+    "question_type": "short_answer",
+    "title": "Purpose of asking questions",
+    "body_md": "Why is it a good idea to ask questions at the end of an interview?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Think about both the employer's view and your own."],
+    "solution": {
+      "explanation_md": "Asking questions shows interest, curiosity and preparation, and it leaves a positive final impression. Saying you have no questions can make you seem uninterested. It also helps you, because an interview works both ways: you learn about the role, the team, the training and expectations, and can decide whether the job suits you. Good questions can also show that you listened carefully and thought about how to contribute. Prepare a few in advance and pick the best ones based on the conversation."
+    },
+    "tags": ["questions", "closing"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-verbal-communication",
+    "question_type": "hr",
+    "title": "Explain a topic simply",
+    "body_md": "Explain a subject or project you know well in simple words, as if to a friend who knows nothing about it.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Start with the main point.", "Use an everyday example."],
+    "solution": {
+      "explanation_md": "Structure: main point, reason, example.\n\nKey points: begin with a one-line summary of what the topic is. Then explain why it matters or how it works using simple words and short sentences. Add a familiar example from daily life to make it clear. Speak at a steady pace and pause between ideas. Avoid jargon or explain any technical word quickly. The interviewer is checking whether you can organise your thoughts and make ideas understandable to others."
+    },
+    "tags": ["communication", "clarity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-verbal-communication",
+    "question_type": "hr",
+    "title": "Handling nervousness",
+    "body_md": "You tend to speak too fast and use many filler words when nervous. How would you improve this before and during an interview?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Mention practice and pausing.", "Give one habit for in the moment."],
+    "solution": {
+      "explanation_md": "Structure: before the interview, then during it.\n\nKey points: before, practise answers aloud, record yourself, notice filler words and work on one habit at a time. Mock interviews with a friend also help. During the interview, take a slow breath before answering, speak a little slower than feels natural and use a short pause instead of saying \"um\". Think of your answer in a Point, Reason, Example pattern. Accept that small slips are normal and keep going calmly."
+    },
+    "tags": ["communication", "confidence"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-verbal-communication",
+    "question_type": "hr",
+    "title": "Unclear question response",
+    "body_md": "The interviewer asks a question that you do not fully understand. How would you respond?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["It is fine to ask politely for clarity.", "Restating the question can help."],
+    "solution": {
+      "explanation_md": "Structure: pause, clarify, answer.\n\nKey points: stay calm instead of guessing and giving an unrelated answer. Politely ask the interviewer to repeat or explain, or restate the question in your own words, for example, \"Do you mean...?\". Once confirmed, answer with a clear structure. This shows good listening, honesty and maturity. A short clarification is far better than a long answer that misses the point."
+    },
+    "tags": ["communication", "listening"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-verbal-communication",
+    "question_type": "short_answer",
+    "title": "Role of pauses",
+    "body_md": "How can a short pause help you speak more clearly in an interview?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Compare a pause with filler words."],
+    "solution": {
+      "explanation_md": "A short pause gives you time to think and organise your next point, so your answer is more structured. It also helps you control your pace, which is useful when you are nervous and tend to rush. Listeners get a moment to absorb what you said, and the pause makes you sound calm and confident. It is better than filling silence with sounds such as \"um\" or \"like\", which can distract from your message. Practising pauses while speaking aloud makes them feel natural."
+    },
+    "tags": ["communication", "pace"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-strengths",
+    "question_type": "hr",
+    "title": "Your key strengths",
+    "body_md": "What are your strengths? Please give examples.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Pick two or three that fit the role.", "Give a short example for each."],
+    "solution": {
+      "explanation_md": "Structure: strength, example, link to the role.\n\nKey points: choose two or three strengths that match the job, for instance quick learning and being organised. For each, give a short real example, such as picking up a new tool for a project or meeting deadlines with a simple task list. Explain briefly how this would help in the role. Be honest and confident without sounding boastful, and avoid empty words like \"hardworking\" with no proof."
+    },
+    "tags": ["strengths", "examples"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-strengths",
+    "question_type": "hr",
+    "title": "Strength that fits the job",
+    "body_md": "How do you decide which strengths to mention for a particular role? Explain with an example.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Start from the job description.", "Match each need with evidence."],
+    "solution": {
+      "explanation_md": "Structure: read the role, match, prove.\n\nKey points: begin with the job description and note the main skills and qualities required. Then compare these with what you do well and choose the best matches. For example, if the role needs problem solving and teamwork, you might talk about debugging a project issue and collaborating with classmates. Support each with a short example. This makes your answer relevant instead of a generic list, and it shows that you understand the role."
+    },
+    "tags": ["strengths", "tailoring"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-strengths",
+    "question_type": "hr",
+    "title": "Strength in action",
+    "body_md": "Choose one strength and describe a situation where it helped you achieve a result.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Use a mini STAR story.", "End with a clear result."],
+    "solution": {
+      "explanation_md": "Structure: name the strength, tell a short story, state the result.\n\nKey points: pick one strength, such as adaptability. Describe the situation briefly, for example a project requirement that changed suddenly. Explain what you did, such as learning the needed tool quickly and adjusting the plan with your team. End with a result, like completing the work on time, and what it shows about you. A concrete story is far more convincing than simply naming a quality."
+    },
+    "tags": ["strengths", "star"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "hr-strengths",
+    "question_type": "short_answer",
+    "title": "Avoiding empty words",
+    "body_md": "Why is saying \"I am hardworking and passionate\" without any example a weak answer to the strengths question?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Think about how many candidates say the same thing."],
+    "solution": {
+      "explanation_md": "Words like \"hardworking\" and \"passionate\" are very common, and with no evidence the interviewer cannot tell whether they are true. The answer feels generic and does not show how the quality helps in the job. A strong answer names the strength and then adds a short real example, such as completing a difficult project through consistent effort. The example makes the claim believable, memorable and specific, and gives the interviewer something to ask about. Keep the strength relevant to the role."
+    },
+    "tags": ["strengths", "mistakes"]
+  }
+]

@@ -1,0 +1,662 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "dsa-reverse-linked-list",
+    "question_type": "mcq",
+    "title": "Return Value After Iterative Reversal",
+    "body_md": "A singly linked list is reversed iteratively using three pointers named prev, curr and next. The loop runs while curr is not null. Which pointer should the function return when the loop ends?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The original head pointer", "correct": false},
+      {"text": "The prev pointer", "correct": true},
+      {"text": "The curr pointer", "correct": false},
+      {"text": "The next pointer", "correct": false}
+    ],
+    "hints": ["Think about which pointer is left on the last real node when curr falls off the list."],
+    "solution": {"explanation_md": "When the loop ends, curr has moved past the old last node and is null, while prev points to that old last node, which is the new head. The original head is now the tail of the reversed list. The next pointer is only a temporary holder used to avoid losing the rest of the list during relinking."},
+    "tags": ["linked-list", "reversal"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-reverse-linked-list",
+    "question_type": "mcq",
+    "title": "Cost of Iterative Reversal",
+    "body_md": "What are the time and auxiliary space complexities of reversing a singly linked list of n nodes iteratively with three pointers?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n) time and O(n) space", "correct": false},
+      {"text": "O(n^2) time and O(1) space", "correct": false},
+      {"text": "O(n) time and O(1) space", "correct": true},
+      {"text": "O(log n) time and O(1) space", "correct": false}
+    ],
+    "hints": ["Each node is visited once, and only a fixed number of pointers is stored."],
+    "solution": {"explanation_md": "Every node is visited exactly once and its link is changed in constant time, so the time is O(n). Only the pointers prev, curr and next are stored, no matter how long the list is, so the auxiliary space is O(1). O(n^2) would need repeated traversals, and O(log n) time is impossible because every node's link must be changed."},
+    "tags": ["linked-list", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-reverse-linked-list",
+    "question_type": "mcq",
+    "title": "Stack Depth of Recursive Reversal",
+    "body_md": "A recursive function reverses a singly linked list of n nodes by first reversing the rest of the list and then fixing the current node's link. What is its auxiliary space complexity?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(1)", "correct": false},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n^2)", "correct": false},
+      {"text": "O(n)", "correct": true}
+    ],
+    "hints": ["Count how many calls are waiting on the call stack at the deepest point."],
+    "solution": {"explanation_md": "The function makes one recursive call per node before any call returns, so the call stack grows to depth n. Each frame uses constant space, giving O(n) auxiliary space in total. O(1) is the cost of the iterative version, not the recursive one. O(log n) applies to halving recursion, and O(n^2) is far more than the stack can ever hold here."},
+    "tags": ["linked-list", "recursion", "space"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-reverse-linked-list",
+    "question_type": "short_answer",
+    "title": "Reversing Nodes in Groups of k",
+    "body_md": "Explain in words how you would reverse a linked list in groups of k nodes, and say what you do when fewer than k nodes remain at the end.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Check that a full group of k nodes exists before reversing it.", "Think about how consecutive groups are reconnected."],
+    "solution": {"explanation_md": "Walk k nodes ahead from the start of the current group to confirm that a full group exists. If fewer than k nodes remain, leave them unchanged, as is usually expected. Otherwise reverse exactly k nodes with the usual prev, curr and next loop. After reversing, the old first node of the group becomes its tail, so connect it to whatever the next group returns as its head, and connect the previous group's tail to this group's new head. A dummy node before the real head makes attaching the first group simple. Repeat until the list ends. Time is O(n) because each node is handled a constant number of times, and the iterative version uses O(1) extra space."},
+    "tags": ["linked-list", "groups"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-space-complexity",
+    "question_type": "mcq",
+    "title": "Constant Extra Variables",
+    "body_md": "A function loops once over an array of n integers and keeps only a running total and a loop counter. Ignoring the input array itself, what is its auxiliary space complexity?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "O(1)", "correct": true},
+      {"text": "O(n)", "correct": false},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n^2)", "correct": false}
+    ],
+    "hints": ["Does the number of extra variables grow when n grows?"],
+    "solution": {"explanation_md": "The function stores exactly two extra variables regardless of how large n is, so the auxiliary space is constant, O(1). It is not O(n) because no new structure that scales with n is created. The array already exists as input and is not counted as auxiliary space. O(log n) and O(n^2) would need growing structures that this function does not build."},
+    "tags": ["space-complexity", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-space-complexity",
+    "question_type": "mcq",
+    "title": "Recursive Sum Stack Usage",
+    "body_md": "A recursive function returns n plus the result of calling itself with n - 1, and stops when n is 0. What is its auxiliary space complexity as a function of n?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(1)", "correct": false},
+      {"text": "O(n)", "correct": true},
+      {"text": "O(n^2)", "correct": false},
+      {"text": "O(log n)", "correct": false}
+    ],
+    "hints": ["How many calls are active at the same time at the deepest point?"],
+    "solution": {"explanation_md": "Each call waits for the next call to return before it can add n, so about n + 1 frames sit on the call stack at once. Every frame takes constant space, so the total is O(n). It is not O(1), because no frame is released until the base case is reached. O(log n) would need the problem size to halve at each call, and O(n^2) would need each frame to grow with n."},
+    "tags": ["recursion", "space-complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-space-complexity",
+    "question_type": "mcq",
+    "title": "Recursive Binary Search Space",
+    "body_md": "A recursive binary search on a sorted array of n elements passes the array by reference along with low and high indices. It never copies the array. What is its auxiliary space complexity?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n)", "correct": false},
+      {"text": "O(1)", "correct": false},
+      {"text": "O(log n)", "correct": true},
+      {"text": "O(n log n)", "correct": false}
+    ],
+    "hints": ["The search range halves with every call.", "No array copy means each frame is small."],
+    "solution": {"explanation_md": "The range is halved at every call, so the recursion goes about log2 n levels deep. Each frame stores only a few indices, which is constant space, so the stack costs O(log n). It is not O(n) because the array is never copied. It is not O(1) because recursion keeps frames on the stack, which the iterative version avoids. O(n log n) overcounts, as there is no per-level work that scales with n."},
+    "tags": ["binary-search", "recursion", "space-complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-space-complexity",
+    "question_type": "short_answer",
+    "title": "Auxiliary Versus Total Space",
+    "body_md": "Explain the difference between auxiliary space and total space. Use merge sort on an array of n elements as an example.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Ask whether the input is counted.", "Merge sort needs a temporary array while merging."],
+    "solution": {"explanation_md": "Total space is all the memory an algorithm uses, including the space taken by the input. Auxiliary space is only the extra memory used beyond the input, such as temporary arrays, variables and the recursion stack. For merge sort on n elements, the input array takes O(n) space. The merge step needs a temporary array of size n, and the recursion adds a stack of about log n frames, so the auxiliary space is O(n) and the total space is also O(n). In interviews, space complexity usually means auxiliary space unless the question says otherwise, so it helps to state which one you mean."},
+    "tags": ["space-complexity", "merge-sort"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-quick-sort",
+    "question_type": "mcq",
+    "title": "What Partition Guarantees",
+    "body_md": "What does the partition step of quick sort guarantee when it finishes?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The whole array is now sorted", "correct": false},
+      {"text": "The pivot is at its final sorted position, with smaller or equal elements before it and larger elements after it", "correct": true},
+      {"text": "The array is split into two halves of exactly equal size", "correct": false},
+      {"text": "The smallest element has been moved to the front", "correct": false}
+    ],
+    "hints": ["Partition fixes the position of one element, the pivot."],
+    "solution": {"explanation_md": "After partitioning, the pivot sits at the index it will occupy in the fully sorted array. Every element to its left is smaller or equal, and every element to its right is larger. The two sides are not sorted yet, so quick sort recurses on them. The halves are equal only if the pivot happens to be the median, and nothing guarantees the smallest element moves to the front."},
+    "tags": ["quick-sort", "partition"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-quick-sort",
+    "question_type": "mcq",
+    "title": "Quick Sort on Sorted Input",
+    "body_md": "Quick sort always picks the last element as the pivot. The input is already sorted in ascending order and has distinct values. What is the time complexity?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n^2)", "correct": true},
+      {"text": "O(n log n)", "correct": false},
+      {"text": "O(n)", "correct": false},
+      {"text": "O(log n)", "correct": false}
+    ],
+    "hints": ["Where does the largest element end up after each partition?"],
+    "solution": {"explanation_md": "The last element is the largest, so every partition puts all other elements on one side and leaves the other side empty. The subproblem size shrinks by only 1 each time, giving n + (n-1) + ... + 1 comparisons, which is O(n^2). O(n log n) needs reasonably balanced splits. O(n) and O(log n) are impossible, since each partition alone costs linear time."},
+    "tags": ["quick-sort", "worst-case"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-quick-sort",
+    "question_type": "mcq",
+    "title": "Properties of In-Place Quick Sort",
+    "body_md": "Which statement about the standard in-place version of quick sort is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It is stable, so equal elements keep their original order", "correct": false},
+      {"text": "It is not stable in general, because swaps can reorder equal elements", "correct": true},
+      {"text": "Its worst-case time is always O(n log n)", "correct": false},
+      {"text": "It always needs an extra array of size n", "correct": false}
+    ],
+    "hints": ["Think about long-distance swaps during partitioning."],
+    "solution": {"explanation_md": "In-place partitioning swaps elements across long distances, which can move one of two equal elements past the other, so the sort is not stable. Its worst case is O(n^2), not O(n log n), when pivots are repeatedly poor. It does not need an extra array of size n, since partitioning is done inside the input, and only the recursion stack (about log n on average) is used."},
+    "tags": ["quick-sort", "stability"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-quick-sort",
+    "question_type": "short_answer",
+    "title": "Avoiding Bad Pivots",
+    "body_md": "Why can a fixed pivot choice lead to quadratic time in quick sort, and what two techniques reduce that risk?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about sorted or nearly sorted inputs.", "One technique uses randomness, the other uses a few sample elements."],
+    "solution": {"explanation_md": "If the pivot is always the first or last element, an already sorted or reverse sorted input produces maximally unbalanced partitions. One side gets n-1 elements and the other none, so the work becomes n + (n-1) + ... + 1, which is O(n^2). Choosing the pivot at random makes the bad case very unlikely for any specific input, and the expected time becomes O(n log n). Median-of-three picks the median of the first, middle and last elements, which handles sorted input well. Handling many duplicates with three-way partitioning also helps."},
+    "tags": ["quick-sort", "pivot"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-dry-run-edge-cases",
+    "question_type": "mcq",
+    "title": "Meaning of a Dry Run",
+    "body_md": "In coding interviews, what does it mean to 'dry run' your solution?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Submitting the code to the judge to see the verdict", "correct": false},
+      {"text": "Running the code with compiler optimizations switched off", "correct": false},
+      {"text": "Tracing the code by hand on a sample input and noting how variables change at each step", "correct": true},
+      {"text": "Rewriting the code in pseudocode", "correct": false}
+    ],
+    "hints": ["No machine is needed for a dry run."],
+    "solution": {"explanation_md": "A dry run means simulating the code manually on a small input, keeping a table of variable values after each step. It helps you find logic errors, off-by-one mistakes and wrong loop conditions before running anything. Submitting to a judge is a real execution, and compiler settings have nothing to do with it. Pseudocode is a way of planning, not of verifying that code behaves correctly."},
+    "tags": ["dry-run", "debugging"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-dry-run-edge-cases",
+    "question_type": "mcq",
+    "title": "Hidden Bug in Finding the Maximum",
+    "body_md": "A function finds the largest value in an array. It starts a variable called best at 0 and updates it whenever it sees a larger element. Which input exposes the bug in this approach?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "An array such as 3, 1, 2", "correct": false},
+      {"text": "An array with a single element 4", "correct": false},
+      {"text": "An array such as 0, 1, 2", "correct": false},
+      {"text": "An array such as -5, -2, -9", "correct": true}
+    ],
+    "hints": ["What happens when every element is below the starting value of best?"],
+    "solution": {"explanation_md": "With all negative numbers, no element is larger than the starting value 0, so the function returns 0, which is not even in the array. The correct maximum is -2. The other inputs contain a positive value or a value that works with the 0 start, so they hide the bug. A safer approach is to initialise best with the first element of the array."},
+    "tags": ["edge-cases", "initialisation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-dry-run-edge-cases",
+    "question_type": "mcq",
+    "title": "Edge Cases for Second Largest",
+    "body_md": "You must find the second largest distinct value in an array. Which set of test inputs is the most useful for exposing hidden bugs?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Empty array, single element, all equal elements, two elements, and negative values", "correct": true},
+      {"text": "Only large arrays of random distinct values", "correct": false},
+      {"text": "Only arrays that are already sorted in ascending order", "correct": false},
+      {"text": "Only arrays whose length is a power of two", "correct": false}
+    ],
+    "hints": ["Think about inputs where a second distinct value may not exist."],
+    "solution": {"explanation_md": "Boundary inputs break solutions most often. An empty array, a single element and an array of equal values have no second distinct maximum, so the code must handle that case. Two elements test the smallest valid case, and negative values test initialisation mistakes. Large random distinct arrays, sorted arrays or lengths that are powers of two all behave normally, so they rarely expose these bugs."},
+    "tags": ["edge-cases", "testing"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-dry-run-edge-cases",
+    "question_type": "short_answer",
+    "title": "Debugging Failed Hidden Tests",
+    "body_md": "Your solution passes all the sample cases but fails some hidden tests. Describe the steps you would take to find the problem.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Start by listing inputs the samples did not cover.", "Reduce the failing input to something you can trace by hand."],
+    "solution": {"explanation_md": "First, re-read the constraints and the problem statement for details that the samples hide, such as input size, negative values or duplicates. Then list edge cases: empty or single-element input, all equal values, minimum and maximum limits, and already sorted input. Write small tests for each and dry run the code by hand, tracking variables in a table. If the failure may be caused by overflow or slowness, check data types and complexity against the limits. Finally, compare the output with a simple brute force solution on many small random inputs, and fix the first case where they differ."},
+    "tags": ["debugging", "testing"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-asymptotic-notation",
+    "question_type": "mcq",
+    "title": "Meaning of Big O",
+    "body_md": "Which statement describes what Big O notation expresses about a function's growth?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "A lower bound on growth", "correct": false},
+      {"text": "An exact tight bound on growth", "correct": false},
+      {"text": "An upper bound on growth", "correct": true},
+      {"text": "The exact number of operations performed", "correct": false}
+    ],
+    "hints": ["Big Omega is the matching notation for the opposite direction."],
+    "solution": {"explanation_md": "Big O says that, for large enough n, the function grows no faster than a constant multiple of the given function, so it is an upper bound. Big Omega gives a lower bound, and Big Theta gives a tight bound where both hold. Asymptotic notation also ignores constants and lower-order terms, so it never gives an exact operation count."},
+    "tags": ["big-o", "notation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-asymptotic-notation",
+    "question_type": "mcq",
+    "title": "Tight Bound of a Polynomial Expression",
+    "body_md": "Which is the tightest correct bound, in Theta notation, for f(n) = 3n^2 + 5n log n + 100?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Theta(n log n)", "correct": false},
+      {"text": "Theta(n^2)", "correct": true},
+      {"text": "Theta(n^3)", "correct": false},
+      {"text": "Theta(100)", "correct": false}
+    ],
+    "hints": ["Keep the fastest-growing term and drop its constant."],
+    "solution": {"explanation_md": "As n grows, n^2 dominates both n log n and the constant 100, so the expression grows like n^2. Dropping the constant factor 3 gives Theta(n^2). Theta(n log n) is too small because the n^2 term eventually outgrows it. Theta(n^3) is too large, because no term grows that fast. Theta(100) would mean the expression is constant, which it is not."},
+    "tags": ["theta", "simplification"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-asymptotic-notation",
+    "question_type": "mcq",
+    "title": "Valid Bound for a Linear Function",
+    "body_md": "Consider f(n) = 2n + 3. Which of the following statements is true?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "f(n) is Omega(n^2)", "correct": false},
+      {"text": "f(n) is Theta(n^2)", "correct": false},
+      {"text": "f(n) is O(1)", "correct": false},
+      {"text": "f(n) is O(n^2)", "correct": true}
+    ],
+    "hints": ["Big O only needs an upper bound, not a tight one."],
+    "solution": {"explanation_md": "Big O is an upper bound, and n^2 grows faster than 2n + 3, so f(n) is O(n^2), although the tighter statement is O(n). Omega(n^2) would require f to grow at least as fast as n^2, which is false. Theta(n^2) needs both bounds, so it is also false. O(1) would mean f stays bounded by a constant, but 2n + 3 keeps growing."},
+    "tags": ["big-o", "omega"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-asymptotic-notation",
+    "question_type": "short_answer",
+    "title": "Notation Versus Case Analysis",
+    "body_md": "A student says, 'Big O means worst case, Omega means best case.' Is this correct? Explain the difference between notations and cases.",
+    "difficulty": "hard",
+    "estimated_minutes": 4,
+    "hints": ["Notation describes bounds on a function. Case describes which input you analyse."],
+    "solution": {"explanation_md": "The statement is not correct. Big O, Omega and Theta describe how a function grows, as an upper, lower or tight bound. Best, average and worst case describe which inputs are considered. Each case has its own running time function, and any notation can be applied to it. For example, insertion sort's worst case is Theta(n^2), and its best case is Theta(n), on sorted input. You can also say its running time is O(n^2) in every case, because that is a valid upper bound. The notations are tools for bounding, and the cases are scenarios being analysed."},
+    "tags": ["big-o", "omega", "best-worst-case"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-tree-height-diameter",
+    "question_type": "mcq",
+    "title": "Height of a Single Node Tree",
+    "body_md": "Height is measured in edges, and the height of an empty tree is defined as -1. What is the height of a binary tree that has exactly one node?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "-1", "correct": false},
+      {"text": "0", "correct": true},
+      {"text": "1", "correct": false},
+      {"text": "2", "correct": false}
+    ],
+    "hints": ["Height equals 1 plus the larger of the two child heights."],
+    "solution": {"explanation_md": "Both children of the single node are empty, each with height -1. The node's height is 1 + max(-1, -1) = 0, which matches the idea that there are no edges on the longest downward path. The answer -1 is the height of an empty tree. The answers 1 and 2 would be correct only if height were counted in nodes, or if the tree had more levels."},
+    "tags": ["tree", "height"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-tree-height-diameter",
+    "question_type": "mcq",
+    "title": "Diameter Through a Node",
+    "body_md": "Subtree heights are measured in nodes, with an empty subtree having height 0. For a node whose left subtree has height L and right subtree has height R, how many edges are on the longest path that passes through this node?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "max(L, R)", "correct": false},
+      {"text": "L + R + 1", "correct": false},
+      {"text": "L + R", "correct": true},
+      {"text": "2 * max(L, R)", "correct": false}
+    ],
+    "hints": ["Try a node with two leaf children: how many edges are on the leaf-to-leaf path?"],
+    "solution": {"explanation_md": "The longest path through a node goes down the deepest branch on each side. With heights counted in nodes, the left branch contributes L edges (L nodes below the root, joined to it) and the right branch contributes R edges, so the total is L + R. For a node with two leaf children, L = R = 1, and the path has 2 edges, which matches. L + R + 1 counts nodes instead of edges, max(L, R) uses only one side, and 2 * max(L, R) overestimates when the sides differ."},
+    "tags": ["tree", "diameter"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-tree-height-diameter",
+    "question_type": "mcq",
+    "title": "Why Naive Balance Check Is Slow",
+    "body_md": "A balance check calls a separate height function at every node and compares the left and right heights. Why is this approach inefficient?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It cannot work on skewed trees at all", "correct": false},
+      {"text": "It needs a heap allocation of size n at each node", "correct": false},
+      {"text": "Height cannot be computed recursively", "correct": false},
+      {"text": "It recomputes subtree heights repeatedly, giving O(n^2) time in the worst case", "correct": true}
+    ],
+    "hints": ["How many times is the same lower node visited by height calls from its ancestors?"],
+    "solution": {"explanation_md": "Every call to height walks an entire subtree, and the same nodes are walked again for each ancestor. On a skewed tree this adds up to about n + (n-1) + ... + 1 visits, which is O(n^2). The method still works correctly, so it is not wrong, only slow. A better approach computes height and balance together in one bottom-up pass, returning a special value such as -1 when any subtree is unbalanced, which takes O(n) time."},
+    "tags": ["tree", "balance", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-tree-height-diameter",
+    "question_type": "short_answer",
+    "title": "Diameter in One Traversal",
+    "body_md": "Explain how to compute the diameter of a binary tree in O(n) time using a single traversal.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Return height from each recursive call, and update a best answer on the side."],
+    "solution": {"explanation_md": "Use a post-order traversal in which each call returns the height of its subtree. At each node, first get the heights of the left and right subtrees from the recursive calls. The longest path passing through this node has a length equal to the sum of those two heights (in edges, measured appropriately). Compare that value with a running maximum stored outside the recursion and update the maximum if it is larger. Then return 1 plus the larger child height to the parent. Because each node is visited once and does constant work, the time is O(n), and the extra space is O(h) for the recursion stack."},
+    "tags": ["tree", "diameter", "post-order"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "two-pointers",
+    "question_type": "mcq",
+    "title": "Moving Pointers in Pair Sum",
+    "body_md": "In a sorted array, one pointer starts at the left end and another at the right end to find two numbers that add up to a target. If the current sum is smaller than the target, what should you do?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Move the right pointer one step to the left", "correct": false},
+      {"text": "Move the left pointer one step to the right", "correct": true},
+      {"text": "Stop, because no pair exists", "correct": false},
+      {"text": "Move both pointers inward", "correct": false}
+    ],
+    "hints": ["In a sorted array, moving right means moving to larger values."],
+    "solution": {"explanation_md": "The sum is too small, so it must be increased. Moving the left pointer one step right replaces the smaller value with a larger or equal one, which increases the sum. Moving the right pointer left would decrease the sum, making things worse. Stopping is wrong because other pairs may still work, and moving both pointers could skip a valid pair."},
+    "tags": ["two-pointers", "sorted-array"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "two-pointers",
+    "question_type": "mcq",
+    "title": "Complexity of Two Pointer Pair Sum",
+    "body_md": "What are the time and auxiliary space complexities of finding a pair with a given sum in an already sorted array of n elements using two pointers?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n log n) time and O(1) space", "correct": false},
+      {"text": "O(n^2) time and O(1) space", "correct": false},
+      {"text": "O(n) time and O(n) space", "correct": false},
+      {"text": "O(n) time and O(1) space", "correct": true}
+    ],
+    "hints": ["Each step moves a pointer inward, and the pointers never go back."],
+    "solution": {"explanation_md": "Each iteration moves one pointer inward and the pointers never move backward, so the loop runs at most n times, giving O(n) time. Only two index variables are stored, so the auxiliary space is O(1). O(n^2) describes checking all pairs, and O(n log n) is the cost of sorting, which is not needed here. O(n) space is what a hash set approach would use."},
+    "tags": ["two-pointers", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "two-pointers",
+    "question_type": "mcq",
+    "title": "Why Sorting Matters for Opposite-End Pointers",
+    "body_md": "Why does the opposite-end two pointer method for pair sum require the array to be sorted?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Because it needs an extra hash set", "correct": false},
+      {"text": "Because it only works when the length is even", "correct": false},
+      {"text": "Because moving a pointer must reliably increase or decrease the sum", "correct": true},
+      {"text": "Because duplicates are not allowed otherwise", "correct": false}
+    ],
+    "hints": ["Think about what moving the left pointer does to the sum in an unsorted array."],
+    "solution": {"explanation_md": "The logic depends on knowing the direction in which the sum changes. In a sorted array, moving the left pointer right can only keep or raise the sum, and moving the right pointer left can only keep or lower it. In an unsorted array, a move gives no such guarantee, so valid pairs could be skipped. The method uses no hash set, works for any length, and handles duplicates fine."},
+    "tags": ["two-pointers", "sorted-array"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "two-pointers",
+    "question_type": "short_answer",
+    "title": "Moving Zeros to the End",
+    "body_md": "Describe how two pointers can move all zeros in an array to the end while keeping the order of the non-zero elements, using O(1) extra space.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["One pointer scans; the other marks where the next non-zero value belongs."],
+    "solution": {"explanation_md": "Use a read pointer that scans the array from left to right and a write pointer that marks the position where the next non-zero value should be placed. Whenever the read pointer finds a non-zero element, put it at the write position (swapping is the simplest way) and move the write pointer forward by one. Zeros are skipped by the read pointer only, so they end up behind the write pointer. Because the read pointer visits elements in order, the relative order of non-zero elements is preserved. The time is O(n) with a single pass, and the extra space is O(1)."},
+    "tags": ["two-pointers", "partition"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-fast-slow-pointers",
+    "question_type": "mcq",
+    "title": "Step Sizes for Finding the Middle",
+    "body_md": "In the slow and fast pointer method for finding the middle of a linked list, how far does each pointer move in one step?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Slow moves two nodes and fast moves one", "correct": false},
+      {"text": "Slow moves one node and fast moves two", "correct": true},
+      {"text": "Both move one node, but fast starts at the tail", "correct": false},
+      {"text": "Both move two nodes", "correct": false}
+    ],
+    "hints": ["The fast pointer covers twice the distance in the same number of steps."],
+    "solution": {"explanation_md": "The slow pointer moves one node per step and the fast pointer moves two. When the fast pointer reaches the end, the slow pointer has covered about half the distance, so it sits at the middle. Swapping the speeds would not work, and if both moved at the same speed, they would stay together and never reveal the middle."},
+    "tags": ["linked-list", "fast-slow"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-fast-slow-pointers",
+    "question_type": "mcq",
+    "title": "Middle of an Even Length List",
+    "body_md": "A list is 1 -> 2 -> 3 -> 4. Both slow and fast start at node 1. Slow moves one node and fast moves two nodes per step, and the loop continues while fast and fast's next node both exist. Where does slow stop?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Node 3", "correct": true},
+      {"text": "Node 2", "correct": false},
+      {"text": "Node 4", "correct": false},
+      {"text": "Node 1", "correct": false}
+    ],
+    "hints": ["Trace the pointers step by step."],
+    "solution": {"explanation_md": "Start with slow at 1 and fast at 1. Step one: fast and its next exist, so slow goes to 2 and fast to 3. Step two: fast is at 3 and its next is 4, so both exist, and slow goes to 3 while fast goes past 4 to null. Now fast is null, so the loop stops with slow at node 3, the second of the two middle nodes. Node 2 would be the answer only with a different loop condition."},
+    "tags": ["linked-list", "fast-slow", "dry-run"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-fast-slow-pointers",
+    "question_type": "mcq",
+    "title": "Locating the nth Node From the End",
+    "body_md": "To find the nth node from the end of a linked list, the fast pointer is first moved n nodes ahead of the head. Then fast and slow (starting at the head) move one node at a time until fast becomes null. Which node is slow pointing to?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The head of the list", "correct": false},
+      {"text": "The middle node of the list", "correct": false},
+      {"text": "The (n+1)th node from the end", "correct": false},
+      {"text": "The nth node from the end", "correct": true}
+    ],
+    "hints": ["Try a list of 5 nodes with n = 2."],
+    "solution": {"explanation_md": "The gap between the two pointers stays n nodes the whole time. When fast reaches null, which is one position past the last node, slow is n nodes behind that position, which makes it the nth node from the end. For a list 1 to 5 and n = 2, fast starts at node 3 after the head start. It reaches null after 3 moves, and slow moves from node 1 to node 4, the 2nd from the end. The (n+1)th would result if the loop stopped when fast reached the last node."},
+    "tags": ["linked-list", "fast-slow"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-fast-slow-pointers",
+    "question_type": "short_answer",
+    "title": "Palindrome Linked List in O(1) Space",
+    "body_md": "Explain how you can check whether a singly linked list is a palindrome using O(1) extra space.",
+    "difficulty": "hard",
+    "estimated_minutes": 5,
+    "hints": ["Find the middle first.", "Reverse one half so you can compare it with the other."],
+    "solution": {"explanation_md": "First use the slow and fast pointers to find the middle of the list. Then reverse the second half in place with the three pointer technique. Compare the first half and the reversed second half node by node. If all values match until the shorter half ends, the list is a palindrome, and if any pair differs, it is not. For an odd number of nodes, the middle node can be ignored. Optionally, reverse the second half back to restore the original list. The time is O(n) and the extra space is O(1), as no array or stack is used."},
+    "tags": ["linked-list", "palindrome", "fast-slow"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-knapsack",
+    "question_type": "mcq",
+    "title": "Zero-One Versus Unbounded",
+    "body_md": "Which statement correctly separates the 0/1 knapsack from the unbounded knapsack?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "In 0/1 each item can be used at most once, and in unbounded an item can be used any number of times", "correct": true},
+      {"text": "In 0/1 items can be split into fractions, and in unbounded they cannot", "correct": false},
+      {"text": "In 0/1 the capacity is unlimited, and in unbounded it is fixed", "correct": false},
+      {"text": "In 0/1 every item has the same weight, and in unbounded the weights differ", "correct": false}
+    ],
+    "hints": ["The names refer to how many copies of an item you may take."],
+    "solution": {"explanation_md": "In the 0/1 knapsack, each item is either taken once or left out. In the unbounded knapsack, an item can be taken as many times as the capacity allows. Splitting items into fractions belongs to the fractional knapsack, which can be solved greedily. Both versions have a fixed capacity, and both allow items with different weights."},
+    "tags": ["knapsack", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-knapsack",
+    "question_type": "mcq",
+    "title": "Capacity Loop Direction in 0/1 Knapsack",
+    "body_md": "A 0/1 knapsack is solved with a one-dimensional dp array indexed by capacity. For each item, in which direction should the capacity loop run?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "From small capacity to large capacity", "correct": false},
+      {"text": "From large capacity to small capacity", "correct": true},
+      {"text": "Either direction gives the same result", "correct": false},
+      {"text": "In random order", "correct": false}
+    ],
+    "hints": ["Updating a larger capacity uses values at smaller capacities from before the current item."],
+    "solution": {"explanation_md": "Going from large to small ensures that each update reads dp values at smaller capacities that have not yet been changed for the current item, so the item is counted once. Going from small to large lets an updated smaller entry feed into a larger one, which reuses the same item several times. That behaviour is exactly the unbounded knapsack. So the directions give different results, and random order is not valid."},
+    "tags": ["knapsack", "dp", "optimisation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-knapsack",
+    "question_type": "mcq",
+    "title": "Unbounded Knapsack Small Example",
+    "body_md": "A bag has capacity 6. Item A has weight 3 and value 5. Item B has weight 2 and value 3. Each item can be used any number of times. What is the maximum total value?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "8", "correct": false},
+      {"text": "9", "correct": false},
+      {"text": "10", "correct": true},
+      {"text": "12", "correct": false}
+    ],
+    "hints": ["List the combinations that fit within weight 6."],
+    "solution": {"explanation_md": "The combinations that fit are: two A items (weight 6, value 10), three B items (weight 6, value 9), and one A with one B (weight 5, value 8). Other combinations are lower, and nothing fits that would reach 12, since that would need more than 6 weight. So the best is 10. The value 8 is what the 0/1 version gives, and 9 comes from using only B items."},
+    "tags": ["knapsack", "unbounded", "calculation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-knapsack",
+    "question_type": "short_answer",
+    "title": "Greedy Fails for 0/1 Knapsack",
+    "body_md": "Why does choosing items by the highest value-to-weight ratio fail for the 0/1 knapsack? Give a small example.",
+    "difficulty": "hard",
+    "estimated_minutes": 5,
+    "hints": ["Consider capacity 50 and three items with weights 10, 20 and 30."],
+    "solution": {"explanation_md": "Greedy by ratio works only when items can be split. In the 0/1 version, an item must be taken whole, so leftover capacity may be wasted. Take capacity 50 with items (weight 10, value 60), (weight 20, value 100) and (weight 30, value 120). The ratios are 6, 5 and 4, so greedy takes the first two for weight 30 and value 160, and the third item no longer fits. The best choice is the second and third items, weight 50 and value 220. Dynamic programming considers all feasible combinations and finds this."},
+    "tags": ["knapsack", "greedy", "dp"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-two-sum-patterns",
+    "question_type": "mcq",
+    "title": "Lookup Rule in Hash Map Two Sum",
+    "body_md": "In the hash map solution to Two Sum, you scan the array once. For each element x, what do you check in the map before inserting x?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Whether x itself equals the target", "correct": false},
+      {"text": "Whether the stored value equals x plus the target", "correct": false},
+      {"text": "Whether the array is sorted", "correct": false},
+      {"text": "Whether target minus x has already been stored", "correct": true}
+    ],
+    "hints": ["The complement is the value that would complete the pair."],
+    "solution": {"explanation_md": "For each x, the value needed to reach the target is target - x, called its complement. If that complement is already in the map, a pair has been found. Otherwise x is stored for later elements. Checking x against the target alone ignores the pair, x plus the target is the wrong formula, and the method does not need sorting, which is why it runs in O(n) time."},
+    "tags": ["two-sum", "hashing"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-two-sum-patterns",
+    "question_type": "mcq",
+    "title": "Why Prefix Sum Zero Is Stored",
+    "body_md": "In counting subarrays with sum k using prefix sums and a hash map, the map starts with the prefix sum 0 having a count of 1. Why?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "So that subarrays starting at index 0 are counted", "correct": true},
+      {"text": "So that the map is never empty", "correct": false},
+      {"text": "So that negative numbers are handled", "correct": false},
+      {"text": "So that duplicate prefix sums are ignored", "correct": false}
+    ],
+    "hints": ["A subarray starting at index 0 has prefix sum equal to k, so prefix - k is 0."],
+    "solution": {"explanation_md": "A subarray ending at i has sum prefix[i] minus an earlier prefix, so we look for prefix[i] - k in the map. If the subarray starts at index 0, the earlier prefix is the empty prefix with sum 0. Storing 0 with count 1 at the start represents this empty prefix, so those subarrays are counted. The map would work with other starting entries only if such subarrays were handled separately. Negative numbers are handled by the prefix idea itself, and duplicates are counted, not ignored."},
+    "tags": ["prefix-sum", "subarray", "hashing"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-two-sum-patterns",
+    "question_type": "mcq",
+    "title": "Counting Subarrays With Negatives",
+    "body_md": "How many contiguous subarrays of the array 3, -3, 3 have a sum equal to 3?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1", "correct": false},
+      {"text": "2", "correct": false},
+      {"text": "3", "correct": true},
+      {"text": "4", "correct": false}
+    ],
+    "hints": ["Check all six contiguous subarrays, or use prefix sums 0, 3, 0, 3."],
+    "solution": {"explanation_md": "The six subarrays and their sums are: 3 (sum 3), 3 and -3 (sum 0), 3, -3 and 3 (sum 3), -3 (sum -3), -3 and 3 (sum 0), and the last 3 (sum 3). Three of them have sum 3. The prefix sums 0, 3, 0, 3 confirm this: at the second prefix 3, one earlier 0 exists, and at the last prefix 3, two earlier 0s exist, giving 1 + 2 = 3. The answers 1 and 2 miss subarrays, and 4 counts one that does not exist."},
+    "tags": ["subarray", "prefix-sum", "calculation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-two-sum-patterns",
+    "question_type": "short_answer",
+    "title": "Sliding Window and Negative Numbers",
+    "body_md": "Why does the sliding window technique fail for finding a subarray with sum k when the array contains negative numbers, and what can you use instead?",
+    "difficulty": "hard",
+    "estimated_minutes": 5,
+    "hints": ["Think about what happens to the window sum when you extend or shrink it."],
+    "solution": {"explanation_md": "A sliding window relies on monotonic behaviour: extending the window never decreases the sum, and shrinking it never increases the sum. With only positive numbers, this tells you which end to move. With negative numbers, extending the window can lower the sum, and shrinking it can raise the sum, so you cannot decide when to expand or contract, and valid subarrays may be missed. Instead, use prefix sums with a hash map. Store each prefix sum with its count, and for each index look up prefix - k. This finds all subarrays in O(n) time with O(n) extra space."},
+    "tags": ["sliding-window", "prefix-sum", "subarray"]
+  }
+]

@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "dsa-time-complexity",
+    "question_type": "mcq",
+    "title": "Single loop complexity",
+    "body_md": "A program runs one loop from 1 to n and does a constant amount of work in each turn. What is its time complexity?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(1)", "correct": false},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n)", "correct": true},
+      {"text": "O(n^2)", "correct": false}
+    ],
+    "hints": ["Count how many times the loop body runs."],
+    "solution": {
+      "explanation_md": "The loop body runs n times and each run takes constant time, so the total work grows in a straight line with n. That is O(n). O(1) would mean the work does not depend on n. O(log n) needs the input to shrink by a factor each step, such as halving. O(n^2) needs a second loop that also depends on n."
+    },
+    "tags": ["big-o", "loops"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-time-complexity",
+    "question_type": "mcq",
+    "title": "Sequential versus nested loops",
+    "body_md": "Block A has a loop that runs n times, followed by another separate loop that runs n times. Block B has a loop that runs n times with another loop of n times inside it. Which statement is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Both blocks are O(n^2).", "correct": false},
+      {"text": "Both blocks are O(n).", "correct": false},
+      {"text": "Block A is O(n^2) and Block B is O(n).", "correct": false},
+      {"text": "Block A is O(n) and Block B is O(n^2).", "correct": true}
+    ],
+    "hints": ["Loops one after another add their work. Loops inside each other multiply it."],
+    "solution": {
+      "explanation_md": "In Block A the work is n + n = 2n, and dropping the constant gives O(n). In Block B the inner loop runs n times for each of the n outer turns, so the work is n * n = n^2, which is O(n^2). The other options either treat sequential loops as multiplied or treat nested loops as added."
+    },
+    "tags": ["big-o", "nested-loops"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-time-complexity",
+    "question_type": "mcq",
+    "title": "Halving loop complexity",
+    "body_md": "Consider this loop: i starts at n and in each turn i is replaced by i // 2, until i becomes 0. The loop body takes constant time. What is the time complexity?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n)", "correct": false},
+      {"text": "O(n log n)", "correct": false},
+      {"text": "O(sqrt n)", "correct": false},
+      {"text": "O(log n)", "correct": true}
+    ],
+    "hints": ["Ask how many times you can halve n before reaching 0."],
+    "solution": {
+      "explanation_md": "Each turn cuts i to about half. The number of halvings needed to go from n to 0 is about log base 2 of n. For example, n = 16 gives 16, 8, 4, 2, 1, which is 5 turns. So the loop is O(log n). O(n) would apply if i dropped by one each turn. O(n log n) needs an extra loop of n inside. O(sqrt n) applies to different patterns."
+    },
+    "tags": ["big-o", "logarithmic"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-time-complexity",
+    "question_type": "short_answer",
+    "title": "Why drop constants in Big-O",
+    "body_md": "A function takes 3n + 10 steps. Explain what its Big-O time complexity is and why constants and smaller terms are dropped.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about what happens when n becomes very large."],
+    "solution": {
+      "explanation_md": "The time complexity is O(n). Big-O describes how the running time grows as the input becomes very large. In 3n + 10, the constant 10 becomes tiny compared with 3n when n is large. The multiplier 3 only scales the line and does not change its shape: doubling n still roughly doubles the work. Because Big-O focuses on growth rate, we keep only the fastest-growing term and ignore its constant factor. This also makes it easier to compare algorithms without depending on a particular machine or language."
+    },
+    "tags": ["big-o", "growth"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-bfs",
+    "question_type": "mcq",
+    "title": "Data structure behind BFS",
+    "body_md": "Which data structure is normally used to run Breadth First Search?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Stack", "correct": false},
+      {"text": "Queue", "correct": true},
+      {"text": "Binary search tree", "correct": false},
+      {"text": "Max-heap", "correct": false}
+    ],
+    "hints": ["BFS must process nodes in the order they were discovered."],
+    "solution": {
+      "explanation_md": "BFS uses a queue because it is first-in, first-out. Nodes found earlier are processed earlier, which keeps the traversal in order of distance from the start. A stack is first used for DFS and would go deep first. A binary search tree and a max-heap are for ordered or priority-based storage, not for this order of exploration."
+    },
+    "tags": ["bfs", "queue"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-bfs",
+    "question_type": "mcq",
+    "title": "When BFS gives shortest path",
+    "body_md": "In which situation does BFS correctly find the shortest path from a start node to every other reachable node?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "In an unweighted graph, where the length of a path is its number of edges", "correct": true},
+      {"text": "In a graph with edges that have different positive weights", "correct": false},
+      {"text": "Only in a tree with no cycles", "correct": false},
+      {"text": "Only when the graph is directed", "correct": false}
+    ],
+    "hints": ["BFS reaches nodes layer by layer, counting edges."],
+    "solution": {
+      "explanation_md": "BFS visits all nodes one edge away, then two edges away, and so on. The first time it reaches a node is therefore by the fewest edges. This equals the shortest path only when every edge counts the same, as in an unweighted graph. With different weights, a path with fewer edges can still cost more, so BFS can be wrong. It works on general graphs, directed or undirected, not only on trees."
+    },
+    "tags": ["bfs", "shortest-path"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-bfs",
+    "question_type": "mcq",
+    "title": "Running time of BFS",
+    "body_md": "A graph has V nodes and E edges and is stored as an adjacency list. What is the time complexity of a full BFS from one start node, with each node marked visited when it is added to the queue?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(V * E)", "correct": false},
+      {"text": "O(V^2) always", "correct": false},
+      {"text": "O(V + E)", "correct": true},
+      {"text": "O(E log V)", "correct": false}
+    ],
+    "hints": ["Each node enters the queue once and each edge is looked at a limited number of times."],
+    "solution": {
+      "explanation_md": "Each node is added to the queue at most once, giving O(V) work. While processing a node, BFS looks at all of its neighbors, so across the whole run every edge is examined a constant number of times, giving O(E). The total is O(V + E). O(V * E) is far too large. O(V^2) is typical for an adjacency matrix, not a list. O(E log V) belongs to algorithms that use a priority queue."
+    },
+    "tags": ["bfs", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-bfs",
+    "question_type": "short_answer",
+    "title": "Multi-source BFS idea",
+    "body_md": "Explain how multi-source BFS works and give one situation where it is useful.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about what you put in the queue before the loop starts."],
+    "solution": {
+      "explanation_md": "In multi-source BFS you put all the starting nodes into the queue at the beginning, each with distance 0, and mark them visited. Then you run the normal BFS loop. The search spreads outward from all sources at the same time, so the first time a node is reached, the distance is to its nearest source. It is useful when you need the distance from each cell in a grid to the closest special cell, for example the nearest gate or the nearest rotten fruit in a spreading problem. It costs the same O(V + E) as a single BFS."
+    },
+    "tags": ["bfs", "multi-source"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-palindromes",
+    "question_type": "mcq",
+    "title": "Identify the palindrome",
+    "body_md": "Which of the following strings is a palindrome? Compare the characters exactly, with no changes to case or spaces.",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "abca", "correct": false},
+      {"text": "abcba", "correct": true},
+      {"text": "abcab", "correct": false},
+      {"text": "abbc", "correct": false}
+    ],
+    "hints": ["Compare the first character with the last, then move inward."],
+    "solution": {
+      "explanation_md": "\"abcba\" reads the same in both directions: a matches a, b matches b, and c is the middle. \"abca\" fails because b does not match c. \"abcab\" fails because a does not match b. \"abbc\" fails because a does not match c."
+    },
+    "tags": ["palindrome", "strings"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-palindromes",
+    "question_type": "mcq",
+    "title": "Number of centers",
+    "body_md": "When finding palindromic substrings by expanding around centers, how many centers must be tried for a string of length n, counting both odd-length and even-length palindromes?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "n", "correct": false},
+      {"text": "2n - 1", "correct": true},
+      {"text": "n / 2", "correct": false},
+      {"text": "n^2", "correct": false}
+    ],
+    "hints": ["There are n characters and some number of gaps between them."],
+    "solution": {
+      "explanation_md": "Odd-length palindromes have a character as their center, which gives n centers. Even-length palindromes have a center between two neighboring characters, and there are n - 1 such gaps. The total is n + (n - 1) = 2n - 1. Trying only n centers would miss even-length palindromes such as \"abba\". n / 2 and n^2 do not match the count of possible centers."
+    },
+    "tags": ["palindrome", "expand-center"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-palindromes",
+    "question_type": "mcq",
+    "title": "Count palindromic substrings",
+    "body_md": "How many palindromic substrings does the string \"aaa\" have? Count substrings by position, so the same text at different positions counts separately.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "3", "correct": false},
+      {"text": "5", "correct": false},
+      {"text": "6", "correct": true},
+      {"text": "9", "correct": false}
+    ],
+    "hints": ["Count by length: length 1, length 2 and length 3 substrings."],
+    "solution": {
+      "explanation_md": "Length 1: there are 3 substrings (a, a, a) and all are palindromes. Length 2: there are 2 substrings (aa, aa) and both are palindromes. Length 3: there is 1 substring (aaa), which is a palindrome. The total is 3 + 2 + 1 = 6. The answer 3 counts only single letters. The answer 5 forgets the full string. The answer 9 counts more substrings than exist, since a string of length 3 has only 6 substrings in total."
+    },
+    "tags": ["palindrome", "counting"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-palindromes",
+    "question_type": "short_answer",
+    "title": "Why expand around center is efficient",
+    "body_md": "Explain why expanding around centers is better than checking every substring one by one, and state the time and extra space of the expand approach.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Checking all substrings means many substrings and a full check for each."],
+    "solution": {
+      "explanation_md": "A string of length n has about n^2 / 2 substrings, and checking each one for being a palindrome can take up to n steps, so the brute-force method is about O(n^3). Expanding around centers uses the fact that a palindrome grows from its middle. For each of the 2n - 1 centers, you move outward while the two end characters match and stop at the first mismatch. Each center takes at most n steps, so the total is O(n^2) time. It only needs a few pointers, so extra space is O(1)."
+    },
+    "tags": ["palindrome", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-priority-queue",
+    "question_type": "mcq",
+    "title": "Which item comes out first",
+    "body_md": "Python's heapq module is used. The values 4, 1 and 7 are pushed one after another, then heappop is called once. Which value is returned?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "7", "correct": false},
+      {"text": "4", "correct": false},
+      {"text": "1", "correct": true},
+      {"text": "It depends on the push order", "correct": false}
+    ],
+    "hints": ["heapq is a min-heap."],
+    "solution": {
+      "explanation_md": "heapq keeps the smallest item at the top, so heappop returns 1 no matter in which order the values were pushed. It does not return the largest value, because heapq is a min-heap, not a max-heap. The result does not depend on push order; the heap rearranges itself to keep the smallest item first."
+    },
+    "tags": ["heap", "python"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-priority-queue",
+    "question_type": "mcq",
+    "title": "Max-heap with heapq",
+    "body_md": "You want the largest number to come out first from Python's heapq, and your values are integers. Which approach is commonly used?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Push the negative of each number and negate again after popping", "correct": true},
+      {"text": "Call heappop twice for every item", "correct": false},
+      {"text": "Set a max flag when you import heapq", "correct": false},
+      {"text": "Push the numbers in descending order", "correct": false}
+    ],
+    "hints": ["The smallest negative number belongs to the largest original number."],
+    "solution": {
+      "explanation_md": "Since heapq always gives the smallest item, pushing -x makes the largest original value become the smallest stored value, so it comes out first. You negate it again after popping to get the original number. Calling heappop twice would just remove two items. There is no max flag on import. Pushing in descending order does not matter, because the heap orders items by its own rules and not by push order."
+    },
+    "tags": ["heap", "custom-order"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-priority-queue",
+    "question_type": "mcq",
+    "title": "Cost of heap operations",
+    "body_md": "A binary heap holds n items. What is the typical time cost of pushing one item and of popping the top item?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(1) for both", "correct": false},
+      {"text": "O(n) for both", "correct": false},
+      {"text": "O(n log n) for both", "correct": false},
+      {"text": "O(log n) for both", "correct": true}
+    ],
+    "hints": ["A binary heap is a tree whose height is about log n."],
+    "solution": {
+      "explanation_md": "After a push or a pop, the heap moves an item up or down along one path of the tree to restore order. The height of a binary heap with n items is about log n, so each operation takes O(log n). O(1) is true only for peeking at the top item. O(n) and O(n log n) are too large for single operations."
+    },
+    "tags": ["heap", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-priority-queue",
+    "question_type": "short_answer",
+    "title": "Top k with a heap",
+    "body_md": "Explain how you can find the k largest numbers in a list of n numbers using a heap, without sorting the whole list.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Keep a small heap that never grows past k items."],
+    "solution": {
+      "explanation_md": "Use a min-heap of size k. Go through the numbers one by one and push each into the heap. If the heap size becomes larger than k, pop the smallest item. The smallest item is the one that cannot be among the k largest. After the pass, the heap contains exactly the k largest numbers. Each push and pop costs O(log k), so the total time is O(n log k), which beats sorting at O(n log n) when k is much smaller than n. The extra space is O(k)."
+    },
+    "tags": ["heap", "top-k"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-balanced-parentheses",
+    "question_type": "mcq",
+    "title": "Which string is balanced",
+    "body_md": "Which of these bracket strings is balanced?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "([)]", "correct": false},
+      {"text": "((]", "correct": false},
+      {"text": "{[()]}", "correct": true},
+      {"text": "())(", "correct": false}
+    ],
+    "hints": ["Each closing bracket must match the most recent unclosed opening bracket."],
+    "solution": {
+      "explanation_md": "In \"{[()]}\", the pairs are properly nested: ( closes first, then [, then {. In \"([)]\" the pairs cross, because ) appears while [ is still open. In \"((]\" the ] does not match the open (. In \"())(\" there is a closing bracket with no opener at the third position, and an opener left at the end."
+    },
+    "tags": ["stack", "brackets"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-balanced-parentheses",
+    "question_type": "mcq",
+    "title": "Why a stack",
+    "body_md": "Why is a stack a good choice for checking whether a string with several bracket types is balanced?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A stack stores the brackets in sorted order.", "correct": false},
+      {"text": "A stack lets you find any bracket in constant time by its value.", "correct": false},
+      {"text": "A stack removes duplicate brackets automatically.", "correct": false},
+      {"text": "The most recently opened bracket must be closed first, which is last-in, first-out order.", "correct": true}
+    ],
+    "hints": ["Think about which opener a closing bracket must match."],
+    "solution": {
+      "explanation_md": "In a balanced string, a closing bracket always closes the latest opener that is still open. A stack gives exactly this behavior: the last item pushed is the first one popped. A stack does not sort items, it does not offer lookups by value, and it does not remove duplicates, so the other statements are wrong."
+    },
+    "tags": ["stack", "brackets"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-balanced-parentheses",
+    "question_type": "mcq",
+    "title": "Minimum additions needed",
+    "body_md": "Only the characters ( and ) are used. What is the minimum number of brackets that must be inserted to make the string \"())(\" balanced?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1", "correct": false},
+      {"text": "2", "correct": true},
+      {"text": "3", "correct": false},
+      {"text": "4", "correct": false}
+    ],
+    "hints": ["Scan left to right and track unmatched closers and unmatched openers."],
+    "solution": {
+      "explanation_md": "Scan the string. The first ( is open, so open = 1. The next ) matches it, so open = 0. The next ) has nothing to match, so it needs one added opener, and the count of needed openers becomes 1. The last ( stays open and needs one closer, so the open count is 1. Total insertions = 1 + 1 = 2. For example, \"(())()\" is not what we get, but \"()()()\" style fixes use two inserted brackets, such as \"(())\" + \"()\" with the right positions. The answer 1 misses one side, and 3 or 4 are more than needed."
+    },
+    "tags": ["brackets", "counter"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-balanced-parentheses",
+    "question_type": "short_answer",
+    "title": "Edge cases in bracket checking",
+    "body_md": "List the main edge cases you must handle when validating a bracket string with a stack, and say how each is handled.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about the start, the middle and the end of the scan."],
+    "solution": {
+      "explanation_md": "First, a closing bracket may appear when the stack is empty. This means there is no opener to match, so return false before popping. Second, a closing bracket may not match the type of the top opener, such as ] after (. Compare with a mapping of closers to openers and return false on a mismatch. Third, the scan may finish with openers still on the stack. These are unmatched openers, so the string is not balanced; check that the stack is empty at the end. Finally, an empty string is usually considered balanced, and extra non-bracket characters should be skipped if the problem allows them."
+    },
+    "tags": ["stack", "edge-cases"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-level-order-traversal",
+    "question_type": "mcq",
+    "title": "Output of level order",
+    "body_md": "A binary tree has root 1. The root's left child is 2 and right child is 3. Node 2 has a left child 4. Node 3 has a right child 5. What is the level order traversal grouped by level?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "[[1], [2, 4], [3, 5]]", "correct": false},
+      {"text": "[[1], [3, 2], [4, 5]]", "correct": false},
+      {"text": "[[1], [2, 3], [4, 5]]", "correct": true},
+      {"text": "[[1, 2, 3], [4, 5]]", "correct": false}
+    ],
+    "hints": ["Level 0 is the root, level 1 holds its children, level 2 holds their children, read left to right."],
+    "solution": {
+      "explanation_md": "Level 0 has only 1. Level 1 has 2 and 3, from left to right. Level 2 has 4 (child of 2) and 5 (child of 3). So the result is [[1], [2, 3], [4, 5]]. The option [[1], [2, 4], [3, 5]] groups by subtree instead of by level. The option [[1], [3, 2], [4, 5]] reverses the second level. The option [[1, 2, 3], [4, 5]] puts two levels together."
+    },
+    "tags": ["tree", "bfs"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-level-order-traversal",
+    "question_type": "mcq",
+    "title": "Zigzag order",
+    "body_md": "For the tree where root 1 has children 2 and 3, node 2 has children 4 and 5, and node 3 has children 6 and 7, what is the zigzag level order if level 0 goes left to right?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "[[1], [3, 2], [4, 5, 6, 7]]", "correct": true},
+      {"text": "[[1], [2, 3], [4, 5, 6, 7]]", "correct": false},
+      {"text": "[[1], [3, 2], [7, 6, 5, 4]]", "correct": false},
+      {"text": "[[1], [2, 3], [7, 6, 5, 4]]", "correct": false}
+    ],
+    "hints": ["Directions alternate: left to right, right to left, left to right."],
+    "solution": {
+      "explanation_md": "Level 0 goes left to right: [1]. Level 1 goes right to left: [3, 2]. Level 2 goes left to right again: [4, 5, 6, 7]. The option [[1], [2, 3], ...] ignores the zigzag on level 1. The options ending in [7, 6, 5, 4] reverse level 2, which should be left to right, because the direction flips back after level 1."
+    },
+    "tags": ["tree", "zigzag"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-level-order-traversal",
+    "question_type": "mcq",
+    "title": "Handling level boundaries",
+    "body_md": "In a queue-based level order traversal, what is the standard way to know where one level ends and the next begins?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Record the queue size at the start of each level and process exactly that many nodes", "correct": true},
+      {"text": "Sort the nodes by value after each pop", "correct": false},
+      {"text": "Use two stacks and swap them at every node", "correct": false},
+      {"text": "Stop the loop when a node has no left child", "correct": false}
+    ],
+    "hints": ["At the start of a level, the queue holds exactly that level's nodes."],
+    "solution": {
+      "explanation_md": "When a level begins, the queue contains exactly the nodes of that level, so reading its length gives the level size. You process that many nodes, and the children you add are the next level. Sorting by value has nothing to do with levels. Two stacks are used in one way of doing zigzag, but not swapped at every node. A missing left child does not end a level, since other nodes may remain."
+    },
+    "tags": ["tree", "queue"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-level-order-traversal",
+    "question_type": "short_answer",
+    "title": "Space used by level order",
+    "body_md": "State the time complexity of level order traversal on a tree with n nodes, and explain what decides the extra space it needs.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["The queue holds at most one or two levels of nodes at a time."],
+    "solution": {
+      "explanation_md": "Every node is added to the queue once and removed once, and each takes constant time, so the time complexity is O(n). The extra space is decided by the queue. At any moment it holds nodes of the current level and some of the next level, so its size is proportional to the widest level of the tree, often called the width. For a balanced tree the last level can hold about n / 2 nodes, so the space is O(n) in the worst case. For a very thin, chain-like tree the width is 1, so the space is O(1) apart from the output."
+    },
+    "tags": ["tree", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-subsets-permutations",
+    "question_type": "mcq",
+    "title": "Count of subsets",
+    "body_md": "How many subsets, including the empty subset and the full set, does a set of 4 distinct elements have?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "8", "correct": false},
+      {"text": "16", "correct": true},
+      {"text": "24", "correct": false},
+      {"text": "4", "correct": false}
+    ],
+    "hints": ["Each element can be either in or out of a subset."],
+    "solution": {
+      "explanation_md": "Each of the 4 elements has two choices: include it or leave it out. So the number of subsets is 2 * 2 * 2 * 2 = 2^4 = 16. The number 8 is the count for 3 elements. The number 24 is 4!, which counts permutations, not subsets. The number 4 counts only subsets of size 1."
+    },
+    "tags": ["subsets", "counting"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-subsets-permutations",
+    "question_type": "mcq",
+    "title": "Permutations with repeated letters",
+    "body_md": "How many distinct arrangements can be made from the letters of the word \"AAB\"?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "6", "correct": false},
+      {"text": "2", "correct": false},
+      {"text": "3", "correct": true},
+      {"text": "9", "correct": false}
+    ],
+    "hints": ["List them: the only choice is where the B goes."],
+    "solution": {
+      "explanation_md": "There are 3 positions, and the only thing that changes the word is which position holds B. So the distinct words are AAB, ABA and BAA, which is 3. Using the formula, 3! / 2! = 6 / 2 = 3, where we divide by 2! because the two A letters are identical. The answer 6 counts arrangements as if the A letters were different. The answer 2 and 9 do not match the list."
+    },
+    "tags": ["permutations", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-subsets-permutations",
+    "question_type": "mcq",
+    "title": "Number of combinations",
+    "body_md": "How many ways can you choose 2 items from 5 distinct items when the order of choosing does not matter?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "20", "correct": false},
+      {"text": "25", "correct": false},
+      {"text": "5", "correct": false},
+      {"text": "10", "correct": true}
+    ],
+    "hints": ["First count ordered pairs, then remove the double counting."],
+    "solution": {
+      "explanation_md": "Ordered choices number 5 * 4 = 20. Each unordered pair is counted twice, once as (a, b) and once as (b, a), so divide by 2 to get 10. This equals C(5, 2) = 5! / (2! * 3!) = 10. The answer 20 forgets that order does not matter. The answer 25 allows repeating an item. The answer 5 is the number of single choices."
+    },
+    "tags": ["combinations", "counting"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-subsets-permutations",
+    "question_type": "short_answer",
+    "title": "Avoiding duplicate subsets",
+    "body_md": "An input list is [1, 2, 2]. Explain how backtracking can generate each distinct subset only once.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Sorting puts equal values next to each other."],
+    "solution": {
+      "explanation_md": "First sort the list so equal values sit next to each other. Then use backtracking with a start index, where each call loops over the remaining items. Inside a loop, if an item is equal to the previous item at the same loop level (and its index is greater than the start index), skip it. This stops the algorithm from starting a branch with the same value twice at one decision point, which would create repeated subsets. The first 2 can still be followed by the second 2, so [2, 2] is created. The result for [1, 2, 2] has 6 subsets: [], [1], [1,2], [1,2,2], [2], [2,2]."
+    },
+    "tags": ["backtracking", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-frequency-counting",
+    "question_type": "mcq",
+    "title": "Average cost of a hash map lookup",
+    "body_md": "In a well-designed hash map, what is the average time cost of reading or updating the count of one key?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n)", "correct": false},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n^2)", "correct": false},
+      {"text": "O(1)", "correct": true}
+    ],
+    "hints": ["A hash map jumps straight to the place where the key is stored."],
+    "solution": {
+      "explanation_md": "A hash function turns the key into a position, so reading or updating a key takes constant time on average, which is O(1). O(n) would apply if you had to scan a list for the key. O(log n) is typical for searching a sorted structure or a balanced tree. O(n^2) is far too large for a single lookup."
+    },
+    "tags": ["hash-map", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-frequency-counting",
+    "question_type": "mcq",
+    "title": "Find the first unique item",
+    "body_md": "You need the first character in a string that appears exactly once. Which approach is both correct and efficient?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Sort the string and return the first character", "correct": false},
+      {"text": "Count every character in a hash map, then scan the string again and return the first with count 1", "correct": true},
+      {"text": "Count characters and return the key with the smallest count", "correct": false},
+      {"text": "Return the first character whose neighbor is different", "correct": false}
+    ],
+    "hints": ["You need the original order, not the order of the hash map."],
+    "solution": {
+      "explanation_md": "First pass: build the counts. Second pass: walk the string in its original order and return the first character whose count is 1. This runs in O(n) time. Sorting destroys the original order, so the result may be wrong. Returning the smallest count does not preserve position and may return a later character. A different neighbor does not mean the character is unique, since it may appear again elsewhere in the string."
+    },
+    "tags": ["hash-map", "strings"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-frequency-counting",
+    "question_type": "mcq",
+    "title": "Key that cannot be used",
+    "body_md": "In Python, which of these cannot be used directly as a dictionary key?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "A tuple of integers such as (1, 2)", "correct": false},
+      {"text": "A string such as \"abc\"", "correct": false},
+      {"text": "A list such as [1, 2]", "correct": true},
+      {"text": "An integer such as 7", "correct": false}
+    ],
+    "hints": ["Dictionary keys must be hashable, which usually means unchangeable."],
+    "solution": {
+      "explanation_md": "A list is mutable, so its contents can change after it is stored, and that would break hashing. Therefore Python does not allow a list as a key. Tuples of hashable items, strings and integers are immutable and hashable, so they work. To use a list's contents as a key, convert it to a tuple first."
+    },
+    "tags": ["hash-map", "python"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-frequency-counting",
+    "question_type": "short_answer",
+    "title": "Detect duplicates efficiently",
+    "body_md": "Explain how to check whether a list contains any duplicate value in O(n) time, and compare it with a nested-loop approach.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Remember what you have already seen while scanning once."],
+    "solution": {
+      "explanation_md": "Scan the list once and keep a set (or a hash map of counts) of values seen so far. For each value, check if it is already in the set. If yes, a duplicate exists, so return true. If not, add it and continue. Each check and insert takes O(1) on average, so the total time is O(n), with O(n) extra space. A nested-loop approach compares every pair of values, which takes O(n^2) time but only O(1) extra space. So the hash approach trades memory for much better speed, which is usually the preferred choice for large inputs."
+    },
+    "tags": ["hash-set", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-anagrams",
+    "question_type": "mcq",
+    "title": "Spot the anagram pair",
+    "body_md": "Which pair of words are anagrams of each other?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "\"stone\" and \"notes\"", "correct": true},
+      {"text": "\"apple\" and \"pale\"", "correct": false},
+      {"text": "\"deed\" and \"dead\"", "correct": false},
+      {"text": "\"rat\" and \"rot\"", "correct": false}
+    ],
+    "hints": ["Anagrams must use exactly the same letters with the same counts."],
+    "solution": {
+      "explanation_md": "\"stone\" has s, t, o, n, e and \"notes\" has n, o, t, e, s, which is the same set of letters with the same counts. \"apple\" has 5 letters while \"pale\" has 4, so the lengths differ. \"deed\" has two d letters and two e letters, but \"dead\" has a, so the letters differ. \"rat\" has an a, while \"rot\" has an o."
+    },
+    "tags": ["anagram", "strings"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-anagrams",
+    "question_type": "mcq",
+    "title": "Grouping key for anagrams",
+    "body_md": "You want to group a list of words so that anagrams end up together in a hash map. Which key works correctly?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The length of the word", "correct": false},
+      {"text": "The first letter of the word", "correct": false},
+      {"text": "The word's letters sorted alphabetically", "correct": true},
+      {"text": "The number of vowels in the word", "correct": false}
+    ],
+    "hints": ["The key must be identical for all anagrams and different for non-anagrams."],
+    "solution": {
+      "explanation_md": "Anagrams have the same letters, so sorting the letters gives the same string for all of them, for example \"eat\" and \"tea\" both become \"aet\". Different words that are not anagrams give different sorted strings. Length alone would group unrelated words such as \"cat\" and \"dog\". The first letter would group \"eat\" with \"egg\". The number of vowels would also group unrelated words."
+    },
+    "tags": ["anagram", "hash-map"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-anagrams",
+    "question_type": "mcq",
+    "title": "Sliding window for anagrams",
+    "body_md": "To find all starting positions of anagrams of a word p inside a longer string s, a sliding window is used. What should the window length be?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The length of s", "correct": false},
+      {"text": "Always 26", "correct": false},
+      {"text": "Half the length of s", "correct": false},
+      {"text": "The length of p", "correct": true}
+    ],
+    "hints": ["An anagram of p uses exactly as many letters as p."],
+    "solution": {
+      "explanation_md": "An anagram of p has the same number of letters as p, so every candidate substring in s has length len(p). The window of that size slides one step at a time, and its letter counts are compared with the counts of p. The length of s is too large. The number 26 only matters for the size of a lowercase letter count array. Half the length of s has no link to the length of p."
+    },
+    "tags": ["anagram", "sliding-window"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-anagrams",
+    "question_type": "short_answer",
+    "title": "Sorting versus counting",
+    "body_md": "Compare checking two strings for being anagrams by sorting both versus by counting characters. Give the time complexity of each.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Sorting costs more than one pass over the string."],
+    "solution": {
+      "explanation_md": "In the sorting method, you sort both strings and compare them. Sorting takes O(n log n) time, where n is the string length. It is simple and needs little thought. In the counting method, you count how many times each character appears in the first string, then subtract using the second string, or compare two count tables. Each string is scanned once, so the time is O(n), with extra space proportional to the alphabet size, such as 26 for lowercase letters. Counting is faster for long strings. Both methods should first check that the lengths are equal, since different lengths can never be anagrams."
+    },
+    "tags": ["anagram", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-dfs",
+    "question_type": "mcq",
+    "title": "Structure behind DFS",
+    "body_md": "Which structure does a recursive DFS implicitly use to remember where to return after reaching a dead end?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The call stack", "correct": true},
+      {"text": "A queue", "correct": false},
+      {"text": "A priority queue", "correct": false},
+      {"text": "A hash map", "correct": false}
+    ],
+    "hints": ["Each recursive call waits for the deeper call to finish."],
+    "solution": {
+      "explanation_md": "Each recursive call is placed on the call stack. When a deeper call finishes or hits a dead end, the program returns to the previous call, which is the backtracking step of DFS. A queue is the structure used by BFS. A priority queue is used for algorithms driven by cost. A hash map can store visited nodes, but it does not manage the return path."
+    },
+    "tags": ["dfs", "stack"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-dfs",
+    "question_type": "mcq",
+    "title": "Counting connected components",
+    "body_md": "An undirected graph has 7 nodes. The edges are 1-2, 2-3, 4-5 and nodes 6 and 7 have no edges. How many connected components does it have?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "2", "correct": false},
+      {"text": "3", "correct": false},
+      {"text": "5", "correct": false},
+      {"text": "4", "correct": true}
+    ],
+    "hints": ["Each node with no edges is its own component."],
+    "solution": {
+      "explanation_md": "The nodes 1, 2 and 3 are linked, so they form one component. Nodes 4 and 5 form a second component. Node 6 alone is a third component and node 7 alone is a fourth. So there are 4 components. Starting DFS from each unvisited node would run exactly 4 times. The answers 2 and 3 forget the isolated nodes. The answer 5 counts too many."
+    },
+    "tags": ["dfs", "components"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-dfs",
+    "question_type": "mcq",
+    "title": "Cycle detection state",
+    "body_md": "In a directed graph, DFS uses three states: unvisited, in progress and finished. What does reaching a node that is currently in progress tell you?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The graph has a cycle", "correct": true},
+      {"text": "The node was already fully processed and can be skipped", "correct": false},
+      {"text": "The graph is disconnected", "correct": false},
+      {"text": "The graph is a tree", "correct": false}
+    ],
+    "hints": ["An in-progress node is on the current path being explored."],
+    "solution": {
+      "explanation_md": "A node that is in progress is still on the current DFS path. If you reach it again from a deeper node, there is a path from that node back to itself, which is a cycle. A finished node is different: it is completely explored, so meeting it again is safe and can be skipped. Reaching an in-progress node says nothing about disconnection. A tree has no cycles, so this situation cannot happen in a tree."
+    },
+    "tags": ["dfs", "cycle-detection"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-dfs",
+    "question_type": "short_answer",
+    "title": "Why a visited set is needed",
+    "body_md": "Explain why DFS on a graph needs a visited set, and state its time complexity for a graph with V nodes and E edges.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about what happens when the graph contains a cycle."],
+    "solution": {
+      "explanation_md": "A graph can have cycles or several paths to the same node. Without a visited set, DFS could return to a node it has already explored and keep going around the cycle forever, or repeat work many times. The visited set records nodes that were reached so each node is explored only once. With an adjacency list, each node is processed once and each edge is checked a constant number of times, so the time complexity is O(V + E). The space is O(V) for the visited set, plus the recursion depth, which can also be as large as V in the worst case."
+    },
+    "tags": ["dfs", "visited"]
+  }
+]

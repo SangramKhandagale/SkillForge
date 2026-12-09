@@ -1,0 +1,752 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "lr-seating-circular",
+    "question_type": "mcq",
+    "title": "Opposite seat in an eight-person circle",
+    "body_md": "Eight friends sit at equal gaps around a round table. The seats are numbered 1 to 8 in clockwise order. Which seat is directly opposite seat 1?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Seat 4", "correct": false},
+      {"text": "Seat 5", "correct": true},
+      {"text": "Seat 6", "correct": false},
+      {"text": "Seat 3", "correct": false}
+    ],
+    "hints": ["The opposite person is half the circle away.", "Half of 8 is 4, so count 4 seats from seat 1."],
+    "solution": {
+      "explanation_md": "In a circle of 8 equally spaced seats, the opposite seat is 8 ÷ 2 = 4 seats away. Counting 4 seats from seat 1 gives seat 5. Seat 4 is only 3 seats away, seat 3 is 2 seats away, and seat 6 is 3 seats away on the other side, so none of them is opposite."
+    },
+    "tags": ["circular", "seating", "opposite"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-seating-circular",
+    "question_type": "mcq",
+    "title": "Common neighbour of E and D",
+    "body_md": "Six people A, B, C, D, E and F sit around a circular table, all facing the centre. B is on the immediate left of A. C is on the immediate left of B. D is on the immediate right of A. E sits opposite A. Who is the immediate neighbour of both E and D?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "A", "correct": false},
+      {"text": "B", "correct": false},
+      {"text": "C", "correct": false},
+      {"text": "F", "correct": true}
+    ],
+    "hints": ["When facing the centre, left is the clockwise side and right is the anticlockwise side.", "Number the seats 1 to 6 clockwise and put A in seat 1."],
+    "solution": {
+      "explanation_md": "Put A in seat 1. Facing the centre, left is clockwise, so B is in seat 2 and C is in seat 3. Right is anticlockwise, so D is in seat 6. E is opposite A, which is 3 seats away, so E is in seat 4. The last person, F, is in seat 5. The clockwise order is A, B, C, E, F, D. F sits between E and D. A is a neighbour of D only, C is a neighbour of E only, and B is a neighbour of neither."
+    },
+    "tags": ["circular", "seating", "neighbours"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-seating-circular",
+    "question_type": "mcq",
+    "title": "Left neighbour when facing outward",
+    "body_md": "Six people K, L, M, N, O and Q sit around a circular table, all facing outward (away from the centre). Seen from above, they sit in the order K, L, M, N, O, Q going clockwise. Who sits on the immediate left of M?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "L", "correct": true},
+      {"text": "N", "correct": false},
+      {"text": "K", "correct": false},
+      {"text": "O", "correct": false}
+    ],
+    "hints": ["Facing outward flips left and right compared with facing the centre.", "Facing outward, your left is the anticlockwise side."],
+    "solution": {
+      "explanation_md": "When a person faces outward, their left side is the anticlockwise side of the circle. The person just before M in the clockwise order is L, so L sits on M's immediate left. N would be on M's left only if everyone faced the centre, which is the most common wrong choice. K is two seats away from M, and O is also two seats away on the other side."
+    },
+    "tags": ["circular", "facing-outward", "left-right"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-seating-circular",
+    "question_type": "short_answer",
+    "title": "Left and right: inward versus outward",
+    "body_md": "A, B and C sit around a circular table. All of them face the centre, and B is on A's immediate left. If all three turned to face outward instead, would B still be on A's immediate left? Explain your answer.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["Decide which direction, clockwise or anticlockwise, counts as left in each case."],
+    "solution": {
+      "explanation_md": "No. When everyone faces the centre, left is the clockwise side, so B sits next to A in the clockwise direction. When everyone turns to face outward, each person turns around, and left becomes the anticlockwise side. B has not moved, so B is still clockwise of A. That clockwise side is now A's right. So B would be on A's immediate right. The seats do not change. Only the facing direction changes. A good habit is to first note whether people face inward or outward, then mark clockwise or anticlockwise on the diagram."
+    },
+    "tags": ["circular", "facing", "reasoning"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-mixtures-alligation",
+    "question_type": "mcq",
+    "title": "Average price of mixed rice",
+    "body_md": "4 kg of rice costing 60 per kg is mixed with 6 kg of rice costing 80 per kg. What is the cost per kg of the mixture?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "68", "correct": false},
+      {"text": "70", "correct": false},
+      {"text": "72", "correct": true},
+      {"text": "74", "correct": false}
+    ],
+    "hints": ["Find the total cost first.", "Divide the total cost by the total weight."],
+    "solution": {
+      "explanation_md": "Total cost = 4 × 60 + 6 × 80 = 240 + 480 = 720. Total weight = 4 + 6 = 10 kg. Cost per kg = 720 ÷ 10 = 72. The value 70 is the simple average of 60 and 80, which ignores that more of the dearer rice is used. The values 68 and 74 do not match the correct calculation."
+    },
+    "tags": ["mixtures", "average-price"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-mixtures-alligation",
+    "question_type": "mcq",
+    "title": "Alligation ratio for a target price",
+    "body_md": "In what ratio should sugar at 30 per kg be mixed with sugar at 50 per kg so that the mixture is worth 38 per kg? Give the ratio as cheaper : dearer.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "2 : 3", "correct": false},
+      {"text": "3 : 2", "correct": true},
+      {"text": "4 : 3", "correct": false},
+      {"text": "5 : 3", "correct": false}
+    ],
+    "hints": ["Cheaper : dearer = (dearer price - mean) : (mean - cheaper price)."],
+    "solution": {
+      "explanation_md": "Cheaper : dearer = (50 - 38) : (38 - 30) = 12 : 8 = 3 : 2. Check: 3 kg at 30 costs 90 and 2 kg at 50 costs 100. The total is 190 for 5 kg, which is 38 per kg. The ratio 2 : 3 is the common mistake of placing the gaps on the wrong side. The other ratios do not give a mean of 38."
+    },
+    "tags": ["alligation", "ratio"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-mixtures-alligation",
+    "question_type": "mcq",
+    "title": "Milk and water replaced twice",
+    "body_md": "A vessel holds 40 litres of pure milk. 8 litres are drawn out and replaced with water. Then 8 litres of the mixture are drawn out and replaced with water again. How much milk is left in the vessel?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "24 litres", "correct": false},
+      {"text": "25 litres", "correct": false},
+      {"text": "26.4 litres", "correct": false},
+      {"text": "25.6 litres", "correct": true}
+    ],
+    "hints": ["After the first step, the milk fraction is no longer 1.", "Use the fraction of milk that stays each time: 1 - 8/40."],
+    "solution": {
+      "explanation_md": "After the first step, milk left = 40 - 8 = 32 litres, so the fraction of milk is 32/40 = 0.8. In the second step, 8 litres of mixture are removed, and 0.8 of that is milk, which is 6.4 litres. Milk left = 32 - 6.4 = 25.6 litres. The same result comes from 40 × (0.8)² = 25.6. The value 24 comes from wrongly subtracting 8 litres of pure milk twice."
+    },
+    "tags": ["replacement", "mixtures"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-mixtures-alligation",
+    "question_type": "short_answer",
+    "title": "Mixing sugar to reach a target price",
+    "body_md": "In what ratio should sugar at 24 per kg be mixed with sugar at 36 per kg to get a mixture worth 28 per kg? Show how you found the ratio and how you checked it.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["The mean price must lie between 24 and 36.", "Take the gap on the opposite side for each quantity."],
+    "solution": {
+      "explanation_md": "The mean price is 28, which lies between 24 and 36. Use the alligation rule: cheaper : dearer = (36 - 28) : (28 - 24) = 8 : 4 = 2 : 1. Each quantity is proportional to the gap on the opposite side of the mean. Check: 2 kg at 24 costs 48 and 1 kg at 36 costs 36. The total cost is 84 for 3 kg, which gives 28 per kg. So the cheaper and dearer sugar must be mixed in the ratio 2 : 1."
+    },
+    "tags": ["alligation", "mean-price"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-mensuration-2d",
+    "question_type": "mcq",
+    "title": "Perimeter of a rectangle",
+    "body_md": "A rectangular notice board is 15 m long and 8 m wide. What is its perimeter?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "46 m", "correct": true},
+      {"text": "120 m", "correct": false},
+      {"text": "23 m", "correct": false},
+      {"text": "92 m", "correct": false}
+    ],
+    "hints": ["Perimeter of a rectangle = 2 × (length + width)."],
+    "solution": {
+      "explanation_md": "Perimeter = 2 × (15 + 8) = 2 × 23 = 46 m. The value 120 is the area (15 × 8) and would be in square metres. The value 23 is only half the perimeter. The value 92 doubles the answer twice."
+    },
+    "tags": ["perimeter", "rectangle"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-mensuration-2d",
+    "question_type": "mcq",
+    "title": "Path around a circular garden",
+    "body_md": "A circular garden has a radius of 14 m. A path 7 m wide runs around it on the outside. What is the area of the path? (Use π = 22/7.)",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "616 sq m", "correct": false},
+      {"text": "924 sq m", "correct": false},
+      {"text": "1386 sq m", "correct": false},
+      {"text": "770 sq m", "correct": true}
+    ],
+    "hints": ["Find the radius of the outer circle first.", "Path area = outer circle area - garden area."],
+    "solution": {
+      "explanation_md": "The outer radius is 14 + 7 = 21 m. Outer area = 22/7 × 21 × 21 = 1386 sq m. Garden area = 22/7 × 14 × 14 = 616 sq m. Path area = 1386 - 616 = 770 sq m. The value 616 is only the garden, and 1386 is the whole outer circle. The value 924 does not come from a correct calculation."
+    },
+    "tags": ["circle", "path", "area"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-mensuration-2d",
+    "question_type": "mcq",
+    "title": "Path outside a rectangular field",
+    "body_md": "A rectangular field is 30 m long and 20 m wide. A path 2 m wide runs all around it on the outside. What is the area of the path?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "200 sq m", "correct": false},
+      {"text": "208 sq m", "correct": false},
+      {"text": "216 sq m", "correct": true},
+      {"text": "224 sq m", "correct": false}
+    ],
+    "hints": ["A path on the outside adds 2 m on both sides of the length and of the width.", "Subtract the field area from the outer rectangle area."],
+    "solution": {
+      "explanation_md": "The outer rectangle is (30 + 4) by (20 + 4), which is 34 m by 24 m. Its area is 816 sq m. The field area is 30 × 20 = 600 sq m. Path area = 816 - 600 = 216 sq m. The value 200 comes from perimeter × width (100 × 2), which misses the four 2 m by 2 m corner squares worth 16 sq m. The values 208 and 224 do not match a correct calculation."
+    },
+    "tags": ["rectangle", "path", "area"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-mensuration-2d",
+    "question_type": "short_answer",
+    "title": "Area of a trapezium",
+    "body_md": "A trapezium has parallel sides of 10 cm and 16 cm. The distance between the parallel sides is 8 cm. Write the formula you use and find the area.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["Only the parallel sides go into the sum.", "Use the perpendicular distance, not a slanted side."],
+    "solution": {
+      "explanation_md": "The area of a trapezium is half × (sum of the parallel sides) × height. Here, area = ½ × (10 + 16) × 8 = ½ × 26 × 8 = 104. The area is 104 square centimetres. The height must be the perpendicular distance between the parallel sides, not the length of a slanted side. The answer is in square units because area measures surface, not length."
+    },
+    "tags": ["trapezium", "area"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-prepositions",
+    "question_type": "mcq",
+    "title": "Fixed pair with afraid",
+    "body_md": "Choose the correct preposition: 'Ananya is afraid ___ dogs.'",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "from", "correct": false},
+      {"text": "of", "correct": true},
+      {"text": "with", "correct": false},
+      {"text": "at", "correct": false}
+    ],
+    "hints": ["Some adjectives always go with one fixed preposition."],
+    "solution": {
+      "explanation_md": "'Afraid of' is a fixed pair, so 'of' is correct. The words 'from', 'with' and 'at' do not combine with 'afraid' in this meaning."
+    },
+    "tags": ["prepositions", "fixed-pairs"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-prepositions",
+    "question_type": "mcq",
+    "title": "Time prepositions in one sentence",
+    "body_md": "Choose the correct pair of prepositions: 'The meeting will start ___ 10 am ___ Friday.'",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "at; on", "correct": true},
+      {"text": "on; at", "correct": false},
+      {"text": "in; on", "correct": false},
+      {"text": "at; in", "correct": false}
+    ],
+    "hints": ["Think about which word goes with an exact clock time and which goes with a day."],
+    "solution": {
+      "explanation_md": "We use 'at' for an exact time, so 'at 10 am'. We use 'on' for days and dates, so 'on Friday'. The pair 'on; at' reverses them. 'In' is used for months, years and longer periods, so 'in Friday' and 'in 10 am' are both wrong."
+    },
+    "tags": ["prepositions", "time"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-prepositions",
+    "question_type": "mcq",
+    "title": "Accused of theft",
+    "body_md": "Choose the correct preposition: 'The shopkeeper accused the worker ___ stealing the cash.'",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "for", "correct": false},
+      {"text": "with", "correct": false},
+      {"text": "of", "correct": true},
+      {"text": "about", "correct": false}
+    ],
+    "hints": ["Learn the verb and its preposition as one pair."],
+    "solution": {
+      "explanation_md": "The correct pair is 'accuse someone of' something. So 'accused the worker of stealing' is right. 'Charged with' is a different verb pair, which is why 'with' tempts people. 'For' and 'about' do not go with 'accuse' in this sentence."
+    },
+    "tags": ["prepositions", "verb-pairs"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-prepositions",
+    "question_type": "short_answer",
+    "title": "In, on and at for time",
+    "body_md": "Explain when to use 'in', 'on' and 'at' to talk about time. Give one example for each.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["Think of a funnel that goes from long periods to exact points."],
+    "solution": {
+      "explanation_md": "Use 'at' for exact points in time, such as 'at 6 pm' or 'at noon'. Use 'on' for days and dates, such as 'on Monday' or 'on 5 June'. Use 'in' for longer periods like months, years, seasons and parts of the day, such as 'in July', 'in 2025' or 'in the evening'. A simple memory aid is a funnel: 'in' for the widest periods, 'on' for single days, and 'at' for exact moments. Remember that 'at night' is a fixed exception."
+    },
+    "tags": ["prepositions", "time", "grammar"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-probability-basics",
+    "question_type": "mcq",
+    "title": "Even number on a die",
+    "body_md": "A fair six-sided die is rolled once. What is the probability of getting an even number?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "1/6", "correct": false},
+      {"text": "1/3", "correct": false},
+      {"text": "1/2", "correct": true},
+      {"text": "2/3", "correct": false}
+    ],
+    "hints": ["List the even numbers on a die."],
+    "solution": {
+      "explanation_md": "The even outcomes are 2, 4 and 6, so there are 3 favourable outcomes out of 6 equally likely outcomes. Probability = 3/6 = 1/2. The value 1/6 is the chance of one specific number. The value 1/3 would be the chance of two even numbers, and 2/3 would be the chance of four."
+    },
+    "tags": ["probability", "dice"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-probability-basics",
+    "question_type": "mcq",
+    "title": "At least one head in two tosses",
+    "body_md": "Two fair coins are tossed together. What is the probability of getting at least one head?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1/4", "correct": false},
+      {"text": "1/2", "correct": false},
+      {"text": "2/3", "correct": false},
+      {"text": "3/4", "correct": true}
+    ],
+    "hints": ["List all four outcomes.", "Try the complement: no heads at all."],
+    "solution": {
+      "explanation_md": "The sample space is HH, HT, TH and TT, which has 4 equally likely outcomes. Only TT has no head, so P(no head) = 1/4. Then P(at least one head) = 1 - 1/4 = 3/4. The value 2/3 comes from wrongly treating '0, 1 or 2 heads' as three equally likely outcomes, but one head can happen in two ways. The value 1/4 is the chance of no head."
+    },
+    "tags": ["probability", "coins", "complement"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-probability-basics",
+    "question_type": "mcq",
+    "title": "Red card or a queen",
+    "body_md": "One card is drawn at random from a well-shuffled pack of 52 cards. What is the probability that it is a red card or a queen?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "15/26", "correct": false},
+      {"text": "7/13", "correct": true},
+      {"text": "1/2", "correct": false},
+      {"text": "27/52", "correct": false}
+    ],
+    "hints": ["Two queens are red, so they belong to both groups.", "Use P(A or B) = P(A) + P(B) - P(A and B)."],
+    "solution": {
+      "explanation_md": "There are 26 red cards, 4 queens and 2 red queens. P(red or queen) = 26/52 + 4/52 - 2/52 = 28/52 = 7/13. The value 15/26 equals 30/52 and comes from forgetting to subtract the overlap. The value 1/2 counts only red cards. The value 27/52 comes from subtracting 3 instead of 2 for the overlap."
+    },
+    "tags": ["probability", "cards", "addition-rule"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-probability-basics",
+    "question_type": "short_answer",
+    "title": "Sum of eight on two dice",
+    "body_md": "Two fair dice are rolled together. Find the probability that the sum of the two numbers is 8. Explain how you counted the outcomes.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["The sample space has 6 × 6 outcomes.", "Treat (2, 6) and (6, 2) as different outcomes."],
+    "solution": {
+      "explanation_md": "Each die has 6 faces, so there are 6 × 6 = 36 equally likely outcomes. The pairs that add to 8 are (2, 6), (3, 5), (4, 4), (5, 3) and (6, 2). That is 5 favourable outcomes. Probability = 5/36. Note that (2, 6) and (6, 2) are different outcomes because the two dice are separate, while (4, 4) is counted only once. Writing the pairs in an organised list avoids missing any of them."
+    },
+    "tags": ["probability", "dice", "sample-space"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-profit-loss",
+    "question_type": "mcq",
+    "title": "Profit percentage on a simple sale",
+    "body_md": "A shopkeeper buys a bag for 400 and sells it for 500. What is the profit percentage?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "20%", "correct": false},
+      {"text": "10%", "correct": false},
+      {"text": "15%", "correct": false},
+      {"text": "25%", "correct": true}
+    ],
+    "hints": ["Profit percentage is taken on the cost price."],
+    "solution": {
+      "explanation_md": "Profit = 500 - 400 = 100. Profit % = 100/400 × 100 = 25%. The value 20% comes from dividing the profit by the selling price instead of the cost price. The values 10% and 15% do not match the calculation."
+    },
+    "tags": ["profit", "percentage"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-profit-loss",
+    "question_type": "mcq",
+    "title": "Cost price from a loss percentage",
+    "body_md": "A phone is sold for 960 at a loss of 20%. What was its cost price?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1,152", "correct": false},
+      {"text": "1,180", "correct": false},
+      {"text": "1,200", "correct": true},
+      {"text": "1,250", "correct": false}
+    ],
+    "hints": ["A 20% loss means the selling price is 80% of the cost price."],
+    "solution": {
+      "explanation_md": "SP = 80% of CP, so CP = 960 ÷ 0.8 = 1,200. Check: 80% of 1,200 is 960. The value 1,152 comes from adding 20% to the selling price (960 × 1.2), which uses the wrong base. The values 1,180 and 1,250 fail the check, because 80% of 1,250 is 1,000."
+    },
+    "tags": ["loss", "cost-price"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-profit-loss",
+    "question_type": "mcq",
+    "title": "Transport cost and profit",
+    "body_md": "A trader buys a table for 800 and spends 100 on transport. He then sells it at a 20% profit. What is the selling price?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1,080", "correct": true},
+      {"text": "960", "correct": false},
+      {"text": "1,020", "correct": false},
+      {"text": "1,100", "correct": false}
+    ],
+    "hints": ["Add the extra expense to the cost price before applying the profit."],
+    "solution": {
+      "explanation_md": "The total cost price is 800 + 100 = 900. SP = 900 × 120/100 = 1,080. The value 960 comes from taking 20% profit on 800 only and ignoring the transport cost. The other values do not match a correct calculation."
+    },
+    "tags": ["profit", "expenses"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-profit-loss",
+    "question_type": "short_answer",
+    "title": "Raise by 20% then cut by 20%",
+    "body_md": "The price of an article is raised by 20% and then reduced by 20%. Is the final price equal to the original price? Explain with a number.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["Try the original price 100.", "Ask which base the second 20% is taken on."],
+    "solution": {
+      "explanation_md": "No, the final price is lower. Take the original price as 100. After a 20% rise, it becomes 120. A 20% cut is now taken on 120, which is 24, so the final price is 96. That is 4% below the original. The reason is that the second percentage is applied to a different, larger base. The same idea explains why equal profit and loss percentages on the same item do not cancel out."
+    },
+    "tags": ["percentage", "base", "profit-loss"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-problems-on-trains",
+    "question_type": "mcq",
+    "title": "Train crossing a pole",
+    "body_md": "A train 120 m long runs at 36 km/h. How long does it take to cross a signal pole?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "10 s", "correct": false},
+      {"text": "15 s", "correct": false},
+      {"text": "12 s", "correct": true},
+      {"text": "20 s", "correct": false}
+    ],
+    "hints": ["Change 36 km/h into m/s by multiplying by 5/18.", "To cross a pole, the train covers its own length."],
+    "solution": {
+      "explanation_md": "Speed = 36 × 5/18 = 10 m/s. The train covers its own length of 120 m. Time = 120 ÷ 10 = 12 seconds. The other options do not equal 120 divided by 10."
+    },
+    "tags": ["trains", "speed", "units"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-problems-on-trains",
+    "question_type": "mcq",
+    "title": "Speed from a platform crossing",
+    "body_md": "A train 200 m long crosses a platform 300 m long in 25 seconds. What is the speed of the train?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "72 km/h", "correct": true},
+      {"text": "43.2 km/h", "correct": false},
+      {"text": "28.8 km/h", "correct": false},
+      {"text": "54 km/h", "correct": false}
+    ],
+    "hints": ["The distance covered is the train length plus the platform length."],
+    "solution": {
+      "explanation_md": "Distance = 200 + 300 = 500 m. Speed = 500 ÷ 25 = 20 m/s. In km/h, 20 × 18/5 = 72 km/h. The value 43.2 km/h comes from using only the platform length (12 m/s), and 28.8 km/h comes from using only the train length (8 m/s). The value 54 km/h equals 15 m/s, which does not match."
+    },
+    "tags": ["trains", "platform", "speed"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-problems-on-trains",
+    "question_type": "mcq",
+    "title": "Two trains in opposite directions",
+    "body_md": "Two trains of lengths 150 m and 100 m run towards each other on parallel tracks at 60 km/h and 40 km/h. How long do they take to cross each other completely?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "6 s", "correct": false},
+      {"text": "45 s", "correct": false},
+      {"text": "10 s", "correct": false},
+      {"text": "9 s", "correct": true}
+    ],
+    "hints": ["Opposite directions mean the speeds add.", "The distance to cover is the sum of the two lengths."],
+    "solution": {
+      "explanation_md": "Relative speed = 60 + 40 = 100 km/h = 100 × 5/18 = 250/9 m/s. The distance is 150 + 100 = 250 m. Time = 250 ÷ (250/9) = 9 seconds. The value 45 s is what you get by subtracting the speeds (20 km/h), which is the rule for trains moving in the same direction."
+    },
+    "tags": ["trains", "relative-speed"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-problems-on-trains",
+    "question_type": "short_answer",
+    "title": "Pole time to platform time",
+    "body_md": "A 180 m long train passes a man standing on a platform in 9 seconds. At the same speed, how long will it take to cross a 270 m long platform? Explain your steps.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["Find the speed from the first sentence.", "For the platform, add the two lengths."],
+    "solution": {
+      "explanation_md": "Passing the man means covering the train's own length of 180 m in 9 seconds. So the speed is 180 ÷ 9 = 20 m/s. To cross the platform, the train must cover its own length plus the platform length, which is 180 + 270 = 450 m. Time = 450 ÷ 20 = 22.5 seconds. The key idea is that the distance changes with what the train is crossing, while the speed stays the same."
+    },
+    "tags": ["trains", "platform", "reasoning"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-coding-decoding",
+    "question_type": "mcq",
+    "title": "Shift by one place",
+    "body_md": "In a certain code, CAT is written as DBU. How is DOG written in that code?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "CNF", "correct": false},
+      {"text": "EPH", "correct": true},
+      {"text": "EPG", "correct": false},
+      {"text": "FPI", "correct": false}
+    ],
+    "hints": ["Compare C with D, A with B and T with U."],
+    "solution": {
+      "explanation_md": "Each letter moves one place forward: C→D, A→B, T→U. Applying the same rule: D→E, O→P, G→H, so DOG becomes EPH. CNF moves each letter backward. EPG leaves the last letter wrong, and FPI moves each letter two places."
+    },
+    "tags": ["letter-shift", "coding"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-coding-decoding",
+    "question_type": "mcq",
+    "title": "Backward shift with wrap-around",
+    "body_md": "In a certain code, each letter of a word is moved three places backward in the alphabet. What is the code for PLAN?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "SODQ", "correct": false},
+      {"text": "MIDK", "correct": false},
+      {"text": "MIXK", "correct": true},
+      {"text": "MIYK", "correct": false}
+    ],
+    "hints": ["Going back from A wraps around to the end of the alphabet."],
+    "solution": {
+      "explanation_md": "Move each letter back by 3: P→M, L→I, N→K. For A, going back 1 gives Z, 2 gives Y and 3 gives X. So PLAN becomes MIXK. The option SODQ moves every letter forward by 3. The option MIDK moves A forward to D, and MIYK stops one step short of the wrap-around."
+    },
+    "tags": ["letter-shift", "wrap-around"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-coding-decoding",
+    "question_type": "mcq",
+    "title": "Mirror alphabet code",
+    "body_md": "In a certain code, each letter is replaced by its mirror letter in the alphabet (A↔Z, B↔Y, C↔X and so on). How is DOG written in that code?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "ELH", "correct": false},
+      {"text": "TLW", "correct": false},
+      {"text": "WLS", "correct": false},
+      {"text": "WLT", "correct": true}
+    ],
+    "hints": ["The position numbers of a letter and its mirror add up to 27."],
+    "solution": {
+      "explanation_md": "A letter at position p is replaced by the letter at position 27 - p. D is 4, so it becomes 23, which is W. O is 15, so it becomes 12, which is L. G is 7, so it becomes 20, which is T. So DOG becomes WLT. The option ELH is a shift of one place. The option TLW is the correct code written backward. The option WLS is a miscount of the last letter."
+    },
+    "tags": ["mirror-alphabet", "coding"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-coding-decoding",
+    "question_type": "short_answer",
+    "title": "Find the rule and decode",
+    "body_md": "In a certain code, BAG is written as DCI. Find the rule and use it to decode the message EQFG.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["Compare each original letter with its coded letter.", "To decode, apply the reverse of the rule."],
+    "solution": {
+      "explanation_md": "Compare the letters: B→D, A→C and G→I. Each letter moves two places forward, so the rule is +2. To decode EQFG, move each letter two places backward: E→C, Q→O, F→D and G→E. The decoded word is CODE. Always test the rule on every letter of the example before using it. A rule that works for only one letter may be a coincidence."
+    },
+    "tags": ["decoding", "letter-shift"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-cloze-test",
+    "question_type": "mcq",
+    "title": "Choosing a linking phrase",
+    "body_md": "Fill the blank: 'Meena studied hard every day. ___, she passed the exam with a high score.'",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "However", "correct": false},
+      {"text": "As a result", "correct": true},
+      {"text": "Otherwise", "correct": false},
+      {"text": "Instead", "correct": false}
+    ],
+    "hints": ["Does the second sentence show an effect, or an opposite idea?"],
+    "solution": {
+      "explanation_md": "The second sentence is the effect of the first: hard work led to a good score. 'As a result' shows cause and effect. 'However' and 'instead' signal a contrast, and 'otherwise' suggests a warning about what would happen if something were not done."
+    },
+    "tags": ["cloze", "linking-words"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-cloze-test",
+    "question_type": "mcq",
+    "title": "Subject-verb agreement in a passage",
+    "body_md": "Fill the blank: 'Last week a short power cut hit the office. Neither the manager nor the engineers ___ present, so the backup system was not switched on.'",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "was", "correct": false},
+      {"text": "is", "correct": false},
+      {"text": "were", "correct": true},
+      {"text": "has been", "correct": false}
+    ],
+    "hints": ["With 'neither ... nor', the verb agrees with the nearer subject.", "The passage talks about last week."],
+    "solution": {
+      "explanation_md": "In a 'neither ... nor' pair, the verb agrees with the subject closer to it. Here that is 'engineers', which is plural, so the verb must be plural. The passage describes last week, so the tense is past. That gives 'were'. The word 'was' is singular, and 'is' and 'has been' do not match the past time of the passage."
+    },
+    "tags": ["cloze", "grammar", "agreement"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-cloze-test",
+    "question_type": "mcq",
+    "title": "Matching a pair of blanks",
+    "body_md": "Choose the pair that best fills the blanks: 'Many people think that working late shows commitment. (1)___, studies suggest that tired workers make (2)___ mistakes.'",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Therefore; more", "correct": false},
+      {"text": "However; fewer", "correct": false},
+      {"text": "Moreover; fewer", "correct": false},
+      {"text": "However; more", "correct": true}
+    ],
+    "hints": ["Does the second sentence agree with the first or go against it?", "Think about what tiredness does to accuracy."],
+    "solution": {
+      "explanation_md": "The first sentence gives a common belief, and the second sentence challenges it, so a contrast word like 'however' fits. Tired people usually make more mistakes, not fewer. So 'However; more' is correct. 'Therefore' and 'moreover' do not show contrast. Every option with 'fewer' also fails because it does not match the idea that tiredness harms work."
+    },
+    "tags": ["cloze", "context", "vocabulary"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-cloze-test",
+    "question_type": "short_answer",
+    "title": "A method for cloze passages",
+    "body_md": "Describe a step-by-step method you would use to solve a cloze passage with five blanks.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["Think about what to do before you touch any blank."],
+    "solution": {
+      "explanation_md": "First, read the whole passage once to get the main idea and tone. Next, look at each blank and the words around it. Check grammar clues such as tense, singular or plural, and the part of speech needed. Watch linking words like 'but', 'because' and 'therefore', which show whether ideas agree or contrast. Also look for common word pairs. Fill the easiest blanks first, as they often help with the harder ones. Finally, reread the completed passage to check that it sounds natural and the meaning flows."
+    },
+    "tags": ["cloze", "strategy"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-discount-marked-price",
+    "question_type": "mcq",
+    "title": "Selling price after a discount",
+    "body_md": "An article is marked at 500. A discount of 20% is given. What does the customer pay?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "400", "correct": true},
+      {"text": "100", "correct": false},
+      {"text": "480", "correct": false},
+      {"text": "420", "correct": false}
+    ],
+    "hints": ["Discount is taken on the marked price."],
+    "solution": {
+      "explanation_md": "Discount = 20% of 500 = 100. Selling price = 500 - 100 = 400. The value 100 is only the discount amount, not the price paid. The values 480 and 420 do not match the calculation."
+    },
+    "tags": ["discount", "selling-price"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-discount-marked-price",
+    "question_type": "mcq",
+    "title": "Marked price from selling price",
+    "body_md": "After a 15% discount, a bag is sold for 1,020. What is its marked price?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1,173", "correct": false},
+      {"text": "1,200", "correct": true},
+      {"text": "1,150", "correct": false},
+      {"text": "1,250", "correct": false}
+    ],
+    "hints": ["After a 15% discount, the selling price is 85% of the marked price."],
+    "solution": {
+      "explanation_md": "SP = 85% of MP, so MP = 1,020 ÷ 0.85 = 1,200. Check: 85% of 1,200 is 1,020. The value 1,173 comes from adding 15% to the selling price (1,020 × 1.15), which uses the wrong base. The values 1,150 and 1,250 fail the check, since 85% of 1,250 is 1,062.5."
+    },
+    "tags": ["discount", "marked-price"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-discount-marked-price",
+    "question_type": "mcq",
+    "title": "Markup then discount",
+    "body_md": "A shopkeeper marks an article 40% above its cost price and then allows a 25% discount. What is his profit percentage?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "15%", "correct": false},
+      {"text": "10%", "correct": false},
+      {"text": "5%", "correct": true},
+      {"text": "7.5%", "correct": false}
+    ],
+    "hints": ["Take the cost price as 100.", "Discount is on the marked price, profit is on the cost price."],
+    "solution": {
+      "explanation_md": "Let CP = 100. Then MP = 140. After a 25% discount, SP = 140 × 0.75 = 105. Profit = 105 - 100 = 5, so profit % = 5%. The value 15% comes from simply subtracting 25 from 40, which ignores that the discount is taken on the larger marked price. The other values do not match the calculation."
+    },
+    "tags": ["markup", "discount", "profit"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-discount-marked-price",
+    "question_type": "short_answer",
+    "title": "Successive discounts of 10% and 20%",
+    "body_md": "Two successive discounts of 10% and 20% are given on an article. Is this the same as a single 30% discount? Explain with a number.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "options": null,
+    "hints": ["Take the marked price as 100 and apply the discounts one after the other."],
+    "solution": {
+      "explanation_md": "No, it is not the same. Take the marked price as 100. After the first discount of 10%, the price is 90. The second discount of 20% is taken on 90, which is 18, so the final price is 72. The total discount is 28, so the single equivalent discount is 28%, not 30%. The second discount is applied to a smaller amount than the original price. You can also use d1 + d2 - (d1 × d2)/100 = 10 + 20 - 2 = 28."
+    },
+    "tags": ["successive-discount", "percentage"]
+  }
+]

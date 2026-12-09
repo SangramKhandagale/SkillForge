@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "dsa-array-basics",
+    "question_type": "mcq",
+    "title": "Cost of reading by index",
+    "body_md": "What is the time complexity of reading the element `arr[i]` from an array when you already know the index `i`?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "O(n)", "correct": false},
+      {"text": "O(1)", "correct": true},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n log n)", "correct": false}
+    ],
+    "hints": ["Think about how the address of an item is calculated."],
+    "solution": {
+      "explanation_md": "Array items sit side by side in memory, so the address is found with one calculation: start address + index * item size. That takes the same time for any array size, so it is O(1). O(n) would mean walking through items one by one, which an array does not need for indexing. O(log n) and O(n log n) apply to other techniques such as binary search and efficient sorting."
+    },
+    "tags": ["array", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-array-basics",
+    "question_type": "mcq",
+    "title": "Inserting at the front of an array",
+    "body_md": "An array holds n items in a row with spare space at the end. You insert a new item at index 0 and keep the order of the other items. What is the time complexity?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(1), because index 0 is known", "correct": false},
+      {"text": "O(log n), because the array is split in half", "correct": false},
+      {"text": "O(n), because every existing item must shift one place right", "correct": true},
+      {"text": "O(n^2), because each item is compared with every other item", "correct": false}
+    ],
+    "hints": ["Where do the old items go to make room at index 0?"],
+    "solution": {
+      "explanation_md": "To free index 0, all n existing items must move one position to the right. That is n moves, so the cost is O(n). Knowing the index does not remove the shifting work, so O(1) is wrong. No halving happens, so O(log n) is wrong. Nothing is compared pairwise, so O(n^2) is also wrong."
+    },
+    "tags": ["array", "insertion"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-array-basics",
+    "question_type": "mcq",
+    "title": "Finding an element address",
+    "body_md": "A 0-indexed array starts at memory address 1000. Each element takes 4 bytes. What is the address of `arr[6]`?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "1006", "correct": false},
+      {"text": "1020", "correct": false},
+      {"text": "1028", "correct": false},
+      {"text": "1024", "correct": true}
+    ],
+    "hints": ["Use address = start + index * item size."],
+    "solution": {
+      "explanation_md": "Address = 1000 + 6 * 4 = 1000 + 24 = 1024. The value 1006 forgets to multiply by the element size. The value 1020 uses index 5 by mistake (1000 + 5 * 4). The value 1028 uses index 7 (1000 + 7 * 4), which is the same kind of off-by-one error."
+    },
+    "tags": ["array", "memory"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-array-basics",
+    "question_type": "short_answer",
+    "title": "Fast access versus slow middle insertion",
+    "body_md": "Explain in your own words why reading an array element by index is O(1), but inserting an element in the middle is O(n).",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about how items are laid out in memory.", "What must happen to the items after the insertion spot?"],
+    "solution": {
+      "explanation_md": "An array stores its items in one continuous block of memory, and every item has the same size. Because of this, the computer finds any item with one calculation: start address plus index times item size. The array size does not change the work, so access is O(1). Inserting in the middle is different. The items must stay in one continuous block, so every item after the chosen position has to shift one place to make room. In the worst case that is almost all n items, so the cost is O(n). Deletion in the middle has the same cost, because items shift left to close the gap."
+    },
+    "tags": ["array", "memory-layout"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-stack-implementation",
+    "question_type": "mcq",
+    "title": "What does pop return",
+    "body_md": "You push 5, then 8, then 2 onto an empty stack. You then call pop once. Which value is returned?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "2", "correct": true},
+      {"text": "5", "correct": false},
+      {"text": "8", "correct": false},
+      {"text": "The stack is empty, so nothing is returned", "correct": false}
+    ],
+    "hints": ["A stack is last in, first out."],
+    "solution": {
+      "explanation_md": "A stack removes the most recently added item first. The last push was 2, so pop returns 2. The value 5 would be returned by a queue, which removes the oldest item first. The value 8 is the item below the top. The stack holds three items, so it is not empty."
+    },
+    "tags": ["stack", "lifo"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-stack-implementation",
+    "question_type": "mcq",
+    "title": "Meaning of stack underflow",
+    "body_md": "In a stack implementation, when does a stack underflow occur?",
+    "difficulty": "medium",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "When you push onto a stack that has reached its capacity", "correct": false},
+      {"text": "When you peek at the top item of a stack with exactly one item", "correct": false},
+      {"text": "When the stack stores items of different data types", "correct": false},
+      {"text": "When you try to pop or peek on an empty stack", "correct": true}
+    ],
+    "hints": ["Underflow is about trying to take something that is not there."],
+    "solution": {
+      "explanation_md": "Underflow means removing or reading from a stack that has no items. Pushing onto a full fixed-size stack is overflow, which is the opposite problem. Peeking at a stack with one item is valid because the top item exists. Storing mixed types is a language or design matter and has nothing to do with underflow."
+    },
+    "tags": ["stack", "underflow"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-stack-implementation",
+    "question_type": "mcq",
+    "title": "Choosing the top in a linked list stack",
+    "body_md": "You build a stack using a singly linked list that keeps only a head pointer. Which choice gives O(1) push and O(1) pop?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Push and pop at the tail of the list", "correct": false},
+      {"text": "Push and pop at the head of the list", "correct": true},
+      {"text": "Push at the tail and pop at the head", "correct": false},
+      {"text": "Push at the head and pop at the tail", "correct": false}
+    ],
+    "hints": ["With only a head pointer, which end can you reach instantly?"],
+    "solution": {
+      "explanation_md": "The head is reachable at once, so adding or removing there takes constant time. Working at the tail means walking the whole list to find it, and removing the tail also needs the previous node, so that is O(n). Mixing the ends (push at the tail or pop at the tail) also includes a slow tail operation, and it would break the last-in, first-out rule anyway."
+    },
+    "tags": ["stack", "linked-list"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-stack-implementation",
+    "question_type": "short_answer",
+    "title": "Overflow and underflow handling",
+    "body_md": "Explain the difference between stack overflow and stack underflow, and describe how you would handle each one in a simple stack implementation.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["One happens on push, the other on pop or peek.", "Think about what check you would add before each operation."],
+    "solution": {
+      "explanation_md": "Overflow happens when you push onto a stack that is already full. This applies to stacks with a fixed capacity, for example one built on a fixed-size array. Underflow happens when you pop or peek on a stack that has no items. To handle overflow, check whether the stack is full before pushing, then either report an error or grow the storage if the design allows it. To handle underflow, check whether the stack is empty before pop or peek, then raise an error or return a clear signal value. Stating these checks and the chosen error behaviour shows careful edge-case thinking."
+    },
+    "tags": ["stack", "edge-cases"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-digit-problems",
+    "question_type": "mcq",
+    "title": "Getting the last digit",
+    "body_md": "Which expression gives the last digit of the positive integer `n`? For example, for n = 457 it should give 7.",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "n // 10", "correct": false},
+      {"text": "n % 100", "correct": false},
+      {"text": "n % 10", "correct": true},
+      {"text": "n * 10", "correct": false}
+    ],
+    "hints": ["The remainder after dividing by 10 is the ones digit."],
+    "solution": {
+      "explanation_md": "457 % 10 = 7, because 457 = 45 * 10 + 7. The expression n // 10 gives 45, which removes the last digit instead of reading it. The expression n % 100 gives 57, the last two digits. The expression n * 10 gives 4570, which adds a zero."
+    },
+    "tags": ["digits", "modulo"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-digit-problems",
+    "question_type": "mcq",
+    "title": "Sum of digits calculation",
+    "body_md": "A loop repeatedly adds `n % 10` to a total and then sets `n = n // 10` until n is 0. If n starts as 9045, what is the final total?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "17", "correct": false},
+      {"text": "18", "correct": true},
+      {"text": "19", "correct": false},
+      {"text": "9", "correct": false}
+    ],
+    "hints": ["Take the digits one at a time: 5, then 4, then 0, then 9."],
+    "solution": {
+      "explanation_md": "Step by step: 9045 gives digit 5 (total 5), then n = 904 gives digit 4 (total 9), then n = 90 gives digit 0 (total 9), then n = 9 gives digit 9 (total 18). Then n becomes 0 and the loop stops. The answer is 18. The values 17 and 19 come from small addition slips. The value 9 comes from stopping before the last digit is added."
+    },
+    "tags": ["digits", "loops"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-digit-problems",
+    "question_type": "mcq",
+    "title": "Spotting the Armstrong number",
+    "body_md": "An Armstrong number equals the sum of its digits, each raised to the power of the number of digits. Which of these numbers is an Armstrong number?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "123", "correct": false},
+      {"text": "152", "correct": false},
+      {"text": "154", "correct": false},
+      {"text": "153", "correct": true}
+    ],
+    "hints": ["Each number has 3 digits, so cube every digit."],
+    "solution": {
+      "explanation_md": "For 153: 1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153, so it is an Armstrong number. For 123: 1 + 8 + 27 = 36, not equal. For 152: 1 + 125 + 8 = 134, not equal. For 154: 1 + 125 + 64 = 190, not equal. Only 153 matches its own value."
+    },
+    "tags": ["digits", "armstrong"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-digit-problems",
+    "question_type": "short_answer",
+    "title": "Checking a palindrome number",
+    "body_md": "Describe how you would check whether a non-negative integer is a palindrome number without converting it to a string. Mention one edge case.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Build the reversed number digit by digit.", "Keep a copy of the original number."],
+    "solution": {
+      "explanation_md": "Save the original number in another variable. Start with a reversed value of 0. In a loop, take the last digit with n % 10, update reversed = reversed * 10 + digit, then drop the last digit with n // 10. Stop when n becomes 0. Finally compare the reversed value with the saved original. If they are equal, the number is a palindrome. For example, 121 reverses to 121, so it is a palindrome. The loop runs once per digit, so the time is O(d). One edge case is 0, which is a palindrome. Another is a negative number, which is usually treated as not a palindrome, and you should state that assumption."
+    },
+    "tags": ["digits", "palindrome"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-singly-linked-list",
+    "question_type": "mcq",
+    "title": "Pointer of the last node",
+    "body_md": "In a singly linked list, what does the `next` pointer of the last node normally hold?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "A pointer to the head node", "correct": false},
+      {"text": "A pointer to the previous node", "correct": false},
+      {"text": "The value of the first node", "correct": false},
+      {"text": "None (null), meaning there is no next node", "correct": true}
+    ],
+    "hints": ["How does a loop know it has reached the end?"],
+    "solution": {
+      "explanation_md": "The last node has no node after it, so its next pointer is None (or null). Traversal loops stop when they reach it. Pointing back to the head would make a circular list. A singly linked list has no pointer to previous nodes, which belong to a doubly linked list. A next pointer holds a reference, not a data value."
+    },
+    "tags": ["linked-list", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-singly-linked-list",
+    "question_type": "mcq",
+    "title": "Cost of inserting at the head",
+    "body_md": "What is the time complexity of inserting a new node at the head of a singly linked list that already has n nodes?",
+    "difficulty": "medium",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "O(1)", "correct": true},
+      {"text": "O(n)", "correct": false},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n^2)", "correct": false}
+    ],
+    "hints": ["How many pointers change, and does the list length matter?"],
+    "solution": {
+      "explanation_md": "You create the new node, set its next pointer to the current head, and move head to the new node. That is a fixed number of steps, so it is O(1). Nothing is shifted and nothing is traversed. O(n) would apply to inserting at the tail when you only keep a head pointer. O(log n) and O(n^2) do not match any step in this operation."
+    },
+    "tags": ["linked-list", "insertion"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-singly-linked-list",
+    "question_type": "mcq",
+    "title": "Deleting a middle node",
+    "body_md": "To delete a node in the middle of a singly linked list, which pointer change removes it from the list?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Set the deleted node's next pointer to None", "correct": false},
+      {"text": "Set the head pointer to the deleted node's next", "correct": false},
+      {"text": "Set the previous node's next pointer to the deleted node's next", "correct": true},
+      {"text": "Set the deleted node's next pointer to the previous node", "correct": false}
+    ],
+    "hints": ["Which node currently points at the node you want to remove?"],
+    "solution": {
+      "explanation_md": "The previous node must skip over the target, so its next pointer becomes the target's next. That reconnects the list around the removed node. Setting the deleted node's own next to None would cut off every node after it and would not remove it from the chain. Moving head only works when deleting the first node. A singly linked node cannot point to its previous node."
+    },
+    "tags": ["linked-list", "deletion"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-singly-linked-list",
+    "question_type": "short_answer",
+    "title": "Order of pointer updates on insertion",
+    "body_md": "You want to insert a new node after a known node `p` in a singly linked list. Explain the correct order of pointer updates and what goes wrong if you do them in the wrong order.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Do not lose the rest of the list.", "Connect the new node forward first."],
+    "solution": {
+      "explanation_md": "First, set the new node's next pointer to p.next, so the new node already points to the rest of the list. Second, set p.next to the new node. Now the chain is p, new node, then the old next node. If you reverse the order and set p.next to the new node first, the only reference to the old next node was in p.next, which you just overwrote. The rest of the list would be lost, unless you saved it in a variable beforehand. Doing the forward link first avoids this problem."
+    },
+    "tags": ["linked-list", "pointers"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-hash-tables",
+    "question_type": "mcq",
+    "title": "Average cost of a hash map lookup",
+    "body_md": "With a good hash function and enough buckets, what is the average time complexity of looking up a key in a hash map?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "O(n)", "correct": false},
+      {"text": "O(1)", "correct": true},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n log n)", "correct": false}
+    ],
+    "hints": ["The hash function jumps straight to a bucket."],
+    "solution": {
+      "explanation_md": "The hash function converts the key to a bucket position, so the table goes almost directly to the right place. On average this takes constant time, O(1). O(n) is the worst-case cost when many keys collide. O(log n) is typical for balanced trees or binary search. O(n log n) is a typical sorting cost."
+    },
+    "tags": ["hash-map", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-hash-tables",
+    "question_type": "mcq",
+    "title": "What is a collision",
+    "body_md": "In a hash table, what is a collision?",
+    "difficulty": "medium",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Two equal keys are inserted and the second one is rejected", "correct": false},
+      {"text": "The table runs out of memory", "correct": false},
+      {"text": "A key is looked up but not found", "correct": false},
+      {"text": "Two different keys are mapped to the same bucket", "correct": true}
+    ],
+    "hints": ["It is about the hash function output for different keys."],
+    "solution": {
+      "explanation_md": "A collision happens when two different keys produce the same bucket position. Tables handle this with methods such as chaining (a small list in each bucket) or open addressing (probing for another free slot). Inserting an equal key again is an update of an existing key, not a collision. Running out of memory and a failed lookup are different situations."
+    },
+    "tags": ["hash-table", "collision"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-hash-tables",
+    "question_type": "mcq",
+    "title": "Worst case with chaining",
+    "body_md": "A hash table uses chaining. Because of a very poor hash function, all n keys land in the same bucket. What is the time complexity of looking up a key in the worst case?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n)", "correct": true},
+      {"text": "O(1)", "correct": false},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n^2)", "correct": false}
+    ],
+    "hints": ["What does the single bucket now look like?"],
+    "solution": {
+      "explanation_md": "If every key is in one bucket, that bucket is effectively a list of n entries, and a lookup may have to check each entry. That is O(n). O(1) is only the average case when keys are spread out. O(log n) would need a balanced structure, which plain chaining with lists does not give. O(n^2) is too large, because one lookup scans the chain only once."
+    },
+    "tags": ["hash-table", "worst-case"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-hash-tables",
+    "question_type": "short_answer",
+    "title": "Finding duplicates with a hash set",
+    "body_md": "Explain how a hash set can be used to find a duplicate in a list of numbers, and why this is usually faster than comparing every pair.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Check membership before adding each item.", "Compare the number of steps with a nested loop."],
+    "solution": {
+      "explanation_md": "Create an empty hash set. Go through the list once. For each number, check whether it is already in the set. If it is, you have found a duplicate. If not, add it and continue. Membership checks and insertions take O(1) time on average, so the whole pass is O(n) on average. Comparing every pair uses a nested loop, which is O(n^2). The trade-off is extra memory, since the set may hold up to n numbers. So a hash set trades O(n) space for a big gain in speed."
+    },
+    "tags": ["hash-set", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-tree-traversals",
+    "question_type": "mcq",
+    "title": "Which traversal visits the root last",
+    "body_md": "Which depth-first traversal of a binary tree visits the root node after both of its subtrees?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Preorder", "correct": false},
+      {"text": "Inorder", "correct": false},
+      {"text": "Postorder", "correct": true},
+      {"text": "None of them; the root is always first", "correct": false}
+    ],
+    "hints": ["The name tells you where the root goes: pre, in or post."],
+    "solution": {
+      "explanation_md": "Postorder visits left subtree, then right subtree, then the root. Preorder visits the root first. Inorder visits the root between the left and right subtrees. The root is first only in preorder, so the last option is wrong."
+    },
+    "tags": ["tree", "postorder"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-tree-traversals",
+    "question_type": "mcq",
+    "title": "Postorder of a small tree",
+    "body_md": "A binary tree has root 4. The left child of 4 is 2, and the right child of 4 is 6. Node 2 has children 1 (left) and 3 (right). Node 6 has children 5 (left) and 7 (right). What is the postorder traversal?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "1, 3, 2, 5, 7, 6, 4", "correct": true},
+      {"text": "4, 2, 1, 3, 6, 5, 7", "correct": false},
+      {"text": "1, 2, 3, 4, 5, 6, 7", "correct": false},
+      {"text": "1, 2, 3, 5, 6, 7, 4", "correct": false}
+    ],
+    "hints": ["Do the whole left subtree, then the whole right subtree, then the root."],
+    "solution": {
+      "explanation_md": "Postorder of the left subtree (root 2) is 1, 3, 2. Postorder of the right subtree (root 6) is 5, 7, 6. Then the root 4 comes last, giving 1, 3, 2, 5, 7, 6, 4. The option starting with 4 is preorder. The sorted option is inorder. The last option mixes the orders and visits 2 and 6 in the wrong places."
+    },
+    "tags": ["tree", "postorder"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-tree-traversals",
+    "question_type": "mcq",
+    "title": "Inorder on a search tree",
+    "body_md": "What does an inorder traversal of a binary search tree produce?",
+    "difficulty": "medium",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "The values in descending order only", "correct": false},
+      {"text": "The values in ascending sorted order", "correct": true},
+      {"text": "The values level by level from the root", "correct": false},
+      {"text": "The values in the order they were inserted", "correct": false}
+    ],
+    "hints": ["In a BST, left values are smaller and right values are larger."],
+    "solution": {
+      "explanation_md": "In a binary search tree, everything in the left subtree is smaller than the node and everything in the right subtree is larger. Inorder visits left, node, right, so values come out in ascending order. Descending order would need a reversed inorder. Level by level is breadth-first traversal. Insertion order is not preserved by inorder."
+    },
+    "tags": ["tree", "bst", "inorder"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-tree-traversals",
+    "question_type": "short_answer",
+    "title": "Iterative inorder with a stack",
+    "body_md": "Explain how an iterative inorder traversal uses a stack. What job does the stack do compared with recursion?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about where you must come back to after going left.", "Recursion uses the call stack for this."],
+    "solution": {
+      "explanation_md": "Start at the root. Keep moving to the left child and push each node on the stack until there is no left child. Then pop a node, visit it, and move to its right child. Repeat the same steps for that right child. Stop when the current node is empty and the stack is empty. The stack remembers the nodes whose left side is being explored, so we can return to them afterwards. In recursion, the call stack does exactly this job automatically. Time is O(n), because each node is pushed and popped once, and extra space is O(h), where h is the tree height."
+    },
+    "tags": ["tree", "stack", "inorder"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-search",
+    "question_type": "mcq",
+    "title": "Requirement for binary search",
+    "body_md": "What must be true about the data before binary search can be used correctly?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "The data must be sorted", "correct": true},
+      {"text": "The data must contain no duplicates", "correct": false},
+      {"text": "The data must have an even number of items", "correct": false},
+      {"text": "The data must be stored in a linked list", "correct": false}
+    ],
+    "hints": ["The algorithm discards half the range based on one comparison."],
+    "solution": {
+      "explanation_md": "Binary search compares with the middle item and throws away one half. That only makes sense if the items are in sorted order. Duplicates can still be handled. An even item count is not required. A linked list is a poor fit, because reaching the middle item takes O(n) time, while arrays give fast index access."
+    },
+    "tags": ["binary-search", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-search",
+    "question_type": "mcq",
+    "title": "Maximum steps for 1000 items",
+    "body_md": "About how many halving steps does binary search need at most to search a sorted array of 1000 items? (Use that 2^10 = 1024.)",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "About 500", "correct": false},
+      {"text": "About 100", "correct": false},
+      {"text": "About 10", "correct": true},
+      {"text": "About 1000", "correct": false}
+    ],
+    "hints": ["How many times can you halve 1000 before reaching 1?"],
+    "solution": {
+      "explanation_md": "Each step halves the range: 1000, 500, 250, 125, 62, 31, 15, 7, 3, 1. That is about 10 steps, which matches log2(1000), a little under 10. This is why the time is O(log n). The value 1000 would be a full linear scan. The values 500 and 100 are far larger than needed."
+    },
+    "tags": ["binary-search", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-search",
+    "question_type": "mcq",
+    "title": "Tracing one binary search step",
+    "body_md": "Array: [2, 4, 6, 8, 10, 12]. We search for 8 using low = 0 and high = 5, with mid = (low + high) // 2 and the update rules `low = mid + 1` or `high = mid - 1`. After the first comparison, what is the new value of low?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "2", "correct": false},
+      {"text": "4", "correct": false},
+      {"text": "5", "correct": false},
+      {"text": "3", "correct": true}
+    ],
+    "hints": ["Compute mid first, then compare arr[mid] with 8."],
+    "solution": {
+      "explanation_md": "mid = (0 + 5) // 2 = 2, and arr[2] = 6. Since 6 is smaller than 8, the target must be on the right, so low = mid + 1 = 3. Then the range is indexes 3 to 5. The value 2 forgets the + 1 and keeps mid itself. The value 4 and the value 5 do not come from any correct step."
+    },
+    "tags": ["binary-search", "tracing"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-search",
+    "question_type": "short_answer",
+    "title": "Avoiding boundary errors",
+    "body_md": "Name two common boundary mistakes in an iterative binary search and explain how to avoid each one.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about the loop condition.", "Think about how low and high move after comparing with mid."],
+    "solution": {
+      "explanation_md": "One mistake is the wrong loop condition. If you set high = length - 1, the range is inclusive, so use while low <= high. Using low < high can skip the last remaining candidate. A second mistake is updating with low = mid or high = mid. Since mid has already been checked, move past it with low = mid + 1 or high = mid - 1. Otherwise the range may stop shrinking and the loop can run forever. Also remember to handle an empty array, where high starts at -1 and the loop simply does not run."
+    },
+    "tags": ["binary-search", "edge-cases"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-one-dimensional-dp",
+    "question_type": "mcq",
+    "title": "Fibonacci with a table",
+    "body_md": "Using dp[0] = 0, dp[1] = 1 and dp[i] = dp[i-1] + dp[i-2], what is dp[5]?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "3", "correct": false},
+      {"text": "5", "correct": true},
+      {"text": "8", "correct": false},
+      {"text": "13", "correct": false}
+    ],
+    "hints": ["Write the sequence: 0, 1, 1, 2, ..."],
+    "solution": {
+      "explanation_md": "dp[2] = 1, dp[3] = 2, dp[4] = 3, dp[5] = 5. The value 3 is dp[4], and the value 8 is dp[6]. The value 13 is dp[7], which is too far along the sequence."
+    },
+    "tags": ["dp", "fibonacci"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-one-dimensional-dp",
+    "question_type": "mcq",
+    "title": "Ways to climb five stairs",
+    "body_md": "You can climb 1 or 2 steps at a time. How many different ways are there to reach the top of a staircase with 5 steps?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "8", "correct": true},
+      {"text": "5", "correct": false},
+      {"text": "10", "correct": false},
+      {"text": "13", "correct": false}
+    ],
+    "hints": ["ways(n) = ways(n-1) + ways(n-2), with ways(1) = 1 and ways(2) = 2."],
+    "solution": {
+      "explanation_md": "ways(1) = 1, ways(2) = 2, ways(3) = 1 + 2 = 3, ways(4) = 2 + 3 = 5, ways(5) = 3 + 5 = 8. The value 5 is the answer for 4 steps. The value 13 is the answer for 6 steps. The value 10 does not follow from the recurrence."
+    },
+    "tags": ["dp", "climbing-stairs"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-one-dimensional-dp",
+    "question_type": "mcq",
+    "title": "House robber maximum",
+    "body_md": "Houses hold the money amounts [2, 7, 9, 3, 1]. You cannot rob two neighbouring houses. What is the maximum amount you can collect?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "10", "correct": false},
+      {"text": "11", "correct": false},
+      {"text": "12", "correct": true},
+      {"text": "16", "correct": false}
+    ],
+    "hints": ["Use dp[i] = max(dp[i-1], dp[i-2] + nums[i])."],
+    "solution": {
+      "explanation_md": "dp[0] = 2. dp[1] = max(2, 7) = 7. dp[2] = max(7, 2 + 9) = 11. dp[3] = max(11, 7 + 3) = 11. dp[4] = max(11, 11 + 1) = 12. So the answer is 12, from houses with 2, 9 and 1. The value 10 is only 7 + 3. The value 11 stops one step early. The value 16 comes from 7 + 9, which are neighbours and not allowed."
+    },
+    "tags": ["dp", "house-robber"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-one-dimensional-dp",
+    "question_type": "short_answer",
+    "title": "Counting ways to decode a string",
+    "body_md": "In the decode ways problem, 'A' = 1, 'B' = 2, ..., 'Z' = 26, and you count how many letter strings a digit string can represent. Explain how you would build dp[i], and why the digit 0 needs special care.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Look at the last one digit and the last two digits.", "Which one-digit and two-digit values are valid?"],
+    "solution": {
+      "explanation_md": "Define dp[i] as the number of ways to decode the first i digits, with dp[0] = 1 for the empty prefix. For each i, if the last single digit is 1 to 9, add dp[i-1]. If the last two digits form a number from 10 to 26, add dp[i-2]. The digit 0 needs care because there is no letter for 0 alone. A 0 is only valid as part of 10 or 20. If a 0 cannot join the digit before it, there are 0 ways for that prefix. For example, '226' has 3 ways: 2-2-6, 22-6 and 2-26."
+    },
+    "tags": ["dp", "decode-ways"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-merge-sort",
+    "question_type": "mcq",
+    "title": "Merge sort time complexity",
+    "body_md": "What is the time complexity of merge sort in the best, average and worst cases?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "O(n)", "correct": false},
+      {"text": "O(n^2)", "correct": false},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n log n)", "correct": true}
+    ],
+    "hints": ["The list is halved log n times, and each level handles n items."],
+    "solution": {
+      "explanation_md": "The list is split about log n times, and every level of merging processes all n items, so the total is O(n log n) in every case. O(n) is too small for a comparison-based sort. O(n^2) is the cost of simple sorts such as bubble sort. O(log n) is the cost of binary search, not sorting."
+    },
+    "tags": ["merge-sort", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-merge-sort",
+    "question_type": "mcq",
+    "title": "Extra space used by merge sort",
+    "body_md": "Which statement about the standard array version of merge sort is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It sorts in place using O(1) extra space", "correct": false},
+      {"text": "It needs O(n) extra space for merging", "correct": true},
+      {"text": "It needs O(n^2) extra space", "correct": false},
+      {"text": "It needs no extra space because it only swaps neighbours", "correct": false}
+    ],
+    "hints": ["Where do the merged results go?"],
+    "solution": {
+      "explanation_md": "The merge step writes the combined sorted output into a separate array, which holds up to n items, so the standard version uses O(n) extra space. It is not an in-place sort. O(n^2) is far more than needed. Merge sort does not work by swapping neighbours; that describes simple sorts such as bubble sort."
+    },
+    "tags": ["merge-sort", "space"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-merge-sort",
+    "question_type": "mcq",
+    "title": "Rounds of splitting for 8 items",
+    "body_md": "Merge sort starts with 8 items and keeps halving every piece until each piece has exactly 1 item. How many rounds of splitting are needed?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "3", "correct": true},
+      {"text": "2", "correct": false},
+      {"text": "4", "correct": false},
+      {"text": "8", "correct": false}
+    ],
+    "hints": ["8 becomes pieces of size 4, then 2, then 1."],
+    "solution": {
+      "explanation_md": "Piece size goes 8 to 4 (round 1), 4 to 2 (round 2), 2 to 1 (round 3). So 3 rounds are needed, which equals log2(8) = 3. The value 2 stops at pieces of size 2. The value 4 counts the starting list as a round. The value 8 would mean splitting one item at a time."
+    },
+    "tags": ["merge-sort", "divide-and-conquer"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-merge-sort",
+    "question_type": "short_answer",
+    "title": "The merge step and stability",
+    "body_md": "Describe how the merge step of merge sort combines two sorted halves, and explain what it means for merge sort to be stable.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Use one pointer on each half.", "Think about what to do when two items are equal."],
+    "solution": {
+      "explanation_md": "Place one pointer at the start of each sorted half. Compare the two front items, copy the smaller one into the output, and move that pointer forward. Repeat until one half is used up, then copy all remaining items of the other half. Each item is handled once, so merging n items takes O(n) time. Stable means that equal items keep their original relative order. In the merge, when two items are equal, take the one from the left half first, for example by using less-than-or-equal in the comparison. This keeps the original order of equal items."
+    },
+    "tags": ["merge-sort", "stability"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-brute-force-optimization",
+    "question_type": "mcq",
+    "title": "Cost of brute force two sum",
+    "body_md": "A brute force solution to find two numbers in a list of n items that add up to a target checks every pair using two nested loops. What is its time complexity?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "O(n)", "correct": false},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n^2)", "correct": true},
+      {"text": "O(1)", "correct": false}
+    ],
+    "hints": ["Count how many pairs exist among n items."],
+    "solution": {
+      "explanation_md": "Checking every pair means about n * (n - 1) / 2 checks, which grows like n^2, so the time is O(n^2). O(n) would need a single pass. O(log n) is typical for halving methods. O(1) would mean the work does not depend on the input size at all."
+    },
+    "tags": ["brute-force", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-brute-force-optimization",
+    "question_type": "mcq",
+    "title": "Trade-off of using a hash map",
+    "body_md": "You improve a two-sum solution from O(n^2) time and O(1) extra space by storing seen numbers in a hash map. What is the new average cost?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n) time and O(1) extra space", "correct": false},
+      {"text": "O(n) time and O(n) extra space", "correct": true},
+      {"text": "O(n^2) time and O(n) extra space", "correct": false},
+      {"text": "O(log n) time and O(1) extra space", "correct": false}
+    ],
+    "hints": ["One pass, but you store items as you go."],
+    "solution": {
+      "explanation_md": "One pass over the list does an average O(1) lookup and insert for each item, giving O(n) average time. The map may store up to n numbers, so extra space is O(n). So you trade memory for speed. The first option forgets the memory cost. The third option does not improve the time. The last option claims a log-time search on unsorted data without extra space, which this method does not provide."
+    },
+    "tags": ["optimization", "hash-map"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-brute-force-optimization",
+    "question_type": "mcq",
+    "title": "Spotting repeated work",
+    "body_md": "Which pattern in a brute force solution is the strongest sign of repeated work that you may be able to remove?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Reading the input once at the start", "correct": false},
+      {"text": "Printing the answer at the end", "correct": false},
+      {"text": "Using a single variable to keep a running total", "correct": false},
+      {"text": "An inner loop that searches the same list again for every outer item", "correct": true}
+    ],
+    "hints": ["Ask which step is done again and again with the same data."],
+    "solution": {
+      "explanation_md": "When an inner loop scans the same data for each outer item, the same kind of search is repeated n times. This is a classic bottleneck, and you can often replace it with a hash map lookup, sorting with two pointers, or stored results. Reading input once, printing the answer, and keeping one running total are all single, cheap steps and do not repeat work."
+    },
+    "tags": ["optimization", "bottleneck"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-brute-force-optimization",
+    "question_type": "short_answer",
+    "title": "Improving duplicate detection",
+    "body_md": "You must check whether a list of n numbers contains a duplicate. Describe a brute force approach and two improvements, and state the time complexity of each.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about nested loops, sorting, and a hash set."],
+    "solution": {
+      "explanation_md": "Brute force compares every pair of items with two nested loops, which takes O(n^2) time and O(1) extra space. A first improvement is to sort the list and then check neighbours, since equal items end up next to each other. This takes O(n log n) time because of sorting, with little extra space depending on the sort. A second improvement is to scan once with a hash set: if the item is already in the set, return true, otherwise add it. This takes O(n) average time but O(n) extra space. State the trade-off clearly: faster time costs more memory."
+    },
+    "tags": ["optimization", "duplicates"]
+  }
+]

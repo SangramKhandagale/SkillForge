@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "sql-rdbms-terminology",
+    "question_type": "mcq",
+    "title": "Another name for a row",
+    "body_md": "In relational database terminology, which term is used as another name for a **row** in a table?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Attribute", "correct": false},
+      {"text": "Tuple", "correct": true},
+      {"text": "Schema", "correct": false},
+      {"text": "Domain", "correct": false}
+    ],
+    "hints": ["Think about the word relational theory uses for one record."],
+    "solution": {
+      "explanation_md": "A row is also called a **tuple** or a record. An attribute is a column, not a row. A schema is the structure or blueprint of the database. A domain is the set of allowed values for a column."
+    },
+    "tags": ["rdbms", "terminology"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-rdbms-terminology",
+    "question_type": "mcq",
+    "title": "Counting rows and columns",
+    "body_md": "A table named `students` has the columns `id`, `name` and `city`, and it currently holds 50 records. Which statement is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It has 50 attributes and 3 tuples.", "correct": false},
+      {"text": "It has 3 attributes and 50 tuples.", "correct": true},
+      {"text": "It has 3 tuples and 50 relations.", "correct": false},
+      {"text": "It has 50 schemas and 3 attributes.", "correct": false}
+    ],
+    "hints": ["Columns are attributes. Rows are tuples."],
+    "solution": {
+      "explanation_md": "Columns are attributes, so the table has 3 attributes (`id`, `name`, `city`). Rows are tuples, so it has 50 tuples. The table itself is the relation, so there is one relation, not 50. A schema describes the structure and is not counted per record."
+    },
+    "tags": ["rdbms", "terminology"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-rdbms-terminology",
+    "question_type": "mcq",
+    "title": "Schema versus database",
+    "body_md": "Which description best explains the difference between a **schema** and a **database**?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The schema is the blueprint of tables, columns and rules, while the database holds the structure together with the stored data.", "correct": true},
+      {"text": "The schema is the stored data, while the database is only the list of column names.", "correct": false},
+      {"text": "They are exactly the same thing with two different names.", "correct": false},
+      {"text": "The schema is a single row, while the database is a single column.", "correct": false}
+    ],
+    "hints": ["One of them describes structure. The other contains data too."],
+    "solution": {
+      "explanation_md": "A schema describes how data is organised: tables, columns, data types and constraints. A database is the whole collection, including the actual data stored in those tables. The schema is not the data itself, the two terms are not identical, and neither is a single row or column."
+    },
+    "tags": ["schema", "database"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-rdbms-terminology",
+    "question_type": "short_answer",
+    "title": "Explain relational vocabulary",
+    "body_md": "Using a small `employees` table as an example, explain the terms **table**, **row**, **column**, **tuple**, **attribute** and **schema** in simple words.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Pick an example like employees(id, name, salary) and point to each part."],
+    "solution": {
+      "explanation_md": "Take `employees(id, name, salary)`. The **table** (also called a relation) stores data about employees. Each **row** is one employee's record, also called a **tuple**. Each **column** holds one kind of fact, such as `salary`, and is also called a **field** or **attribute**. Every value in a column has the same data type. The **schema** is the blueprint that lists the table name, its columns, their data types and rules such as the primary key. For example, the row (1, Asha, 50000) is one tuple, while `name` is one attribute."
+    },
+    "tags": ["rdbms", "terminology"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-find-duplicates",
+    "question_type": "mcq",
+    "title": "Which clause filters groups",
+    "body_md": "You want to list the `email` values that appear more than once in a `customers` table. Which clause should hold the condition `COUNT(*) > 1`?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "WHERE", "correct": false},
+      {"text": "FROM", "correct": false},
+      {"text": "HAVING", "correct": true},
+      {"text": "ORDER BY", "correct": false}
+    ],
+    "hints": ["The condition applies after the rows are grouped."],
+    "solution": {
+      "explanation_md": "`HAVING` filters groups after `GROUP BY` has formed them, so it can use aggregates like `COUNT(*)`. `WHERE` filters single rows before grouping and cannot use aggregate functions. `FROM` names the source table, and `ORDER BY` only sorts the output."
+    },
+    "tags": ["group-by", "having"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-find-duplicates",
+    "question_type": "mcq",
+    "title": "Spotting extra copies",
+    "body_md": "A query uses `ROW_NUMBER() OVER (PARTITION BY email ORDER BY id)` and labels the result `rn`. Which rows are the **extra copies** of a duplicated email?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Rows where rn = 1", "correct": false},
+      {"text": "Rows where rn is NULL", "correct": false},
+      {"text": "Only the row with the highest id in the table", "correct": false},
+      {"text": "Rows where rn is greater than 1", "correct": true}
+    ],
+    "hints": ["The numbering restarts for each email."],
+    "solution": {
+      "explanation_md": "Within each email group the rows are numbered 1, 2, 3 and so on. The first row (rn = 1) is the one you keep, and any row with rn greater than 1 is an extra copy. `rn` is never NULL for this function. The highest id in the whole table has nothing to do with duplicates."
+    },
+    "tags": ["window-functions", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-find-duplicates",
+    "question_type": "mcq",
+    "title": "Why this duplicate query finds nothing",
+    "body_md": "A learner runs `SELECT id, COUNT(*) FROM customers GROUP BY id HAVING COUNT(*) > 1;` to find duplicate customers, but the result is always empty. What is the most likely reason?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "HAVING cannot be used with COUNT.", "correct": false},
+      {"text": "GROUP BY must always be written after ORDER BY.", "correct": false},
+      {"text": "The id column is a unique primary key, so every group has only one row.", "correct": true},
+      {"text": "COUNT(*) ignores all rows that contain letters.", "correct": false}
+    ],
+    "hints": ["Think about which columns define a duplicate."],
+    "solution": {
+      "explanation_md": "If `id` is a primary key, each value appears once, so no group can have a count above 1. To find duplicate people, group by the columns that should repeat, such as `email`. `HAVING` works fine with `COUNT`. The clause order in the query is correct. `COUNT(*)` counts rows and does not look at letters."
+    },
+    "tags": ["group-by", "duplicates"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-find-duplicates",
+    "question_type": "short_answer",
+    "title": "Two ways to find duplicates",
+    "body_md": "Describe two different SQL approaches to find duplicate records in a table, and say when you would prefer each one.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["One approach uses grouping. The other numbers the rows."],
+    "solution": {
+      "explanation_md": "The first approach is `GROUP BY` with `HAVING COUNT(*) > 1`. You group by the columns that define a duplicate, such as `email`, and keep groups with more than one row. It shows which values repeat and how many times. The second approach uses a window function: `ROW_NUMBER() OVER (PARTITION BY email ORDER BY id)`. Rows numbered above 1 are the extra copies. I prefer grouping for a quick summary of repeated values, and the window function when I need the actual extra rows, for example to review or delete them while keeping the first one. First decide which columns make a duplicate."
+    },
+    "tags": ["duplicates", "window-functions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-multi-row-subquery",
+    "question_type": "mcq",
+    "title": "Equal to ANY",
+    "body_md": "The condition `dept_id = ANY (SELECT id FROM departments)` behaves the same as which of the following?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "dept_id NOT IN (SELECT id FROM departments)", "correct": false},
+      {"text": "dept_id = ALL (SELECT id FROM departments)", "correct": false},
+      {"text": "dept_id IN (SELECT id FROM departments)", "correct": true},
+      {"text": "dept_id IS NULL", "correct": false}
+    ],
+    "hints": ["Both ask whether the value matches at least one value in the list."],
+    "solution": {
+      "explanation_md": "`= ANY` is true when the value equals at least one value returned, which is exactly what `IN` checks. `NOT IN` is the opposite. `= ALL` needs the value to equal every item in the list, which is much stricter. `IS NULL` is an unrelated test."
+    },
+    "tags": ["subquery", "in-any-all"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-multi-row-subquery",
+    "question_type": "mcq",
+    "title": "Meaning of greater than ALL",
+    "body_md": "A subquery returns the salaries 30000, 45000 and 60000. For which salary value is `salary > ALL (subquery)` true?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "50000", "correct": false},
+      {"text": "45000", "correct": false},
+      {"text": "70000", "correct": true},
+      {"text": "60000", "correct": false}
+    ],
+    "hints": ["The value must beat every number in the list, including the largest."],
+    "solution": {
+      "explanation_md": "`> ALL` requires the salary to be greater than every value, so it must exceed the maximum, 60000. 70000 satisfies this. 50000 is not above 60000. 45000 is not above 45000 or 60000. 60000 is equal to the maximum, not greater, so it fails."
+    },
+    "tags": ["subquery", "in-any-all"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-multi-row-subquery",
+    "question_type": "mcq",
+    "title": "Greater than ANY",
+    "body_md": "A subquery returns the values 10, 20 and 30. Which statement about `x > ANY (subquery)` is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It is true when x is greater than at least one value, which means x is greater than 10.", "correct": false},
+      {"text": "It is true only when x is greater than 30.", "correct": false},
+      {"text": "It is true only when x equals one of the values.", "correct": false},
+      {"text": "It is true when x is greater than the smallest value in the list, so x = 15 returns true.", "correct": true}
+    ],
+    "hints": ["ANY means at least one comparison must be true."],
+    "solution": {
+      "explanation_md": "`> ANY` needs just one successful comparison, so x only has to beat the smallest value, 10. With x = 15, the test 15 > 10 is true, so the condition is true. Requiring x > 30 describes `> ALL`. Equality describes `= ANY` or `IN`. The first option is worded loosely and includes a claim that x must be greater than 10 with no mention of the list rule, which makes the last option the clearest correct statement."
+    },
+    "tags": ["subquery", "in-any-all"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-multi-row-subquery",
+    "question_type": "short_answer",
+    "title": "NOT IN and NULL values",
+    "body_md": "Explain what can go wrong when you use `NOT IN` with a subquery that may return NULL, and how you can avoid the problem.",
+    "difficulty": "hard",
+    "estimated_minutes": 3,
+    "hints": ["A comparison with NULL gives unknown, not true."],
+    "solution": {
+      "explanation_md": "If the subquery list contains a NULL, then `value NOT IN (list)` can never become true. The comparison with NULL is unknown, and an unknown result makes the whole condition unknown, so the outer query may return no rows at all. This surprises many beginners. To avoid it, filter NULLs out inside the subquery with `WHERE col IS NOT NULL`, or use `NOT EXISTS`, which handles this case more safely. It also helps to check whether the column is allowed to hold NULL before writing the query."
+    },
+    "tags": ["subquery", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-commit-rollback-savepoint",
+    "question_type": "mcq",
+    "title": "What COMMIT does",
+    "body_md": "What is the main purpose of the `COMMIT` command?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "It makes the changes of the current transaction permanent.", "correct": true},
+      {"text": "It undoes every change made in the transaction.", "correct": false},
+      {"text": "It deletes the table that was changed.", "correct": false},
+      {"text": "It creates a marker inside a transaction.", "correct": false}
+    ],
+    "hints": ["Think about saving work."],
+    "solution": {
+      "explanation_md": "`COMMIT` ends the transaction and saves its changes permanently. Undoing changes is the job of `ROLLBACK`. It does not delete tables. Creating a marker inside a transaction is what `SAVEPOINT` does."
+    },
+    "tags": ["transactions", "commit"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-commit-rollback-savepoint",
+    "question_type": "mcq",
+    "title": "Rolling back to a savepoint",
+    "body_md": "Inside a transaction you run: UPDATE A; SAVEPOINT s1; UPDATE B; ROLLBACK TO s1; COMMIT. Which changes are saved at the end?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Both UPDATE A and UPDATE B", "correct": false},
+      {"text": "Neither update, because ROLLBACK TO cancels everything", "correct": false},
+      {"text": "Only UPDATE B", "correct": false},
+      {"text": "Only UPDATE A", "correct": true}
+    ],
+    "hints": ["Rolling back to a savepoint undoes only work done after it."],
+    "solution": {
+      "explanation_md": "`ROLLBACK TO s1` undoes the work done after the savepoint, which is UPDATE B. UPDATE A happened before the savepoint, so it stays in the transaction. The final `COMMIT` then saves it. A plain `ROLLBACK` would cancel everything, but `ROLLBACK TO` does not end the transaction."
+    },
+    "tags": ["savepoint", "transactions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-commit-rollback-savepoint",
+    "question_type": "mcq",
+    "title": "Rollback after commit",
+    "body_md": "A user runs several UPDATE statements, executes `COMMIT`, and then runs `ROLLBACK`. What is the effect of that `ROLLBACK` on the committed changes?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It restores the data to its state before the updates.", "correct": false},
+      {"text": "It has no effect on the committed changes, because they are already permanent.", "correct": true},
+      {"text": "It deletes the whole table.", "correct": false},
+      {"text": "It re-runs the updates a second time.", "correct": false}
+    ],
+    "hints": ["Rollback only reaches back to the start of the current transaction."],
+    "solution": {
+      "explanation_md": "Once a transaction is committed, its changes are permanent. A later `ROLLBACK` can only undo work in a new, uncommitted transaction, so the earlier committed updates remain. It does not restore old data, does not delete tables and does not re-run statements."
+    },
+    "tags": ["rollback", "transactions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-commit-rollback-savepoint",
+    "question_type": "short_answer",
+    "title": "Why use savepoints",
+    "body_md": "Explain what a savepoint is and give one situation where it is more useful than a full rollback.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["A savepoint lets you keep the earlier part of the work."],
+    "solution": {
+      "explanation_md": "A savepoint is a named marker inside a transaction. You can later run `ROLLBACK TO` that name to undo only the work done after the marker, while keeping the earlier work. It does not end the transaction, so you still need `COMMIT` or `ROLLBACK` afterwards. It is useful in a long transaction with several steps. For example, if step three fails after steps one and two were fine, you can roll back to a savepoint set after step two, fix step three, and commit, instead of repeating everything. Syntax details differ slightly between database systems."
+    },
+    "tags": ["savepoint", "transactions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-table-relationships",
+    "question_type": "mcq",
+    "title": "Where the foreign key goes",
+    "body_md": "One customer can place many orders, and each order belongs to exactly one customer. In which table should the foreign key be placed?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "In the customers table, pointing to orders", "correct": false},
+      {"text": "In the orders table, pointing to customers", "correct": true},
+      {"text": "In both tables, pointing to each other", "correct": false},
+      {"text": "In a separate table with no keys", "correct": false}
+    ],
+    "hints": ["The foreign key goes on the many side."],
+    "solution": {
+      "explanation_md": "In a one-to-many relationship, the foreign key sits on the \"many\" side. Each order stores a `customer_id` that points to one customer. Putting it in the customers table would force one customer row to hold many order ids. Mutual keys are not needed, and a table without keys cannot link the data."
+    },
+    "tags": ["foreign-key", "relationships"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-table-relationships",
+    "question_type": "mcq",
+    "title": "Modelling students and courses",
+    "body_md": "A student can join many courses, and a course can have many students. What is the standard way to model this in a relational database?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Store a comma-separated list of course ids in the students table.", "correct": false},
+      {"text": "Add one foreign key column to the courses table only.", "correct": false},
+      {"text": "Use a junction table holding a student id and a course id.", "correct": true},
+      {"text": "Merge both tables into one table with repeated student names.", "correct": false}
+    ],
+    "hints": ["A single foreign key cannot represent many on both sides."],
+    "solution": {
+      "explanation_md": "A many-to-many relationship needs a junction (bridge) table with two foreign keys, one to each side. Together they can form a composite primary key. A comma-separated list breaks good design and makes querying hard. A single foreign key only handles one-to-many. Merging the tables repeats data and causes update problems."
+    },
+    "tags": ["many-to-many", "junction-table"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-table-relationships",
+    "question_type": "mcq",
+    "title": "Making a one-to-one link",
+    "body_md": "Table `passports` has a column `person_id` that references `persons(id)`. Which addition makes the link truly **one-to-one**?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Adding a UNIQUE constraint on `person_id`", "correct": true},
+      {"text": "Adding an index to the `persons` table only", "correct": false},
+      {"text": "Allowing NULL in every column", "correct": false},
+      {"text": "Removing the foreign key", "correct": false}
+    ],
+    "hints": ["Each person should appear at most once in the passports table."],
+    "solution": {
+      "explanation_md": "A unique constraint on the foreign key column means each person id can appear in `passports` only once, so each person matches at most one passport. Without it, the design is one-to-many. A plain index on `persons` does not limit matches. Allowing NULLs does not control uniqueness. Removing the foreign key removes the link itself."
+    },
+    "tags": ["one-to-one", "constraints"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-table-relationships",
+    "question_type": "short_answer",
+    "title": "Implementing three relationship types",
+    "body_md": "Briefly explain how one-to-one, one-to-many and many-to-many relationships are implemented using keys and tables.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Mention foreign keys, uniqueness and a third table."],
+    "solution": {
+      "explanation_md": "All three use primary and foreign keys. For **one-to-many**, put a foreign key on the many side, such as `customer_id` in `orders`. For **one-to-one**, use a foreign key that is also `UNIQUE`, or share the primary key between the two tables, so each row matches at most one row on the other side. For **many-to-many**, create a junction table with two foreign keys, one to each table, often forming a composite primary key. This table can also store extra details such as an enrollment date."
+    },
+    "tags": ["relationships", "keys"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-distinct",
+    "question_type": "mcq",
+    "title": "What DISTINCT changes",
+    "body_md": "What does `SELECT DISTINCT city FROM students;` do?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "It deletes duplicate cities from the students table.", "correct": false},
+      {"text": "It returns each city value only once in the result.", "correct": true},
+      {"text": "It sorts the cities from A to Z only.", "correct": false},
+      {"text": "It counts how many students live in each city.", "correct": false}
+    ],
+    "hints": ["DISTINCT affects only the output of the query."],
+    "solution": {
+      "explanation_md": "`DISTINCT` removes repeated values from the query result, so each city appears once. It never deletes data from the table. Sorting is done by `ORDER BY`, and counting per city needs `GROUP BY` with `COUNT`."
+    },
+    "tags": ["distinct", "select"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-distinct",
+    "question_type": "mcq",
+    "title": "DISTINCT with two columns",
+    "body_md": "A table has these (city, name) rows: (Pune, Asha), (Pune, Ravi), (Pune, Asha), (Mumbai, Neha). How many rows does `SELECT DISTINCT city, name FROM students;` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "2", "correct": false},
+      {"text": "4", "correct": false},
+      {"text": "1", "correct": false},
+      {"text": "3", "correct": true}
+    ],
+    "hints": ["DISTINCT compares the full combination of selected columns."],
+    "solution": {
+      "explanation_md": "DISTINCT treats a row as a duplicate only when all selected columns match. The unique pairs are (Pune, Asha), (Pune, Ravi) and (Mumbai, Neha). The second (Pune, Asha) repeats the first, so it is removed. That leaves 3 rows. The answer 2 would count only distinct cities, and 4 would mean nothing was removed."
+    },
+    "tags": ["distinct", "multiple-columns"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-distinct",
+    "question_type": "mcq",
+    "title": "Counting unique values",
+    "body_md": "A `city` column holds the values Pune, Pune, Mumbai, Delhi and Mumbai, with no NULLs. What does `SELECT COUNT(DISTINCT city) FROM students;` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "5", "correct": false},
+      {"text": "2", "correct": false},
+      {"text": "3", "correct": true},
+      {"text": "4", "correct": false}
+    ],
+    "hints": ["Count the different city names, not the rows."],
+    "solution": {
+      "explanation_md": "The different values are Pune, Mumbai and Delhi, so the count is 3. The answer 5 is the plain row count from `COUNT(*)`. The answers 2 and 4 come from miscounting the unique names."
+    },
+    "tags": ["distinct", "count"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-distinct",
+    "question_type": "short_answer",
+    "title": "Using DISTINCT wisely",
+    "body_md": "A learner adds `DISTINCT` to a query with a join because the output has repeated rows. Explain why this can be a poor habit and what to check first.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Repeated rows may point to a problem in the join itself."],
+    "solution": {
+      "explanation_md": "Repeated rows after a join often mean the join condition is incomplete or the tables have a one-to-many link that was not expected. Adding `DISTINCT` hides the symptom but not the cause, and the results may still be wrong. It can also slow the query on large data, since the database must compare or sort rows. First check the ON condition, the keys used and the relationship between the tables. Use `DISTINCT` when you truly need unique values, and remember that it compares the whole combination of selected columns."
+    },
+    "tags": ["distinct", "joins"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-row-number-rank-dense-rank",
+    "question_type": "mcq",
+    "title": "Which function never repeats numbers",
+    "body_md": "Which function always gives a unique number to every row in the ordered set, even when values tie?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "RANK", "correct": false},
+      {"text": "DENSE_RANK", "correct": false},
+      {"text": "ROW_NUMBER", "correct": true},
+      {"text": "COUNT", "correct": false}
+    ],
+    "hints": ["One of the three simply numbers rows 1, 2, 3 and so on."],
+    "solution": {
+      "explanation_md": "`ROW_NUMBER` assigns a different sequential number to each row, even for ties. `RANK` and `DENSE_RANK` give tied rows the same number. `COUNT` is an aggregate and does not number rows."
+    },
+    "tags": ["window-functions", "row-number"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-row-number-rank-dense-rank",
+    "question_type": "mcq",
+    "title": "RANK with ties",
+    "body_md": "Scores are 90, 80, 80, 70, ordered from highest to lowest. What does `RANK()` give for the score 70?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "3", "correct": false},
+      {"text": "4", "correct": true},
+      {"text": "2", "correct": false},
+      {"text": "1", "correct": false}
+    ],
+    "hints": ["RANK leaves a gap after a tie."],
+    "solution": {
+      "explanation_md": "`RANK` gives the two 80s the same rank, 2, and then skips rank 3, so 70 gets rank 4. `DENSE_RANK` would give 3 because it does not skip. The values 2 and 1 do not match the position of 70 in the ordering."
+    },
+    "tags": ["window-functions", "rank"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-row-number-rank-dense-rank",
+    "question_type": "mcq",
+    "title": "Second highest salary with ties",
+    "body_md": "Salaries are 100, 100, 90 and 80. You want the **second highest distinct salary** (which is 90). Which function, filtered to the value 2, returns it correctly when ordered by salary descending?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "RANK, because it returns 2 for the salary 90", "correct": false},
+      {"text": "ROW_NUMBER, because it returns 2 for the salary 90", "correct": false},
+      {"text": "COUNT, because it numbers the distinct salaries", "correct": false},
+      {"text": "DENSE_RANK, because it returns 2 for the salary 90", "correct": true}
+    ],
+    "hints": ["Work out what each function gives for 90."],
+    "solution": {
+      "explanation_md": "Ordered descending, the salaries are 100, 100, 90, 80. `DENSE_RANK` gives 1, 1, 2, 3, so the value 90 has rank 2. `RANK` gives 1, 1, 3, 4, so no row has rank 2 and 90 would be missed. `ROW_NUMBER` gives 1, 2, 3, 4, so rank 2 is the second 100, which is wrong. `COUNT` is not a ranking function."
+    },
+    "tags": ["dense-rank", "window-functions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-row-number-rank-dense-rank",
+    "question_type": "short_answer",
+    "title": "Compare the three ranking functions",
+    "body_md": "Explain how ROW_NUMBER, RANK and DENSE_RANK differ when there are ties. Use the scores 90, 80, 80, 70 as an example.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Write the numbers each function gives to the four rows."],
+    "solution": {
+      "explanation_md": "With scores 90, 80, 80, 70 ordered high to low: `ROW_NUMBER` gives 1, 2, 3, 4. Every row gets a unique number, and which tied row comes first is not guaranteed unless the ORDER BY has more columns. `RANK` gives 1, 2, 2, 4. Tied rows share a rank, and the next rank skips ahead, leaving a gap. `DENSE_RANK` gives 1, 2, 2, 3. Tied rows share a rank, and there is no gap. Add `PARTITION BY` to restart the numbering for each group."
+    },
+    "tags": ["window-functions", "ties"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-left-right-join",
+    "question_type": "mcq",
+    "title": "What LEFT JOIN keeps",
+    "body_md": "In `A LEFT JOIN B ON ...`, which rows are always kept in the result?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "All rows from table A", "correct": true},
+      {"text": "Only rows that match in both tables", "correct": false},
+      {"text": "All rows from table B", "correct": false},
+      {"text": "Only rows that do not match", "correct": false}
+    ],
+    "hints": ["The left table is the one written before the word JOIN."],
+    "solution": {
+      "explanation_md": "A `LEFT JOIN` keeps every row from the left table, A, even when no row in B matches. Keeping only matches describes an inner join. Keeping all of B describes a right join. Keeping only non-matching rows needs an extra `IS NULL` filter."
+    },
+    "tags": ["left-join", "joins"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-left-right-join",
+    "question_type": "mcq",
+    "title": "Customers with no orders",
+    "body_md": "Which query returns the customers who have **never placed an order**?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "SELECT c.name FROM customers c INNER JOIN orders o ON o.customer_id = c.id;", "correct": false},
+      {"text": "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL;", "correct": true},
+      {"text": "SELECT c.name FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id = NULL;", "correct": false},
+      {"text": "SELECT c.name FROM orders o LEFT JOIN customers c ON o.customer_id = c.id;", "correct": false}
+    ],
+    "hints": ["Unmatched rows have NULL in the right table's columns, and NULL needs a special test."],
+    "solution": {
+      "explanation_md": "The left join keeps all customers, and customers with no order have NULL in `o.id`, so `WHERE o.id IS NULL` finds them. An inner join returns only customers who do have orders. Writing `= NULL` never works, because a comparison with NULL is unknown, so it returns no rows. The last query keeps all orders, not all customers."
+    },
+    "tags": ["left-join", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-left-right-join",
+    "question_type": "mcq",
+    "title": "Filter that breaks a LEFT JOIN",
+    "body_md": "A learner writes: `SELECT c.name, o.amount FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.amount > 100;` What is the effect of the WHERE filter?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It keeps all customers, with NULL for those without a large order.", "correct": false},
+      {"text": "It removes the NULL rows, so the query behaves like an inner join.", "correct": true},
+      {"text": "It converts the query into a RIGHT JOIN.", "correct": false},
+      {"text": "It causes a syntax error.", "correct": false}
+    ],
+    "hints": ["What is the result of NULL > 100?"],
+    "solution": {
+      "explanation_md": "For customers with no matching order, `o.amount` is NULL, and `NULL > 100` is unknown, so those rows are filtered out. Only customers with an order above 100 remain, which is the same as an inner join result. To keep all customers, move the condition into the `ON` clause. The query is valid syntax and does not become a right join."
+    },
+    "tags": ["left-join", "where-vs-on"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-left-right-join",
+    "question_type": "short_answer",
+    "title": "LEFT JOIN versus RIGHT JOIN",
+    "body_md": "Explain the difference between LEFT JOIN and RIGHT JOIN, and say how one can be rewritten as the other.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Think about which table keeps all of its rows."],
+    "solution": {
+      "explanation_md": "A `LEFT JOIN` keeps all rows from the left table, the one before the word JOIN, and fills columns from the right table with NULL when there is no match. A `RIGHT JOIN` does the opposite and keeps all rows from the right table. They are mirror images, so `A RIGHT JOIN B` gives the same rows as `B LEFT JOIN A`. Many developers use only `LEFT JOIN` and swap the table order, because it is easier to read. Use `IS NULL` on a right-table column to find rows with no match."
+    },
+    "tags": ["left-join", "right-join"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-clustered-vs-nonclustered-index",
+    "question_type": "mcq",
+    "title": "How many clustered indexes",
+    "body_md": "How many clustered indexes can a table have?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Exactly one", "correct": false},
+      {"text": "One for every column", "correct": false},
+      {"text": "As many as you like", "correct": false},
+      {"text": "At most one", "correct": true}
+    ],
+    "hints": ["Rows can be stored in only one physical order."],
+    "solution": {
+      "explanation_md": "A clustered index decides how the rows are stored, and rows can follow only one order, so a table can have at most one. Saying \"exactly one\" is not safe, because some tables have no clustered index at all, such as a heap table in some systems. A table cannot have many clustered indexes."
+    },
+    "tags": ["index", "clustered"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-clustered-vs-nonclustered-index",
+    "question_type": "mcq",
+    "title": "Structure of a non-clustered index",
+    "body_md": "Which statement best describes a non-clustered index?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It rearranges the stored rows of the table into sorted order.", "correct": false},
+      {"text": "It replaces the table, so the table can be dropped.", "correct": false},
+      {"text": "It is a separate structure that holds sorted key values with pointers to the actual rows.", "correct": true},
+      {"text": "It can only be created on primary key columns.", "correct": false}
+    ],
+    "hints": ["Think of the index at the back of a book."],
+    "solution": {
+      "explanation_md": "A non-clustered index is stored apart from the table. It keeps the indexed values in order together with pointers to the rows, like a book index pointing to pages. Rearranging the stored rows is what a clustered index does. It does not replace the table, and it can be created on many kinds of columns, not only primary keys."
+    },
+    "tags": ["index", "non-clustered"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-clustered-vs-nonclustered-index",
+    "question_type": "mcq",
+    "title": "Cost of too many indexes",
+    "body_md": "What is a common downside of adding many indexes to a table?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "SELECT queries always return wrong results.", "correct": false},
+      {"text": "Tables can no longer have a primary key.", "correct": false},
+      {"text": "Indexes remove the need to store the actual data.", "correct": false},
+      {"text": "INSERT, UPDATE and DELETE become slower and storage use grows.", "correct": true}
+    ],
+    "hints": ["Every index must be kept in step with the table data."],
+    "solution": {
+      "explanation_md": "Each index must be updated when rows change, so writes become slower, and each index uses extra storage. Indexes do not change the correctness of query results, they only affect speed. They do not stop you from having a primary key, and the table data is still stored."
+    },
+    "tags": ["index", "performance"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-clustered-vs-nonclustered-index",
+    "question_type": "short_answer",
+    "title": "Clustered versus non-clustered",
+    "body_md": "Compare a clustered index and a non-clustered index. Mention how many each table can have and how a lookup works.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["One decides the stored order. The other stores pointers."],
+    "solution": {
+      "explanation_md": "A clustered index defines the physical order of the table's rows, so the data is stored in the order of the index key. A table can have at most one. A lookup goes straight to the row, and range searches are fast because neighbouring rows sit together. A non-clustered index is a separate sorted structure with pointers to the rows. A table can have many. A lookup searches the index first, then follows the pointer to the row. Both speed up reads but slow writes a little. Details differ between database systems."
+    },
+    "tags": ["index", "clustered"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-update",
+    "question_type": "mcq",
+    "title": "Missing WHERE clause",
+    "body_md": "What happens if you run `UPDATE employees SET salary = 50000;` with no WHERE clause?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Only the first row is updated.", "correct": false},
+      {"text": "Nothing is updated, because WHERE is required.", "correct": false},
+      {"text": "The statement is rejected as a syntax error.", "correct": false},
+      {"text": "Every row in the table gets salary 50000.", "correct": true}
+    ],
+    "hints": ["WHERE is what limits the rows that change."],
+    "solution": {
+      "explanation_md": "`WHERE` is optional in `UPDATE`. Without it, the change applies to every row in the table. It does not update only one row, it is valid syntax, and it does not do nothing. This is why you should check the WHERE clause before running an update."
+    },
+    "tags": ["update", "where"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-update",
+    "question_type": "mcq",
+    "title": "Updating several columns",
+    "body_md": "Which statement correctly sets both `salary` and `title` for the employee with id 7?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "UPDATE employees SET salary = 60000 AND title = 'Senior' WHERE id = 7;", "correct": false},
+      {"text": "UPDATE employees SET salary = 60000, title = 'Senior' WHERE id = 7;", "correct": true},
+      {"text": "UPDATE employees SET (salary, title) WHERE id = 7;", "correct": false},
+      {"text": "UPDATE employees WHERE id = 7 SET salary = 60000, title = 'Senior';", "correct": false}
+    ],
+    "hints": ["Assignments in SET are separated by a comma."],
+    "solution": {
+      "explanation_md": "In `SET`, each assignment is separated by a comma, and the WHERE clause comes after SET. Using `AND` between assignments is wrong, because it is treated as a logical operator, not a separator. The third option gives no values. The fourth puts WHERE before SET, which is the wrong order."
+    },
+    "tags": ["update", "set"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-update",
+    "question_type": "mcq",
+    "title": "Subquery inside UPDATE",
+    "body_md": "In `UPDATE employees SET dept_name = (SELECT name FROM departments WHERE departments.id = employees.dept_id);`, what must be true of the subquery for each employee row?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It must return at most one value.", "correct": true},
+      {"text": "It must return at least two rows.", "correct": false},
+      {"text": "It must return every column of departments.", "correct": false},
+      {"text": "It must contain a GROUP BY clause.", "correct": false}
+    ],
+    "hints": ["A single column value is being set."],
+    "solution": {
+      "explanation_md": "The subquery supplies one value for one column, so it must return a single value for each row being updated. Returning more than one row causes an error. If it finds no match, the column is set to NULL. It does not need two rows, all columns or a GROUP BY."
+    },
+    "tags": ["update", "subquery"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-update",
+    "question_type": "short_answer",
+    "title": "Updating safely",
+    "body_md": "Describe the safe steps you would follow before and while running an UPDATE on important production data.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about previewing rows and being able to undo."],
+    "solution": {
+      "explanation_md": "First write the WHERE condition and test it with a `SELECT` that uses the same condition, so you can see exactly which rows will change and how many. Then take a backup or copy of the affected rows if the data is important. Run the update inside a transaction, so you can use `ROLLBACK` if the number of changed rows looks wrong, and use `COMMIT` only after checking. Never run an update without WHERE unless you truly mean to change every row. Afterwards, verify the result with another SELECT."
+    },
+    "tags": ["update", "safety"]
+  }
+]

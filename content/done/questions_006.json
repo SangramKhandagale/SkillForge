@@ -1,0 +1,662 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "quant-boats-streams",
+    "question_type": "mcq",
+    "title": "Downstream Speed Basics",
+    "body_md": "A boat can travel at 9 km/h in still water. The river flows at 3 km/h. What is the boat's speed downstream?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "6 km/h", "correct": false},
+      {"text": "12 km/h", "correct": true},
+      {"text": "27 km/h", "correct": false},
+      {"text": "3 km/h", "correct": false}
+    ],
+    "hints": ["Downstream means the stream helps the boat."],
+    "solution": {"explanation_md": "Downstream speed = still-water speed + stream speed = 9 + 3 = 12 km/h. The answer 6 km/h is the upstream speed (9 - 3). The answer 27 comes from multiplying instead of adding. The answer 3 is only the stream speed."},
+    "tags": ["boats", "speed"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-boats-streams",
+    "question_type": "mcq",
+    "title": "Find the Stream Speed",
+    "body_md": "A boat goes 20 km/h downstream and 12 km/h upstream. What is the speed of the stream?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "16 km/h", "correct": false},
+      {"text": "8 km/h", "correct": false},
+      {"text": "4 km/h", "correct": true},
+      {"text": "2 km/h", "correct": false}
+    ],
+    "hints": ["Stream speed = (downstream - upstream) / 2."],
+    "solution": {"explanation_md": "Stream speed = (20 - 12) / 2 = 8 / 2 = 4 km/h. The value 16 is the still-water speed ((20 + 12) / 2). The value 8 is the difference without dividing by 2. The value 2 divides by 2 twice."},
+    "tags": ["boats", "stream"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-boats-streams",
+    "question_type": "mcq",
+    "title": "Upstream Travel Time",
+    "body_md": "A boat's speed in still water is 10 km/h and the stream flows at 2 km/h. How long will the boat take to travel 24 km upstream?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "2 hours", "correct": false},
+      {"text": "2.4 hours", "correct": false},
+      {"text": "4 hours", "correct": false},
+      {"text": "3 hours", "correct": true}
+    ],
+    "hints": ["First find the upstream speed, then use time = distance / speed."],
+    "solution": {"explanation_md": "Upstream speed = 10 - 2 = 8 km/h. Time = 24 / 8 = 3 hours. The answer 2 hours uses the downstream speed (12 km/h). The answer 2.4 hours uses the still-water speed (10 km/h). The answer 4 hours uses a speed of 6 km/h, which is not any speed in this problem."},
+    "tags": ["boats", "time"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-boats-streams",
+    "question_type": "short_answer",
+    "title": "Still-Water Speed From Round Trip",
+    "body_md": "A boat takes 2 hours to go 30 km downstream and 3 hours to come back the same 30 km upstream. Find the speed of the boat in still water and the speed of the stream. Show your steps.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Find downstream and upstream speeds first using speed = distance / time."],
+    "solution": {"explanation_md": "Downstream speed = 30 / 2 = 15 km/h. Upstream speed = 30 / 3 = 10 km/h. Still-water speed = (15 + 10) / 2 = 12.5 km/h. Stream speed = (15 - 10) / 2 = 2.5 km/h. Check: 12.5 + 2.5 = 15 and 12.5 - 2.5 = 10, which match the given speeds. A good answer finds the two effective speeds first, then applies the average and half-difference formulas, and verifies the result."},
+    "tags": ["boats", "round-trip"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-simple-interest",
+    "question_type": "mcq",
+    "title": "Basic Simple Interest",
+    "body_md": "What is the simple interest on 6000 at 5% per year for 3 years?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "900", "correct": true},
+      {"text": "300", "correct": false},
+      {"text": "1000", "correct": false},
+      {"text": "6900", "correct": false}
+    ],
+    "hints": ["SI = (P * R * T) / 100."],
+    "solution": {"explanation_md": "SI = (6000 * 5 * 3) / 100 = 90000 / 100 = 900. The value 300 is the interest for only one year. The value 6900 is the total amount (principal plus interest), not the interest. The value 1000 does not follow from the formula."},
+    "tags": ["simple-interest", "formula"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-simple-interest",
+    "question_type": "mcq",
+    "title": "Find the Rate",
+    "body_md": "A sum of 8000 earns a simple interest of 1600 in 2 years. What is the rate of interest per year?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "20%", "correct": false},
+      {"text": "5%", "correct": false},
+      {"text": "12%", "correct": false},
+      {"text": "10%", "correct": true}
+    ],
+    "hints": ["R = (SI * 100) / (P * T)."],
+    "solution": {"explanation_md": "R = (1600 * 100) / (8000 * 2) = 160000 / 16000 = 10%. The answer 20% is the interest over the whole 2 years as a percent of the principal, so it forgets to divide by the time. The answers 5% and 12% do not satisfy the formula."},
+    "tags": ["simple-interest", "rate"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-simple-interest",
+    "question_type": "mcq",
+    "title": "Time to Double the Money",
+    "body_md": "At simple interest of 8% per year, in how many years will a sum of money become double itself?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "8 years", "correct": false},
+      {"text": "10 years", "correct": false},
+      {"text": "16 years", "correct": false},
+      {"text": "12.5 years", "correct": true}
+    ],
+    "hints": ["To double, the interest must equal the principal."],
+    "solution": {"explanation_md": "For the amount to double, SI = P. So P = (P * 8 * T) / 100, which gives 8T = 100 and T = 12.5 years. The answer 8 years just reuses the rate as the time. The answers 10 years and 16 years do not satisfy 8 * T = 100."},
+    "tags": ["simple-interest", "time"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-simple-interest",
+    "question_type": "short_answer",
+    "title": "Months and Total Amount",
+    "body_md": "Find the total amount to be paid back on a loan of 12000 taken at 10% simple interest per year for 9 months. Show your steps.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Convert 9 months into years before using the formula."],
+    "solution": {"explanation_md": "Time = 9 / 12 = 0.75 years. SI = (12000 * 10 * 0.75) / 100 = 900. Amount = Principal + SI = 12000 + 900 = 12900. A good answer converts months into years first, applies the simple interest formula, and then adds the interest to the principal because the question asks for the total amount, not only the interest."},
+    "tags": ["simple-interest", "amount"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-word-problems-equations",
+    "question_type": "mcq",
+    "title": "Number Doubling Problem",
+    "body_md": "Twice a number, increased by 7, equals 31. What is the number?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "19", "correct": false},
+      {"text": "12", "correct": true},
+      {"text": "14", "correct": false},
+      {"text": "24", "correct": false}
+    ],
+    "hints": ["Write the statement as 2x + 7 = 31."],
+    "solution": {"explanation_md": "2x + 7 = 31, so 2x = 24 and x = 12. The answer 24 is the value of 2x, not x. The answer 19 comes from subtracting 12 from 31 instead of solving properly. The answer 14 comes from adding 7 and 7 to the wrong side."},
+    "tags": ["equations", "numbers"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-word-problems-equations",
+    "question_type": "mcq",
+    "title": "Consecutive Integers Sum",
+    "body_md": "The sum of three consecutive integers is 90. What is the largest of them?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "29", "correct": false},
+      {"text": "30", "correct": false},
+      {"text": "31", "correct": true},
+      {"text": "32", "correct": false}
+    ],
+    "hints": ["Let the numbers be x, x + 1 and x + 2."],
+    "solution": {"explanation_md": "x + (x + 1) + (x + 2) = 90, so 3x + 3 = 90, 3x = 87 and x = 29. The numbers are 29, 30 and 31. The largest is 31. The answer 29 is the smallest and 30 is the middle number. The answer 32 does not fit because 30 + 31 + 32 = 93."},
+    "tags": ["equations", "consecutive"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-word-problems-equations",
+    "question_type": "mcq",
+    "title": "Coins in a Purse",
+    "body_md": "A purse has only 1-rupee and 5-rupee coins. There are 20 coins in total and their total value is 60 rupees. How many 5-rupee coins are there?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "8", "correct": false},
+      {"text": "10", "correct": true},
+      {"text": "12", "correct": false},
+      {"text": "15", "correct": false}
+    ],
+    "hints": ["Let the number of 5-rupee coins be x, so the 1-rupee coins are 20 - x."],
+    "solution": {"explanation_md": "5x + (20 - x) = 60, so 4x + 20 = 60, 4x = 40 and x = 10. Check: 10 five-rupee coins = 50 and 10 one-rupee coins = 10, total 60. If x were 8, the value would be 40 + 12 = 52. If x were 12, it would be 60 + 8 = 68. If x were 15, it would be 75 + 5 = 80."},
+    "tags": ["equations", "coins"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-word-problems-equations",
+    "question_type": "short_answer",
+    "title": "Wage Problem",
+    "body_md": "A worker is paid 400 rupees for each day he works and fined 100 rupees for each day he is absent. In 10 days he earns a net amount of 2500 rupees. How many days did he work? Show your steps.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Let days worked be x, so days absent are 10 - x."],
+    "solution": {"explanation_md": "Let x be the days worked, so 10 - x days were absent. Net pay: 400x - 100(10 - x) = 2500. Expand: 400x - 1000 + 100x = 2500, so 500x = 3500 and x = 7. He worked 7 days and was absent 3 days. Check: 7 * 400 = 2800, fine = 3 * 100 = 300, net = 2500. A good answer defines x clearly, writes the fine as a subtraction, solves step by step and verifies the result."},
+    "tags": ["equations", "wages"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-compound-interest",
+    "question_type": "mcq",
+    "title": "Two-Year Compound Amount",
+    "body_md": "What is the amount on 10000 at 10% per year compounded annually for 2 years?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "12000", "correct": false},
+      {"text": "12100", "correct": true},
+      {"text": "12200", "correct": false},
+      {"text": "11000", "correct": false}
+    ],
+    "hints": ["Multiply by 1.10 twice."],
+    "solution": {"explanation_md": "Year 1: 10000 * 1.10 = 11000. Year 2: 11000 * 1.10 = 12100. The answer 12000 is the amount with simple interest. The answer 11000 is the amount after only one year. The answer 12200 does not follow from the method."},
+    "tags": ["compound-interest", "amount"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-compound-interest",
+    "question_type": "mcq",
+    "title": "Difference Between CI and SI",
+    "body_md": "What is the difference between the compound interest and the simple interest on 5000 at 10% per year for 2 years?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "25", "correct": false},
+      {"text": "100", "correct": false},
+      {"text": "50", "correct": true},
+      {"text": "500", "correct": false}
+    ],
+    "hints": ["Find CI and SI separately, then subtract."],
+    "solution": {"explanation_md": "SI = (5000 * 10 * 2) / 100 = 1000. Amount with CI = 5000 * 1.1 * 1.1 = 6050, so CI = 1050. Difference = 1050 - 1000 = 50. The answer 25 is half of the true difference. The answer 100 would be the difference for a principal of 10000. The answer 500 is one year of interest."},
+    "tags": ["compound-interest", "simple-interest"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-compound-interest",
+    "question_type": "mcq",
+    "title": "Half-Yearly Compounding",
+    "body_md": "What is the compound interest on 8000 at 20% per year compounded half-yearly for 1 year?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1600", "correct": false},
+      {"text": "1680", "correct": true},
+      {"text": "1720", "correct": false},
+      {"text": "1760", "correct": false}
+    ],
+    "hints": ["Half-yearly means a rate of 10% for 2 periods."],
+    "solution": {"explanation_md": "Rate per half-year = 20 / 2 = 10%, number of periods = 2. Amount = 8000 * 1.1 * 1.1 = 8000 * 1.21 = 9680. CI = 9680 - 8000 = 1680. The answer 1600 is the simple interest for 1 year. The answers 1720 and 1760 do not match the correct calculation."},
+    "tags": ["compound-interest", "half-yearly"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-compound-interest",
+    "question_type": "short_answer",
+    "title": "Find the Principal",
+    "body_md": "A sum of money becomes 6050 in 2 years at 10% per year compound interest, compounded annually. Find the sum. Show your steps.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Use A = P * (1 + R/100)^n and solve for P."],
+    "solution": {"explanation_md": "A = P * (1.1)^2 = P * 1.21. So 6050 = 1.21 * P, and P = 6050 / 1.21 = 5000. Check: 5000 * 1.1 = 5500, then 5500 * 1.1 = 6050. A good answer writes the formula, substitutes the known values, solves for P by division, and then checks by growing the answer forward year by year."},
+    "tags": ["compound-interest", "principal"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-analogy",
+    "question_type": "mcq",
+    "title": "Tool and User",
+    "body_md": "Pen : Writer :: Scalpel : ?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Patient", "correct": false},
+      {"text": "Hospital", "correct": false},
+      {"text": "Surgeon", "correct": true},
+      {"text": "Knife", "correct": false}
+    ],
+    "hints": ["A pen is the tool used by a writer."],
+    "solution": {"explanation_md": "The relationship is tool and the person who uses it. A writer uses a pen, and a surgeon uses a scalpel. A patient receives the treatment and does not use the tool. A hospital is a place. A knife is a similar object, not a user."},
+    "tags": ["analogy", "words"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-analogy",
+    "question_type": "mcq",
+    "title": "Number Analogy Cubes",
+    "body_md": "2 : 8 :: 4 : ?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "16", "correct": false},
+      {"text": "32", "correct": false},
+      {"text": "12", "correct": false},
+      {"text": "64", "correct": true}
+    ],
+    "hints": ["Check whether 8 is 2 squared, 2 doubled or 2 cubed."],
+    "solution": {"explanation_md": "8 is 2 cubed (2 * 2 * 2), so the rule is the cube of the number. The cube of 4 is 4 * 4 * 4 = 64. The answer 16 is 4 squared, which uses the wrong rule. The answer 12 comes from adding 6 (2 + 6 = 8), which does not fit well with the cube relationship. The answer 32 is 4 * 8."},
+    "tags": ["analogy", "numbers"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-analogy",
+    "question_type": "mcq",
+    "title": "Letter Jump Analogy",
+    "body_md": "CAT : ECV :: DOG : ?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "FQI", "correct": true},
+      {"text": "EPH", "correct": false},
+      {"text": "FPI", "correct": false},
+      {"text": "GRJ", "correct": false}
+    ],
+    "hints": ["Compare C to E, A to C and T to V."],
+    "solution": {"explanation_md": "Each letter moves 2 steps forward: C to E, A to C and T to V. Apply this to DOG: D to F, O to Q and G to I, giving FQI. The option EPH moves each letter by only 1. The option FPI gets the middle letter wrong, because O + 2 is Q, not P. The option GRJ moves each letter by 3."},
+    "tags": ["analogy", "letters"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-analogy",
+    "question_type": "short_answer",
+    "title": "Explain Your Analogy Method",
+    "body_md": "In an exam you see: Seed : Tree :: Egg : ? . Give the answer and explain, in a few sentences, how you found the relationship.",
+    "difficulty": "easy",
+    "estimated_minutes": 3,
+    "hints": ["Ask what a seed becomes when it grows."],
+    "solution": {"explanation_md": "The answer is Bird (or chicken). A seed grows into a tree, and an egg develops into a bird. The relationship is that the first item is the early stage that grows into the second. A good answer states the relationship in one sentence, applies the same sentence to the second pair in the same order, and checks that the answer is the result and not a related object such as nest or hen's food."},
+    "tags": ["analogy", "reasoning"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-bodmas-simplification",
+    "question_type": "mcq",
+    "title": "Basic BODMAS",
+    "body_md": "Simplify: 8 + 12 / 4 * 2",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "5", "correct": false},
+      {"text": "14", "correct": true},
+      {"text": "10", "correct": false},
+      {"text": "20", "correct": false}
+    ],
+    "hints": ["Division and multiplication go left to right before addition."],
+    "solution": {"explanation_md": "First 12 / 4 = 3, then 3 * 2 = 6. Then 8 + 6 = 14. The answer 20 comes from adding 8 + 12 first. The answer 10 comes from doing 4 * 2 = 8 before dividing, giving 12 / 8 = 1.5 and then 9.5, which is rounded wrongly. The answer 5 is also not supported by any correct order."},
+    "tags": ["bodmas", "order"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-bodmas-simplification",
+    "question_type": "mcq",
+    "title": "Brackets and Powers",
+    "body_md": "Simplify: 3 * (10 - 4) ^ 2 / 9",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "2", "correct": false},
+      {"text": "36", "correct": false},
+      {"text": "12", "correct": true},
+      {"text": "6", "correct": false}
+    ],
+    "hints": ["Bracket first, then the power, then multiply and divide from left to right."],
+    "solution": {"explanation_md": "Bracket: 10 - 4 = 6. Power: 6 ^ 2 = 36. Then 3 * 36 = 108, and 108 / 9 = 12. The answer 36 stops after the power. The answer 6 and 2 come from wrongly squaring only part of the expression or dividing at the wrong time."},
+    "tags": ["bodmas", "brackets"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-bodmas-simplification",
+    "question_type": "mcq",
+    "title": "Fractions and Decimals Mix",
+    "body_md": "Simplify: 0.5 + 3/4 - 0.25",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "1.25", "correct": false},
+      {"text": "0.75", "correct": false},
+      {"text": "1", "correct": true},
+      {"text": "1.5", "correct": false}
+    ],
+    "hints": ["Change 3/4 into a decimal."],
+    "solution": {"explanation_md": "3/4 = 0.75. So 0.5 + 0.75 = 1.25, and 1.25 - 0.25 = 1. The answer 1.25 forgets to subtract 0.25. The answer 0.75 ignores the 0.5. The answer 1.5 adds 0.25 instead of subtracting it."},
+    "tags": ["bodmas", "decimals"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-bodmas-simplification",
+    "question_type": "short_answer",
+    "title": "Nested Brackets",
+    "body_md": "Simplify: 40 - [12 + {6 - (8 / 2)}] * 2. Show each step.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Start with the innermost bracket."],
+    "solution": {"explanation_md": "Innermost: 8 / 2 = 4. Next, the curly bracket: 6 - 4 = 2. Next, the square bracket: 12 + 2 = 14. Then multiply: 14 * 2 = 28. Finally, 40 - 28 = 12. The answer is 12. A good answer works from the innermost bracket outward, writes every step, and does the multiplication before the final subtraction instead of subtracting 14 from 40 first."},
+    "tags": ["bodmas", "nested-brackets"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-active-passive-voice",
+    "question_type": "mcq",
+    "title": "Simple Present Passive",
+    "body_md": "Choose the correct passive form of: \"The students clean the classroom.\"",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "The classroom was cleaned by the students.", "correct": false},
+      {"text": "The classroom is cleaning by the students.", "correct": false},
+      {"text": "The classroom has cleaned by the students.", "correct": false},
+      {"text": "The classroom is cleaned by the students.", "correct": true}
+    ],
+    "hints": ["The sentence is in the simple present tense."],
+    "solution": {"explanation_md": "Simple present passive uses is/am/are plus the past participle, so \"is cleaned\" is correct. The option with \"was cleaned\" changes the tense to past. The options with \"is cleaning\" and \"has cleaned\" use the wrong verb forms for a passive sentence."},
+    "tags": ["passive", "present-tense"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-active-passive-voice",
+    "question_type": "mcq",
+    "title": "Future Tense Passive",
+    "body_md": "Choose the correct passive form of: \"They will announce the results tomorrow.\"",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The results will announce by them tomorrow.", "correct": false},
+      {"text": "The results will be announced by them tomorrow.", "correct": true},
+      {"text": "The results are announced by them tomorrow.", "correct": false},
+      {"text": "The results will been announced by them tomorrow.", "correct": false}
+    ],
+    "hints": ["Simple future passive uses will be + past participle."],
+    "solution": {"explanation_md": "The simple future passive is \"will be\" plus the past participle, so \"will be announced\" is right. The option with \"will announce\" is missing \"be\". The option with \"are announced\" changes the tense to present. The option with \"will been\" is not a valid form."},
+    "tags": ["passive", "future-tense"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-active-passive-voice",
+    "question_type": "mcq",
+    "title": "Present Perfect to Passive",
+    "body_md": "Choose the correct passive form of: \"She has written three emails.\"",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Three emails have been written by her.", "correct": true},
+      {"text": "Three emails has been written by her.", "correct": false},
+      {"text": "Three emails were written by her.", "correct": false},
+      {"text": "Three emails have written by her.", "correct": false}
+    ],
+    "hints": ["Present perfect passive is has/have been + past participle, and the verb must match the new subject."],
+    "solution": {"explanation_md": "The new subject is \"three emails\", which is plural, so \"have been written\" is correct. The option with \"has been\" does not agree with the plural subject. The option with \"were written\" changes the tense to simple past. The option with \"have written\" is missing \"been\"."},
+    "tags": ["passive", "present-perfect"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "verbal-active-passive-voice",
+    "question_type": "short_answer",
+    "title": "Convert and Explain",
+    "body_md": "Convert this sentence to passive voice and explain the steps you followed: \"The manager is reviewing the reports.\"",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["The sentence is in the present continuous tense."],
+    "solution": {"explanation_md": "The passive sentence is: \"The reports are being reviewed by the manager.\" Steps: the subject is \"the manager\", the verb is \"is reviewing\" and the object is \"the reports\". Move the object to the front as the new subject. Present continuous passive uses am/is/are + being + past participle. Because the new subject \"reports\" is plural, use \"are being reviewed\". Finally, add \"by the manager\" at the end."},
+    "tags": ["passive", "continuous-tense"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-classification-odd-one-out",
+    "question_type": "mcq",
+    "title": "Odd Word Out",
+    "body_md": "Which one does not belong with the others? Cricket, Hockey, Football, Chess",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "Cricket", "correct": false},
+      {"text": "Hockey", "correct": false},
+      {"text": "Football", "correct": false},
+      {"text": "Chess", "correct": true}
+    ],
+    "hints": ["Think about which one is played on a field."],
+    "solution": {"explanation_md": "Cricket, hockey and football are outdoor sports played on a field with physical movement. Chess is an indoor board game played on a board. So Chess is the odd one out."},
+    "tags": ["odd-one-out", "words"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-classification-odd-one-out",
+    "question_type": "mcq",
+    "title": "Odd Number Out",
+    "body_md": "Find the odd one out: 16, 25, 36, 48, 49",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "16", "correct": false},
+      {"text": "25", "correct": false},
+      {"text": "36", "correct": false},
+      {"text": "48", "correct": true}
+    ],
+    "hints": ["Check which numbers are perfect squares."],
+    "solution": {"explanation_md": "16 = 4 squared, 25 = 5 squared, 36 = 6 squared and 49 = 7 squared. All of these are perfect squares. 48 is not a perfect square because 6 squared is 36 and 7 squared is 49. So 48 is the odd one out."},
+    "tags": ["odd-one-out", "numbers"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-classification-odd-one-out",
+    "question_type": "mcq",
+    "title": "Odd Letter Group",
+    "body_md": "Find the odd one out: ACE, BDF, GIK, LNO",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "ACE", "correct": false},
+      {"text": "BDF", "correct": false},
+      {"text": "GIK", "correct": false},
+      {"text": "LNO", "correct": true}
+    ],
+    "hints": ["Look at the gap between consecutive letters in each group."],
+    "solution": {"explanation_md": "In ACE, BDF and GIK, each letter is 2 places after the previous one (A-C-E, B-D-F, G-I-K). In LNO, L to N is 2 places but N to O is only 1 place. So LNO breaks the pattern and is the odd one out."},
+    "tags": ["odd-one-out", "letters"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "lr-classification-odd-one-out",
+    "question_type": "short_answer",
+    "title": "Justify the Odd One",
+    "body_md": "Find the odd one out from: 3, 5, 9, 11, 13. Explain the rule you used.",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "hints": ["Think about prime numbers."],
+    "solution": {"explanation_md": "The odd one out is 9. The numbers 3, 5, 11 and 13 are all prime, which means they can only be divided evenly by 1 and themselves. The number 9 is not prime because 9 = 3 * 3. A good answer names the rule (prime numbers), tests it on every number in the list, and states clearly which number fails the rule and why."},
+    "tags": ["odd-one-out", "primes"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-square-cube-roots",
+    "question_type": "mcq",
+    "title": "Square Root of 196",
+    "body_md": "What is the square root of 196?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "13", "correct": false},
+      {"text": "15", "correct": false},
+      {"text": "16", "correct": false},
+      {"text": "14", "correct": true}
+    ],
+    "hints": ["Try 14 * 14."],
+    "solution": {"explanation_md": "14 * 14 = 196, so the square root of 196 is 14. Also, 13 * 13 = 169, 15 * 15 = 225 and 16 * 16 = 256, so none of those fit."},
+    "tags": ["square-root", "squares"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-square-cube-roots",
+    "question_type": "mcq",
+    "title": "Cube Root of 1728",
+    "body_md": "What is the cube root of 1728?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "14", "correct": false},
+      {"text": "12", "correct": true},
+      {"text": "18", "correct": false},
+      {"text": "24", "correct": false}
+    ],
+    "hints": ["1728 ends in 8, so the cube root ends in 2. Also, 10 cubed is 1000 and 20 cubed is 8000."],
+    "solution": {"explanation_md": "12 * 12 = 144 and 144 * 12 = 1728, so the cube root is 12. The root must lie between 10 and 20, and since 1728 ends in 8, the root ends in 2, which leaves 12. The option 14 cubed is 2744. The option 18 cubed is 5832. The option 24 cubed is 13824."},
+    "tags": ["cube-root", "cubes"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-square-cube-roots",
+    "question_type": "mcq",
+    "title": "Which Is a Perfect Square",
+    "body_md": "Which of these numbers is a perfect square?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "1156", "correct": true},
+      {"text": "1162", "correct": false},
+      {"text": "1157", "correct": false},
+      {"text": "1158", "correct": false}
+    ],
+    "hints": ["A perfect square can only end in 0, 1, 4, 5, 6 or 9."],
+    "solution": {"explanation_md": "1162 ends in 2, 1157 ends in 7 and 1158 ends in 8. A perfect square never ends in 2, 3, 7 or 8, so these three are ruled out. 1156 ends in 6, and 34 * 34 = 1156, so it is a perfect square."},
+    "tags": ["square-root", "digit-patterns"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-square-cube-roots",
+    "question_type": "short_answer",
+    "title": "Root by Factorization",
+    "body_md": "Find the square root of 1296 using prime factorization. Show your steps.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Divide by 2 repeatedly, then by 3."],
+    "solution": {"explanation_md": "1296 = 2 * 2 * 2 * 2 * 3 * 3 * 3 * 3. Group the factors in pairs: (2*2), (2*2), (3*3), (3*3). Take one number from each pair: 2 * 2 * 3 * 3 = 36. So the square root of 1296 is 36. Check: 36 * 36 = 1296. A good answer lists the prime factors, makes pairs, takes one factor per pair, multiplies them and verifies by squaring the result."},
+    "tags": ["square-root", "factorization"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-fractions-decimals",
+    "question_type": "mcq",
+    "title": "Fraction to Decimal",
+    "body_md": "What is 3/8 written as a decimal?",
+    "difficulty": "easy",
+    "estimated_minutes": 1,
+    "options": [
+      {"text": "0.325", "correct": false},
+      {"text": "0.35", "correct": false},
+      {"text": "0.375", "correct": true},
+      {"text": "0.385", "correct": false}
+    ],
+    "hints": ["Divide 3 by 8."],
+    "solution": {"explanation_md": "3 / 8 = 0.375, because 1/8 = 0.125 and 3 * 0.125 = 0.375. The other options are close in appearance but do not equal 3/8 when you multiply by 8: for example, 0.35 * 8 = 2.8, not 3."},
+    "tags": ["fractions", "decimals"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-fractions-decimals",
+    "question_type": "mcq",
+    "title": "Compare Fractions",
+    "body_md": "Which of the following fractions is the largest?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "5/8", "correct": false},
+      {"text": "7/12", "correct": false},
+      {"text": "2/3", "correct": true},
+      {"text": "3/5", "correct": false}
+    ],
+    "hints": ["Convert each fraction to a decimal, or use a common denominator of 120."],
+    "solution": {"explanation_md": "Over 120: 5/8 = 75/120, 7/12 = 70/120, 2/3 = 80/120 and 3/5 = 72/120. The largest is 80/120, which is 2/3. In decimals: 0.625, 0.583, 0.667 and 0.6, which gives the same order."},
+    "tags": ["fractions", "comparison"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-fractions-decimals",
+    "question_type": "mcq",
+    "title": "Recurring Decimal to Fraction",
+    "body_md": "What is 0.363636... (with 36 repeating) as a fraction in simplest form?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "4/11", "correct": true},
+      {"text": "36/100", "correct": false},
+      {"text": "1/3", "correct": false},
+      {"text": "9/25", "correct": false}
+    ],
+    "hints": ["Two repeating digits go over 99."],
+    "solution": {"explanation_md": "0.3636... = 36/99. Dividing the top and bottom by 9 gives 4/11. The option 36/100 is the value of the terminating decimal 0.36, not the recurring one. The option 1/3 equals 0.333... The option 9/25 equals 0.36 exactly."},
+    "tags": ["recurring-decimals", "fractions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "quant-fractions-decimals",
+    "question_type": "short_answer",
+    "title": "Add Mixed Fractions and Decimals",
+    "body_md": "Find the value of 1/2 + 1/3 + 0.25 as a fraction in simplest form. Show your steps.",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Write 0.25 as 1/4, then use a common denominator of 12."],
+    "solution": {"explanation_md": "0.25 = 1/4. The common denominator of 2, 3 and 4 is 12. So 1/2 = 6/12, 1/3 = 4/12 and 1/4 = 3/12. Adding gives 6/12 + 4/12 + 3/12 = 13/12. This cannot be simplified because 13 is prime and does not divide 12. The answer is 13/12, or 1 1/12. A good answer converts the decimal first, finds a common denominator, adds only the numerators and checks whether the result can be simplified."},
+    "tags": ["fractions", "addition"]
+  }
+]

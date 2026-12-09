@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "sql-where-clause",
+    "question_type": "mcq",
+    "title": "Which rows does WHERE keep?",
+    "body_md": "In a SELECT query, the WHERE clause evaluates a condition for each row. Which rows are kept in the result?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Rows where the condition is true or unknown", "correct": false},
+      {"text": "Rows where the condition is true only", "correct": true},
+      {"text": "Rows where the condition is false", "correct": false},
+      {"text": "Rows where the condition is not NULL", "correct": false}
+    ],
+    "hints": ["Think about what happens to a row when the condition gives UNKNOWN because of NULL."],
+    "solution": {
+      "explanation_md": "WHERE keeps a row only when its condition evaluates to true. Rows where the condition is false are dropped, and so are rows where it is unknown, which happens when NULL is involved in a comparison. The option that says true or unknown is wrong because unknown rows are filtered out. The option about false rows is the opposite of the real behaviour. The last option confuses the condition result with the column value being NULL."
+    },
+    "tags": ["where", "filtering", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-where-clause",
+    "question_type": "mcq",
+    "title": "AND and OR precedence",
+    "body_md": "A table has these rows (name, city, age): (A, Pune, 18), (B, Mumbai, 25), (C, Mumbai, 19), (D, Delhi, 30).\n\nHow many rows does this condition return?\n\n`WHERE city = 'Pune' OR city = 'Mumbai' AND age > 20`",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1", "correct": false},
+      {"text": "3", "correct": false},
+      {"text": "2", "correct": true},
+      {"text": "4", "correct": false}
+    ],
+    "hints": ["AND is evaluated before OR.", "Rewrite the condition with brackets first."],
+    "solution": {
+      "explanation_md": "AND binds tighter than OR, so the condition means: city is Pune, OR (city is Mumbai AND age above 20). Row A is Pune, so it matches. Row B is Mumbai and 25, so it matches. Row C is Mumbai but 19, so it fails. Row D is Delhi, so it fails. That gives 2 rows. The answer 3 comes from wrongly reading it as (Pune OR Mumbai) AND age > 20 only partly, or from ignoring the age check. The answer 1 ignores that Pune matches regardless of age."
+    },
+    "tags": ["where", "precedence", "and-or"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-where-clause",
+    "question_type": "mcq",
+    "title": "Testing for missing values",
+    "body_md": "Which condition correctly finds employees whose `manager_id` is missing (NULL)?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "WHERE manager_id = NULL", "correct": false},
+      {"text": "WHERE manager_id = 0", "correct": false},
+      {"text": "WHERE manager_id == NULL", "correct": false},
+      {"text": "WHERE manager_id IS NULL", "correct": true}
+    ],
+    "hints": ["Comparing anything with NULL using = gives UNKNOWN."],
+    "solution": {
+      "explanation_md": "IS NULL is the correct test for missing values. A comparison such as `= NULL` evaluates to unknown, never true, so it returns no rows. Comparing with 0 finds a different thing, because 0 is a real value and not a missing one. The `==` operator is not valid standard SQL for comparison."
+    },
+    "tags": ["where", "null", "is-null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-where-clause",
+    "question_type": "short_answer",
+    "title": "Why not aggregates in WHERE",
+    "body_md": "Why can you not use an aggregate function such as COUNT(*) directly in a WHERE clause? Which clause should you use instead?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["Think about the order in which a query is processed."],
+    "solution": {
+      "explanation_md": "WHERE filters individual rows before any grouping happens. At that stage, groups and their aggregate values like COUNT or SUM do not exist yet, so the database cannot use them in the condition. To filter on an aggregate result, first form groups with GROUP BY and then apply HAVING, which runs after grouping. For example, to keep departments with more than 5 employees, write GROUP BY dept HAVING COUNT(*) > 5. A good habit is to use WHERE for row-level conditions and HAVING only for group-level conditions."
+    },
+    "tags": ["where", "having", "aggregate"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-lead-lag",
+    "question_type": "mcq",
+    "title": "Direction of LAG",
+    "body_md": "Which statement about LAG and LEAD is correct?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "LAG reads a following row and LEAD reads a previous row", "correct": false},
+      {"text": "Both functions read only the current row", "correct": false},
+      {"text": "LAG reads a previous row and LEAD reads a following row", "correct": true},
+      {"text": "Both functions read the first row of the table", "correct": false}
+    ],
+    "hints": ["Think of lagging behind versus leading ahead."],
+    "solution": {
+      "explanation_md": "LAG looks backward and returns a value from an earlier row in the ordered window. LEAD looks forward and returns a value from a later row. The first option swaps the two. The second is wrong because both are meant to access other rows. The last is wrong because they use an offset relative to the current row, not the first row of the table."
+    },
+    "tags": ["lag", "lead", "window-functions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-lead-lag",
+    "question_type": "mcq",
+    "title": "LAG output on sample data",
+    "body_md": "Monthly sales ordered by month are 100, 120 and 90.\n\nA query uses `sales - LAG(sales) OVER (ORDER BY month)` as the change column. What are the three values of the change column, in order?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "NULL, 20, -30", "correct": true},
+      {"text": "0, 20, -30", "correct": false},
+      {"text": "20, -30, NULL", "correct": false},
+      {"text": "NULL, -20, 30", "correct": false}
+    ],
+    "hints": ["The first row has no previous row.", "Subtract the previous month from the current month."],
+    "solution": {
+      "explanation_md": "For the first month there is no earlier row, so LAG returns NULL and the subtraction gives NULL. For the second month, 120 - 100 = 20. For the third month, 90 - 120 = -30. So the result is NULL, 20, -30. The option starting with 0 assumes LAG gives 0 by default, but the default is NULL unless you supply one. The option ending in NULL describes LEAD-style behaviour. The option with -20 and 30 subtracts in the wrong direction."
+    },
+    "tags": ["lag", "window-functions", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-lead-lag",
+    "question_type": "mcq",
+    "title": "Restarting LAG per customer",
+    "body_md": "A table stores several orders per customer. You want LAG to compare each order only with the same customer's previous order. What must you add inside OVER?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "GROUP BY customer_id", "correct": false},
+      {"text": "PARTITION BY customer_id", "correct": true},
+      {"text": "HAVING customer_id", "correct": false},
+      {"text": "DISTINCT customer_id", "correct": false}
+    ],
+    "hints": ["Which part of OVER splits rows into independent groups?"],
+    "solution": {
+      "explanation_md": "PARTITION BY customer_id splits the rows into one partition per customer, and LAG then works inside each partition, restarting at the first order of every customer. You still need ORDER BY inside OVER to define what previous means. GROUP BY would collapse rows and is not written inside OVER. HAVING filters groups and does not belong in a window definition. DISTINCT removes duplicate rows and does not create partitions."
+    },
+    "tags": ["lag", "partition-by", "window-functions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-lead-lag",
+    "question_type": "short_answer",
+    "title": "Handling the first row in LAG",
+    "body_md": "What does LAG return for the first row of a partition, and how can you change that result?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "hints": ["LAG accepts up to three arguments."],
+    "solution": {
+      "explanation_md": "For the first row of a partition there is no earlier row, so LAG returns NULL by default. You can change this by giving a third argument, which is the default value. For example, LAG(sales, 1, 0) returns 0 when no previous row exists. You can also wrap the call in COALESCE to replace NULL. Choose the replacement carefully. Using 0 for a missing previous month can make a growth calculation look misleading, so sometimes leaving NULL is the more honest choice."
+    },
+    "tags": ["lag", "null", "default"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-top-n-per-group",
+    "question_type": "mcq",
+    "title": "Why LIMIT is not enough",
+    "body_md": "You want the 2 highest-paid employees in each department. Why does a plain `ORDER BY salary DESC LIMIT 2` not solve this?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "LIMIT only works on numeric columns", "correct": false},
+      {"text": "LIMIT cannot be combined with ORDER BY", "correct": false},
+      {"text": "LIMIT restricts the whole result, not each department", "correct": true},
+      {"text": "LIMIT always returns the lowest values", "correct": false}
+    ],
+    "hints": ["Does LIMIT know anything about departments?"],
+    "solution": {
+      "explanation_md": "LIMIT cuts the final result to a fixed number of rows overall, so you would get just 2 rows for the entire table. It has no idea about groups. The other options are incorrect: LIMIT works with ORDER BY and is not tied to numeric columns, and it returns whichever rows come first in the given order, not the lowest values. To get the top rows per group, use a ranking window function with PARTITION BY."
+    },
+    "tags": ["top-n", "limit", "window-functions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-top-n-per-group",
+    "question_type": "mcq",
+    "title": "Handling ties with ranking functions",
+    "body_md": "Salaries in one department are 90, 80, 80 and 70. You rank them by salary descending. Which function gives the ranks 1, 2, 2, 4?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "ROW_NUMBER", "correct": false},
+      {"text": "DENSE_RANK", "correct": false},
+      {"text": "NTILE", "correct": false},
+      {"text": "RANK", "correct": true}
+    ],
+    "hints": ["One function gives ties the same number and then skips ahead."],
+    "solution": {
+      "explanation_md": "RANK gives tied rows the same rank and then skips the following numbers, so two rows tied at 2 are followed by 4. ROW_NUMBER would give 1, 2, 3, 4 because it numbers every row uniquely. DENSE_RANK gives ties the same rank without skipping, so the result would be 1, 2, 2, 3. NTILE splits rows into a number of buckets and does not produce this kind of ranking."
+    },
+    "tags": ["rank", "ties", "window-functions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-top-n-per-group",
+    "question_type": "mcq",
+    "title": "Filtering on a window function",
+    "body_md": "You compute `ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) AS rn` and want only rows where rn is 3 or less. What is the correct approach?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Put rn <= 3 in the WHERE clause of the same SELECT", "correct": false},
+      {"text": "Put rn <= 3 in a HAVING clause with no GROUP BY", "correct": false},
+      {"text": "Add LIMIT 3 at the end of the query", "correct": false},
+      {"text": "Wrap the query in a subquery or CTE and filter rn in the outer query", "correct": true}
+    ],
+    "hints": ["Window functions are evaluated after WHERE has already run."],
+    "solution": {
+      "explanation_md": "Window functions are calculated after WHERE, so the alias rn does not exist yet when WHERE runs. You must compute the rank in an inner query or a CTE and filter it in the outer query. HAVING is meant for aggregated groups and does not fix this. LIMIT 3 would again cut the whole result to 3 rows instead of 3 rows per department."
+    },
+    "tags": ["top-n", "row-number", "cte"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-top-n-per-group",
+    "question_type": "short_answer",
+    "title": "Choosing a ranking function",
+    "body_md": "You need the top 3 salaries in each department, and if several employees tie at the third-highest salary you want all of them included. Which ranking function would you choose and why?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Consider which functions give tied rows the same number."],
+    "solution": {
+      "explanation_md": "Use RANK or DENSE_RANK, not ROW_NUMBER. ROW_NUMBER gives every row a unique number, so tied employees at the boundary would be split arbitrarily and some would be left out. RANK and DENSE_RANK give tied rows the same number, so filtering with rank <= 3 keeps all tied rows. DENSE_RANK is often preferred when you want the top 3 distinct salary values, because it does not skip numbers after ties. RANK may return fewer distinct salary levels because of skipped numbers. In all cases, use PARTITION BY dept and filter in an outer query."
+    },
+    "tags": ["top-n", "rank", "ties"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-exists-not-exists",
+    "question_type": "mcq",
+    "title": "What EXISTS returns",
+    "body_md": "What does the EXISTS operator return?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "True if the subquery returns at least one row", "correct": true},
+      {"text": "The first row of the subquery", "correct": false},
+      {"text": "The number of rows the subquery returns", "correct": false},
+      {"text": "True only if the subquery returns exactly one row", "correct": false}
+    ],
+    "hints": ["EXISTS only tests for presence, not for counts or values."],
+    "solution": {
+      "explanation_md": "EXISTS is a test that is true when the subquery produces one or more rows and false when it produces none. It does not return the row itself, so the second option is wrong. It does not return a count, so the third option is wrong. It is not limited to exactly one row, so the last option is wrong. Because it only needs to know that a row exists, the database can stop as soon as it finds the first match."
+    },
+    "tags": ["exists", "subquery"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-exists-not-exists",
+    "question_type": "mcq",
+    "title": "Customers without orders",
+    "body_md": "Which query correctly lists customers who have never placed an order?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "SELECT c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)", "correct": false},
+      {"text": "SELECT c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)", "correct": true},
+      {"text": "SELECT c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o)", "correct": false},
+      {"text": "SELECT c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id <> c.id)", "correct": false}
+    ],
+    "hints": ["The subquery must be linked to the current customer row."],
+    "solution": {
+      "explanation_md": "The second query uses NOT EXISTS with a correlated condition, so a customer is kept only when no order links to them. The first query returns customers who do have orders. The third query has no link to the outer row, so it returns either all customers or none depending on whether the orders table is empty. The last query checks for orders belonging to other customers, which is not what the question asks."
+    },
+    "tags": ["not-exists", "correlated-subquery"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-exists-not-exists",
+    "question_type": "mcq",
+    "title": "NOT IN versus NOT EXISTS with NULL",
+    "body_md": "A subquery column used in `NOT IN (subquery)` contains a NULL among its values. What is the most likely result of the NOT IN condition?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "It ignores the NULL and works normally", "correct": false},
+      {"text": "It returns every row of the outer table", "correct": false},
+      {"text": "It raises a syntax error", "correct": false},
+      {"text": "It returns no rows for the values not found, because the comparison becomes unknown", "correct": true}
+    ],
+    "hints": ["Comparing any value with NULL gives unknown, not true."],
+    "solution": {
+      "explanation_md": "With NOT IN, a value is compared against every item in the list. When one item is NULL, the comparison for that item is unknown, so the overall condition can never become true for values that are not in the list. The usual result is that no rows are returned. It does not ignore the NULL, it does not return every row, and it is valid syntax so there is no error. NOT EXISTS avoids this trap, which is why it is often the safer choice."
+    },
+    "tags": ["not-in", "not-exists", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-exists-not-exists",
+    "question_type": "short_answer",
+    "title": "Why SELECT 1 inside EXISTS",
+    "body_md": "In many queries you see `EXISTS (SELECT 1 FROM ...)`. Why does the value in the SELECT list not matter, and when might EXISTS be better than a join?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["EXISTS only checks whether any row comes back."],
+    "solution": {
+      "explanation_md": "EXISTS only checks whether the subquery returns at least one row. The actual column values are never used, so writing SELECT 1, SELECT * or a column name gives the same result. People write SELECT 1 to show that the values are irrelevant. EXISTS can be better than a join when you only need to know if related rows exist. A join may repeat the outer row once for every match and create duplicates, while EXISTS returns each outer row at most once. It can also stop searching after the first match."
+    },
+    "tags": ["exists", "join", "subquery"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-isolation-levels",
+    "question_type": "mcq",
+    "title": "Strongest isolation level",
+    "body_md": "Which isolation level, among the four standard levels, gives the strongest protection against anomalies?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "READ UNCOMMITTED", "correct": false},
+      {"text": "READ COMMITTED", "correct": false},
+      {"text": "SERIALIZABLE", "correct": true},
+      {"text": "REPEATABLE READ", "correct": false}
+    ],
+    "hints": ["Think of the level where transactions behave as if run one after another."],
+    "solution": {
+      "explanation_md": "SERIALIZABLE is the strongest standard level. It makes concurrent transactions behave as if they ran one at a time, preventing dirty reads, non-repeatable reads and phantom reads. READ UNCOMMITTED is the weakest and allows all three. READ COMMITTED prevents only dirty reads. REPEATABLE READ prevents dirty reads and non-repeatable reads but allows phantoms in the standard definition."
+    },
+    "tags": ["isolation", "serializable", "acid"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-isolation-levels",
+    "question_type": "mcq",
+    "title": "Identifying a non-repeatable read",
+    "body_md": "Transaction A reads a row and sees a balance of 100. Transaction B updates that row to 150 and commits. Transaction A reads the same row again and now sees 150. Which anomaly is this?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Dirty read", "correct": false},
+      {"text": "Phantom read", "correct": false},
+      {"text": "Lost update", "correct": false},
+      {"text": "Non-repeatable read", "correct": true}
+    ],
+    "hints": ["The same row gives a different value on a second read, and the other change was committed."],
+    "solution": {
+      "explanation_md": "This is a non-repeatable read: the same row is read twice in one transaction and returns different values because another transaction committed a change in between. A dirty read would require reading a value that was not yet committed. A phantom read is about a query returning a different set of rows, such as new rows appearing, not a changed value in the same row. A lost update is a different problem where two writes overwrite each other."
+    },
+    "tags": ["isolation", "anomalies", "non-repeatable-read"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-isolation-levels",
+    "question_type": "mcq",
+    "title": "Level that stops dirty reads only",
+    "body_md": "According to the standard definitions, which isolation level prevents dirty reads but still allows non-repeatable reads and phantom reads?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "SERIALIZABLE", "correct": false},
+      {"text": "READ COMMITTED", "correct": true},
+      {"text": "READ UNCOMMITTED", "correct": false},
+      {"text": "REPEATABLE READ", "correct": false}
+    ],
+    "hints": ["It is the level just above the weakest one."],
+    "solution": {
+      "explanation_md": "READ COMMITTED only allows a transaction to read committed data, so dirty reads are prevented. Because other transactions can commit changes between two reads, non-repeatable reads and phantoms can still occur. READ UNCOMMITTED allows dirty reads too. REPEATABLE READ also stops non-repeatable reads. SERIALIZABLE stops all three anomalies. Real databases can behave slightly differently from the standard table, so check your system's documentation."
+    },
+    "tags": ["isolation", "read-committed", "dirty-read"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-isolation-levels",
+    "question_type": "short_answer",
+    "title": "Trade-off of higher isolation",
+    "body_md": "Why do most systems not simply use SERIALIZABLE for every transaction? Explain the trade-off in your own words.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about what the database must do to keep transactions from interfering."],
+    "solution": {
+      "explanation_md": "Higher isolation gives stronger correctness but costs performance. To make transactions behave as if they ran one after another, the database uses more locking or detects conflicts and cancels some transactions. This means transactions may wait longer, or may fail and need to be retried, so overall throughput can drop in a busy system. Lower levels such as READ COMMITTED allow more concurrency and are enough for many applications. The right choice depends on how harmful an anomaly would be, for example in banking, against how much speed the application needs."
+    },
+    "tags": ["isolation", "concurrency", "trade-off"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-in-between-like",
+    "question_type": "mcq",
+    "title": "BETWEEN is inclusive",
+    "body_md": "A column `price` holds the values 5, 10, 15, 20 and 25. How many rows does `WHERE price BETWEEN 10 AND 20` return?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "3", "correct": true},
+      {"text": "1", "correct": false},
+      {"text": "2", "correct": false},
+      {"text": "5", "correct": false}
+    ],
+    "hints": ["BETWEEN includes both end values."],
+    "solution": {
+      "explanation_md": "BETWEEN 10 AND 20 is the same as price >= 10 AND price <= 20, so both ends are included. The matching values are 10, 15 and 20, which makes 3 rows. The answer 1 or 2 would result from excluding one or both end values. The answer 5 would ignore the range completely."
+    },
+    "tags": ["between", "range", "filtering"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-in-between-like",
+    "question_type": "mcq",
+    "title": "LIKE wildcard meaning",
+    "body_md": "Which names does the pattern `name LIKE '_a%'` match?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Names whose second letter is a", "correct": true},
+      {"text": "Names that start with a", "correct": false},
+      {"text": "Names that end with a", "correct": false},
+      {"text": "Names that contain exactly two letters", "correct": false}
+    ],
+    "hints": ["The underscore matches exactly one character, and the percent sign matches any number of characters."],
+    "solution": {
+      "explanation_md": "The underscore matches exactly one character, so the first character can be anything. The next character must be a. The percent sign then allows any number of further characters, including none. So the pattern matches names such as Maya or Sam, where the second letter is a. Names that start with a would need the pattern 'a%'. Names ending with a would need '%a'. Names with exactly two letters would need a pattern like '__'."
+    },
+    "tags": ["like", "wildcards", "pattern-matching"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-in-between-like",
+    "question_type": "mcq",
+    "title": "NOT IN with a NULL in the list",
+    "body_md": "A query is written as `WHERE city NOT IN ('Pune', NULL)`. What is the most likely result?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "All rows whose city is not Pune are returned", "correct": false},
+      {"text": "Only rows where city is NULL are returned", "correct": false},
+      {"text": "No rows are returned", "correct": true},
+      {"text": "The query fails with an error", "correct": false}
+    ],
+    "hints": ["Comparing a value with NULL gives unknown."],
+    "solution": {
+      "explanation_md": "NOT IN checks that the value differs from every item in the list. Comparing city with NULL gives unknown, so for any city that is not Pune the overall condition becomes unknown and is not true. Rows with city = Pune fail the condition, and other rows are filtered out because of the unknown result. So no rows are returned. The first option expects NULL to be ignored, which does not happen. The second is wrong because even NULL cities do not make the condition true. The query is valid, so there is no error."
+    },
+    "tags": ["in", "null", "filtering"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-in-between-like",
+    "question_type": "short_answer",
+    "title": "BETWEEN with date and time values",
+    "body_md": "A column `created_at` stores date and time values. Why can `WHERE created_at BETWEEN '2025-01-01' AND '2025-01-31'` miss some rows from January 31, and how would you fix it?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["What time of day does a plain date such as 2025-01-31 usually mean?"],
+    "solution": {
+      "explanation_md": "When a date is compared with a date-time column, the plain date is usually treated as midnight at the start of that day. So '2025-01-31' means 2025-01-31 00:00:00, and any row created later on January 31, such as at 10:30, is greater than the end value and is excluded. A safer pattern is to use a half-open range: created_at >= '2025-01-01' AND created_at < '2025-02-01'. This covers every moment of January without needing to guess the last time value. Exact behaviour can vary by database, so test it."
+    },
+    "tags": ["between", "dates", "range"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-conditional-functions",
+    "question_type": "mcq",
+    "title": "What COALESCE returns",
+    "body_md": "What does `COALESCE(NULL, NULL, 7, 9)` return?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "NULL", "correct": false},
+      {"text": "9", "correct": false},
+      {"text": "16", "correct": false},
+      {"text": "7", "correct": true}
+    ],
+    "hints": ["COALESCE scans from left to right."],
+    "solution": {
+      "explanation_md": "COALESCE returns the first argument that is not NULL, scanning from left to right. The first two are NULL, and the third is 7, so the result is 7. The value 9 is never used because evaluation stops at the first non-NULL value. It does not add values, so 16 is wrong. It would return NULL only if every argument were NULL."
+    },
+    "tags": ["coalesce", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-conditional-functions",
+    "question_type": "mcq",
+    "title": "Avoiding division by zero",
+    "body_md": "Which expression avoids a division-by-zero error when `count_items` can be 0?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "total / COALESCE(count_items, 1)", "correct": false},
+      {"text": "total / NULLIF(count_items, 0)", "correct": true},
+      {"text": "total / IFNULL(count_items, 0)", "correct": false},
+      {"text": "total / (count_items = 0)", "correct": false}
+    ],
+    "hints": ["You want 0 to become NULL before dividing."],
+    "solution": {
+      "explanation_md": "NULLIF(count_items, 0) returns NULL when count_items equals 0, and dividing by NULL gives NULL instead of an error. COALESCE(count_items, 1) only replaces NULL values, so a real 0 would still cause an error. IFNULL(count_items, 0) also replaces NULL with 0, which makes the problem worse. The last option divides by a comparison result, which is not a valid or sensible way to avoid the error."
+    },
+    "tags": ["nullif", "division", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-conditional-functions",
+    "question_type": "mcq",
+    "title": "Portable null replacement",
+    "body_md": "You must write one query that works across several different database systems and needs to replace NULL with a default. Which function is the most portable choice?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "IFNULL", "correct": false},
+      {"text": "ISNULL", "correct": false},
+      {"text": "COALESCE", "correct": true},
+      {"text": "NULLIF", "correct": false}
+    ],
+    "hints": ["One of these is part of standard SQL and accepts many arguments."],
+    "solution": {
+      "explanation_md": "COALESCE is part of standard SQL and is supported widely, so it is the most portable way to replace NULL. IFNULL and ISNULL are specific to certain systems, and ISNULL even behaves differently in different products. NULLIF does the opposite job: it creates NULL when two values are equal, rather than replacing NULL."
+    },
+    "tags": ["coalesce", "portability", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-conditional-functions",
+    "question_type": "short_answer",
+    "title": "NULLIF versus IFNULL",
+    "body_md": "Explain the difference between NULLIF and IFNULL, and give one example of when you would use each.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["One function creates NULL, and the other removes it."],
+    "solution": {
+      "explanation_md": "NULLIF(a, b) returns NULL when a equals b, and returns a otherwise. It creates NULL. A common use is NULLIF(count_items, 0) to avoid division by zero. IFNULL(a, b), available in MySQL and some other systems, returns b when a is NULL, and returns a otherwise. It removes NULL by replacing it. A common use is IFNULL(discount, 0) to show 0 when no discount is stored. For portable code, COALESCE can replace IFNULL, since it works the same way for two arguments and accepts more."
+    },
+    "tags": ["nullif", "ifnull", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-data-types",
+    "question_type": "mcq",
+    "title": "Best type for money",
+    "body_md": "Which data type is generally the best choice for storing currency amounts such as 249.75?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "FLOAT", "correct": false},
+      {"text": "VARCHAR", "correct": false},
+      {"text": "DECIMAL", "correct": true},
+      {"text": "BLOB", "correct": false}
+    ],
+    "hints": ["You want exact values, not approximate ones."],
+    "solution": {
+      "explanation_md": "DECIMAL (also called NUMERIC) stores exact numbers with a fixed number of digits after the decimal point, which is what money needs. FLOAT stores approximate values and can produce tiny rounding errors. VARCHAR stores text, so you lose proper numeric calculations and sorting. BLOB stores raw binary data and is not meant for numbers."
+    },
+    "tags": ["data-types", "decimal", "money"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-data-types",
+    "question_type": "mcq",
+    "title": "CHAR versus VARCHAR",
+    "body_md": "Which statement about CHAR(n) and VARCHAR(n) is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "CHAR(n) is variable length and VARCHAR(n) is fixed length", "correct": false},
+      {"text": "Both types can only store digits", "correct": false},
+      {"text": "VARCHAR(n) stores binary data and CHAR(n) stores text", "correct": false},
+      {"text": "CHAR(n) is fixed length and VARCHAR(n) is variable length up to n characters", "correct": true}
+    ],
+    "hints": ["Think about a code that is always 2 letters versus a person's name."],
+    "solution": {
+      "explanation_md": "CHAR(n) is a fixed-length character type, so values are padded to n characters in many systems. VARCHAR(n) is variable length and stores only what is needed, up to n characters. The first option swaps them. Both types store text, not just digits, so the second option is wrong. Binary data uses types like BLOB or VARBINARY, so the third option is wrong. CHAR suits values of constant length, such as two-letter country codes."
+    },
+    "tags": ["data-types", "char", "varchar"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-data-types",
+    "question_type": "mcq",
+    "title": "Storing phone numbers",
+    "body_md": "A column must store Indian mobile numbers, some entered with a leading zero or a country code with a plus sign. Which type is the most suitable?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "INT", "correct": false},
+      {"text": "FLOAT", "correct": false},
+      {"text": "DATE", "correct": false},
+      {"text": "VARCHAR", "correct": true}
+    ],
+    "hints": ["Will you ever add or average phone numbers?"],
+    "solution": {
+      "explanation_md": "VARCHAR is the best choice because phone numbers are identifiers, not quantities. Number types would drop a leading zero and cannot hold a plus sign. You also never do arithmetic on a phone number. FLOAT adds the risk of rounding. DATE is for calendar dates and is clearly wrong here. Using a text type keeps the value exactly as entered, and you can add a length limit or a format check separately."
+    },
+    "tags": ["data-types", "varchar", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-data-types",
+    "question_type": "short_answer",
+    "title": "Why not store dates as text",
+    "body_md": "A developer stores order dates as plain text like '12/03/2025'. Give two problems this can cause and say what type should be used instead.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about sorting and about what 12/03/2025 means in different countries."],
+    "solution": {
+      "explanation_md": "Text dates cause several problems. Sorting by text follows character order, not calendar order, so '12/03/2025' may sort before '2/01/2025' in the wrong way. The format is also ambiguous: 12/03/2025 could mean 12 March or December 3 depending on the region. Date calculations such as finding the difference between two dates, or extracting the month, become harder and error-prone. Invalid values like '45/99/2025' can also be stored. Use a proper DATE type, or a date-time type when a time is needed, so the database validates values and supports date functions."
+    },
+    "tags": ["data-types", "date", "design"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-normalization-1nf-2nf-3nf",
+    "question_type": "mcq",
+    "title": "Breaking first normal form",
+    "body_md": "A `students` table has a column `phones` that stores values like '98200, 98211' in a single cell. Which normal form does this violate?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "First normal form (1NF)", "correct": true},
+      {"text": "Second normal form (2NF)", "correct": false},
+      {"text": "Third normal form (3NF)", "correct": false},
+      {"text": "It violates none of them", "correct": false}
+    ],
+    "hints": ["Which form asks for a single value in each cell?"],
+    "solution": {
+      "explanation_md": "First normal form requires each cell to hold a single value and no repeating groups. A cell holding two phone numbers breaks that rule. 2NF and 3NF are about dependencies between columns and assume 1NF is already satisfied, so they are not the issue here. A typical fix is to move phones to a separate table with one phone number per row, linked to the student by a key."
+    },
+    "tags": ["normalization", "1nf"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-normalization-1nf-2nf-3nf",
+    "question_type": "mcq",
+    "title": "Spotting a partial dependency",
+    "body_md": "A table `order_items(order_id, product_id, product_name, quantity)` has the primary key (order_id, product_id). The column `product_name` depends only on `product_id`. Which normal form is broken?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1NF", "correct": false},
+      {"text": "2NF", "correct": true},
+      {"text": "3NF", "correct": false},
+      {"text": "Only 1NF and 3NF", "correct": false}
+    ],
+    "hints": ["The key has two columns, and a non-key column depends on only one of them."],
+    "solution": {
+      "explanation_md": "This is a partial dependency: product_name depends on only part of the composite key, product_id. That breaks 2NF. The table can still satisfy 1NF because every cell holds one value. 3NF is about dependencies between non-key columns, which is not the issue here. The fix is to move product_name into a separate products table keyed by product_id, and keep only order_id, product_id and quantity in order_items."
+    },
+    "tags": ["normalization", "2nf", "partial-dependency"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-normalization-1nf-2nf-3nf",
+    "question_type": "mcq",
+    "title": "Spotting a transitive dependency",
+    "body_md": "A table `employees(emp_id, name, dept_id, dept_name)` has primary key emp_id. The column `dept_name` depends on `dept_id`. Which normal form does this design violate?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "1NF", "correct": false},
+      {"text": "2NF", "correct": false},
+      {"text": "Boyce-Codd normal form is the only one violated, not 3NF", "correct": false},
+      {"text": "3NF", "correct": true}
+    ],
+    "hints": ["The key is a single column, so partial dependency is not possible. Look at dependencies between non-key columns."],
+    "solution": {
+      "explanation_md": "Here emp_id determines dept_id, and dept_id determines dept_name. So dept_name depends on the key only through another non-key column, which is a transitive dependency and breaks 3NF. 2NF is not broken because the key has just one column, so no partial dependency can exist. 1NF is fine because all cells hold single values. The fix is a separate departments table with dept_id and dept_name, leaving only dept_id in employees."
+    },
+    "tags": ["normalization", "3nf", "transitive-dependency"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-normalization-1nf-2nf-3nf",
+    "question_type": "short_answer",
+    "title": "Update anomaly explained",
+    "body_md": "What is an update anomaly, and how does normalization help prevent it? Use a short example.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Imagine the same fact repeated in many rows."],
+    "solution": {
+      "explanation_md": "An update anomaly happens when the same fact is stored in many rows, and a change is made in some rows but not all, leaving the data inconsistent. For example, if a customer's city is repeated in every order row and the customer moves, updating only some rows leaves two different cities for the same customer. Normalization stores each fact once. Moving the city into a customers table means one update is enough, and every order sees the new value through the customer key. This also reduces wasted storage and avoids related insert and delete problems."
+    },
+    "tags": ["normalization", "anomalies", "redundancy"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-having",
+    "question_type": "mcq",
+    "title": "When HAVING runs",
+    "body_md": "In the logical order of query processing, when is the HAVING clause applied?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Before the WHERE clause", "correct": false},
+      {"text": "After GROUP BY has formed the groups", "correct": true},
+      {"text": "Before FROM", "correct": false},
+      {"text": "Only after ORDER BY", "correct": false}
+    ],
+    "hints": ["HAVING filters groups, so the groups must already exist."],
+    "solution": {
+      "explanation_md": "HAVING filters groups, so it runs after GROUP BY has created them and after aggregates can be computed. WHERE runs earlier and filters individual rows, so HAVING cannot come before it. FROM comes first because the database must know which table to read. ORDER BY is applied near the end, after HAVING and SELECT."
+    },
+    "tags": ["having", "group-by", "query-order"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-having",
+    "question_type": "mcq",
+    "title": "Count groups with HAVING",
+    "body_md": "An `employees` table has 3 people in Sales, 2 in HR and 4 in IT. How many rows does this query return?\n\n`SELECT dept, COUNT(*) FROM employees GROUP BY dept HAVING COUNT(*) > 2;`",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "3", "correct": false},
+      {"text": "1", "correct": false},
+      {"text": "2", "correct": true},
+      {"text": "9", "correct": false}
+    ],
+    "hints": ["The query returns one row per group that passes the condition."],
+    "solution": {
+      "explanation_md": "After GROUP BY there are three groups with counts Sales = 3, HR = 2 and IT = 4. HAVING COUNT(*) > 2 keeps groups with a count above 2, which are Sales and IT. HR has exactly 2, so it is removed. The result has 2 rows. The answer 3 would ignore the filter. The answer 9 is the total number of employees, but the query returns one row per group, not one per employee."
+    },
+    "tags": ["having", "count", "group-by"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-having",
+    "question_type": "mcq",
+    "title": "Choosing WHERE or HAVING",
+    "body_md": "You want the average salary per department, but only counting employees where `active = 1`, and only showing departments whose average is above 50000. Which query is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "SELECT dept, AVG(salary) FROM employees HAVING active = 1 GROUP BY dept WHERE AVG(salary) > 50000", "correct": false},
+      {"text": "SELECT dept, AVG(salary) FROM employees WHERE AVG(salary) > 50000 GROUP BY dept HAVING active = 1", "correct": false},
+      {"text": "SELECT dept, AVG(salary) FROM employees WHERE active = 1 GROUP BY dept HAVING AVG(salary) > 50000", "correct": true},
+      {"text": "SELECT dept, AVG(salary) FROM employees GROUP BY dept WHERE active = 1 AND AVG(salary) > 50000", "correct": false}
+    ],
+    "hints": ["Row conditions go before grouping, and aggregate conditions go after it."],
+    "solution": {
+      "explanation_md": "The row-level condition active = 1 belongs in WHERE because it filters individual employees before grouping. The aggregate condition AVG(salary) > 50000 belongs in HAVING because it filters groups after aggregation. The correct query also keeps the clauses in valid order: WHERE, then GROUP BY, then HAVING. The other options either put an aggregate in WHERE, put a row condition in HAVING, or place the clauses in an invalid order."
+    },
+    "tags": ["having", "where", "aggregate"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-having",
+    "question_type": "short_answer",
+    "title": "WHERE versus HAVING",
+    "body_md": "Explain the difference between WHERE and HAVING. Why is it usually better to filter with WHERE when you can?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Compare what each clause filters and when it runs."],
+    "solution": {
+      "explanation_md": "WHERE filters individual rows before grouping, so it cannot use aggregate functions. HAVING filters groups after GROUP BY and aggregation, so it can use functions such as COUNT, SUM and AVG. For example, use WHERE to keep only active employees, and HAVING to keep departments whose average salary is above a limit. It is usually better to filter with WHERE when possible because it removes rows early. The database then has fewer rows to group and aggregate, which can make the query faster and easier to read."
+    },
+    "tags": ["having", "where", "interview"]
+  }
+]

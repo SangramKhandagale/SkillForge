@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "dsa-grid-graphs",
+    "question_type": "mcq",
+    "title": "Neighbours in a grid graph",
+    "body_md": "In the Number of Islands problem, cells are treated as graph nodes. Which cells are normally treated as the neighbours of cell (r, c)?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Only the cell to the right and the cell below", "correct": false},
+      {"text": "The cells above, below, left and right of it", "correct": true},
+      {"text": "Every cell in the same row", "correct": false},
+      {"text": "Every cell in the same column", "correct": false}
+    ],
+    "hints": ["Think about which cells touch the current cell by an edge."],
+    "solution": {
+      "explanation_md": "In the classic problem, land cells are connected through the four directions: up, down, left and right. Using only right and below would miss islands that connect upward or leftward. Whole rows or columns are not neighbours because those cells are not adjacent. Some variants also allow diagonals, but then the problem statement says so."
+    },
+    "tags": ["grid", "graph"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-grid-graphs",
+    "question_type": "mcq",
+    "title": "Why mark visited cells",
+    "body_md": "While running DFS on a grid to count islands, why must you mark each land cell as visited?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "To make the grid smaller in memory", "correct": false},
+      {"text": "To make sure DFS visits cells in sorted order", "correct": false},
+      {"text": "To avoid revisiting cells, which would cause repeated counting or endless recursion", "correct": true},
+      {"text": "To convert water cells into land cells", "correct": false}
+    ],
+    "hints": ["Two neighbouring land cells point back to each other."],
+    "solution": {
+      "explanation_md": "Neighbouring land cells can reach each other, so without a visited mark the search would bounce between them forever or count the same island more than once. Marking does not shrink the grid, does not order the visits, and has nothing to do with changing water into land."
+    },
+    "tags": ["dfs", "visited"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-grid-graphs",
+    "question_type": "mcq",
+    "title": "Time complexity of island counting",
+    "body_md": "A grid has R rows and C columns. Using DFS with visited marking, what is the time complexity of counting islands?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(R x C)", "correct": true},
+      {"text": "O(R + C)", "correct": false},
+      {"text": "O((R x C) squared)", "correct": false},
+      {"text": "O(log(R x C))", "correct": false}
+    ],
+    "hints": ["How many times can each cell be processed?"],
+    "solution": {
+      "explanation_md": "The outer scan looks at every cell once, and the DFS processes each land cell only once because it is marked as visited. So the total work is proportional to the number of cells, O(R x C). O(R + C) is too small because every cell must be examined. The squared option would apply only if cells were revisited many times."
+    },
+    "tags": ["complexity", "dfs"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-grid-graphs",
+    "question_type": "short_answer",
+    "title": "BFS or DFS for spreading problems",
+    "body_md": "In a problem where something spreads minute by minute across a grid (for example, rot spreading to neighbouring oranges), why is BFS usually preferred over DFS?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about what BFS gives you level by level."],
+    "solution": {
+      "explanation_md": "BFS explores cells in layers. All cells at distance 1 from the starting points are processed first, then distance 2, and so on. This matches how spreading works in time, where each minute the effect reaches the next layer. By counting the layers, we get the number of minutes directly. When many sources start together, we can put them all in the queue at the start. DFS goes deep along one path first, so it does not follow time order and does not give the shortest time to reach each cell without extra work."
+    },
+    "tags": ["bfs", "grid"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-cycle-detection",
+    "question_type": "mcq",
+    "title": "Speeds in Floyd's method",
+    "body_md": "In Floyd's cycle detection method, how do the two pointers move in each step?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Slow moves two steps and fast moves one step", "correct": false},
+      {"text": "Both move one step", "correct": false},
+      {"text": "Slow moves one step and fast moves three steps", "correct": false},
+      {"text": "Slow moves one step and fast moves two steps", "correct": true}
+    ],
+    "hints": ["The method is also called the tortoise and hare."],
+    "solution": {
+      "explanation_md": "The slow pointer (tortoise) moves one node per step and the fast pointer (hare) moves two. If both moved at the same speed, they would never meet inside a cycle unless they started together. Swapping the speeds just renames the pointers. The standard method uses one and two."
+    },
+    "tags": ["floyd", "linked-list"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-cycle-detection",
+    "question_type": "mcq",
+    "title": "Space used by Floyd's method",
+    "body_md": "Compared with storing visited nodes in a hash set, what is the main advantage of Floyd's method?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It uses O(1) extra space", "correct": true},
+      {"text": "It runs in O(log n) time", "correct": false},
+      {"text": "It works even on arrays with no pointers", "correct": false},
+      {"text": "It can remove the cycle without any extra step", "correct": false}
+    ],
+    "hints": ["Think about how many pointers you store."],
+    "solution": {
+      "explanation_md": "Floyd's method keeps only two pointers, so the extra space is O(1). A hash set needs O(n) space. Both approaches take O(n) time, so O(log n) is wrong. The method is for linked structures, not plain arrays. Detecting a cycle does not remove it, so extra work is needed to break it."
+    },
+    "tags": ["space", "floyd"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-cycle-detection",
+    "question_type": "mcq",
+    "title": "Loop condition for the fast pointer",
+    "body_md": "Which loop condition safely moves the fast pointer two steps in a singly linked list when checking for a cycle?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "while slow:", "correct": false},
+      {"text": "while fast.next:", "correct": false},
+      {"text": "while fast and fast.next:", "correct": true},
+      {"text": "while fast.next.next:", "correct": false}
+    ],
+    "hints": ["Two steps means you touch fast.next and then the node after it."],
+    "solution": {
+      "explanation_md": "Before moving fast by two steps, we need fast itself to exist and fast.next to exist. The condition `fast and fast.next` covers both. Checking only fast.next fails on an empty list because fast is None. Checking fast.next.next can crash when fast.next is None. Checking only slow does not protect the fast pointer."
+    },
+    "tags": ["pointers", "edge-cases"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-cycle-detection",
+    "question_type": "short_answer",
+    "title": "Finding the cycle start",
+    "body_md": "After the slow and fast pointers meet inside a cycle, how do you find the node where the cycle begins?",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Reset one pointer, then change the speed of the other."],
+    "solution": {
+      "explanation_md": "Keep one pointer at the meeting point. Move the other pointer back to the head of the list. Now move both pointers one step at a time. The node where they meet again is the start of the cycle. This works because the distance from the head to the cycle start equals the distance from the meeting point to the cycle start, going around the loop. The extra space stays O(1) and the time stays O(n). If the first phase finds no meeting, there is no cycle and nothing more to do."
+    },
+    "tags": ["floyd", "cycle-start"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sliding-window",
+    "question_type": "mcq",
+    "title": "Update step in a fixed window",
+    "body_md": "In a fixed window of size k over an array, the window moves one step right. How do you update the window sum efficiently?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Add the new element and subtract the element that left the window", "correct": true},
+      {"text": "Recompute the sum of all k elements", "correct": false},
+      {"text": "Double the old sum", "correct": false},
+      {"text": "Subtract the new element and add the old one", "correct": false}
+    ],
+    "hints": ["Only two elements change when the window slides by one."],
+    "solution": {
+      "explanation_md": "When the window slides by one, one element enters on the right and one leaves on the left. Adding the new one and subtracting the old one updates the sum in O(1). Recomputing all k elements works but wastes time, giving O(n x k) overall. Doubling the sum makes no sense, and swapping the add and subtract gives a wrong value."
+    },
+    "tags": ["sliding-window", "fixed-window"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sliding-window",
+    "question_type": "mcq",
+    "title": "Window size formula",
+    "body_md": "In a variable sliding window with left index `l` and right index `r` (both inclusive), what is the current window length?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "r - l", "correct": false},
+      {"text": "r - l + 1", "correct": true},
+      {"text": "r + l", "correct": false},
+      {"text": "r - l - 1", "correct": false}
+    ],
+    "hints": ["If l = r, the window holds one element."],
+    "solution": {
+      "explanation_md": "With both ends included, the count is r - l + 1. Check with l = r: the window has one element, and the formula gives 1. The formula r - l gives 0 there, which is an off-by-one error. The other two options give wrong values even for simple cases."
+    },
+    "tags": ["variable-window", "off-by-one"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sliding-window",
+    "question_type": "mcq",
+    "title": "Time complexity of the window pattern",
+    "body_md": "A variable sliding window moves the right pointer from 0 to n - 1, and the left pointer only moves forward. What is the overall time complexity, assuming each pointer update costs O(1)?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n squared)", "correct": false},
+      {"text": "O(n log n)", "correct": false},
+      {"text": "O(1)", "correct": false},
+      {"text": "O(n)", "correct": true}
+    ],
+    "hints": ["Count how many times each pointer can move in total."],
+    "solution": {
+      "explanation_md": "Each pointer moves forward at most n times, so the total number of moves is at most 2n. That gives O(n). It looks like a nested loop, but the inner loop does not restart from zero, so it is not O(n squared). There is no sorting or halving, so O(n log n) does not apply, and O(1) is impossible because every element must be seen."
+    },
+    "tags": ["complexity", "two-pointers"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sliding-window",
+    "question_type": "short_answer",
+    "title": "When a window can fail",
+    "body_md": "Why can a variable sliding window that shrinks when the sum becomes too large fail for finding a subarray with a given sum if the array contains negative numbers?",
+    "difficulty": "hard",
+    "estimated_minutes": 4,
+    "hints": ["Think about what happens to the sum when you add or remove a negative number."],
+    "solution": {
+      "explanation_md": "The shrinking logic depends on the idea that adding elements raises the sum and removing elements lowers it. With negative numbers, this is not true. Adding a negative number can lower the sum, and removing one can raise it. So when the sum is too large, shrinking from the left does not reliably move it toward the target, and we may skip valid subarrays. For such arrays, a prefix sum with a hash map is a safer approach, because it does not rely on the sum moving in one direction."
+    },
+    "tags": ["negative-numbers", "limitations"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "prefix-sum",
+    "question_type": "mcq",
+    "title": "Range sum formula",
+    "body_md": "A prefix array is built with `prefix[0] = 0` and `prefix[i]` = sum of the first i elements. What is the sum of elements from index l to index r (inclusive) of the original array?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "prefix[r] - prefix[l]", "correct": false},
+      {"text": "prefix[r + 1] - prefix[l]", "correct": true},
+      {"text": "prefix[r] + prefix[l]", "correct": false},
+      {"text": "prefix[r + 1] - prefix[l + 1]", "correct": false}
+    ],
+    "hints": ["prefix[r + 1] includes element r. prefix[l] stops just before element l."],
+    "solution": {
+      "explanation_md": "prefix[r + 1] is the sum of elements 0 to r. prefix[l] is the sum of elements 0 to l - 1. Their difference is exactly elements l to r. Using prefix[r] would leave out element r. Adding the two values mixes totals instead of finding a range. Using prefix[l + 1] would leave out element l."
+    },
+    "tags": ["prefix-sum", "range-query"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "prefix-sum",
+    "question_type": "mcq",
+    "title": "Computing a range sum",
+    "body_md": "For nums = [2, 5, 1, 4, 3], the prefix array is [0, 2, 7, 8, 12, 15]. What is the sum of elements from index 1 to index 3?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "8", "correct": false},
+      {"text": "12", "correct": false},
+      {"text": "10", "correct": true},
+      {"text": "13", "correct": false}
+    ],
+    "hints": ["Use prefix[4] - prefix[1]."],
+    "solution": {
+      "explanation_md": "The elements at index 1 to 3 are 5, 1 and 4, and 5 + 1 + 4 = 10. Using the formula, prefix[4] - prefix[1] = 12 - 2 = 10. The value 8 is prefix[3], which would miss the element at index 3. The value 12 is prefix[4] alone, which wrongly includes index 0. The value 13 comes from adding the elements at index 1 to 4, which is the wrong range."
+    },
+    "tags": ["prefix-sum", "calculation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "prefix-sum",
+    "question_type": "mcq",
+    "title": "Hash map for subarray sum k",
+    "body_md": "When counting subarrays with sum k using a running sum and a hash map, which entry should be placed in the map before scanning begins?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The value k with count 1", "correct": false},
+      {"text": "The total sum of the array with count 1", "correct": false},
+      {"text": "The value 0 with count 1", "correct": true},
+      {"text": "Nothing, the map should start empty", "correct": false}
+    ],
+    "hints": ["Think about a subarray that starts at index 0."],
+    "solution": {
+      "explanation_md": "The empty prefix has sum 0, so we store 0 with count 1. This lets us count subarrays that start at index 0, where running sum minus k equals 0. Starting with an empty map would miss those subarrays. Storing k or the total sum has no logical meaning here, because the map holds earlier prefix sums, and the empty prefix is the first one."
+    },
+    "tags": ["hash-map", "subarray-sum"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "prefix-sum",
+    "question_type": "short_answer",
+    "title": "Cost of prefix sum approach",
+    "body_md": "You must answer 100,000 range sum queries on an array of 100,000 numbers. Explain how prefix sums help and compare the total cost with the simple loop method.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Compare the cost per query in both methods."],
+    "solution": {
+      "explanation_md": "With a prefix array, we spend O(n) time once to build it. After that, each query is one subtraction, which is O(1). For q queries, the total is O(n + q), which is about 200,000 operations here. With a simple loop, each query can scan up to n elements, so the total is O(n x q), which can reach about 10 billion operations. This is much slower. The trade-off is that the prefix array needs O(n) extra memory, and the array should not change often, because updates would require rebuilding parts of it."
+    },
+    "tags": ["complexity", "range-query"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-kadanes-algorithm",
+    "question_type": "mcq",
+    "title": "Core decision in Kadane's algorithm",
+    "body_md": "At each element x, what choice does Kadane's algorithm make for the best subarray sum that ends at x?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Take the larger of x and (previous best ending sum + x)", "correct": true},
+      {"text": "Always add x to the previous sum", "correct": false},
+      {"text": "Always restart at x", "correct": false},
+      {"text": "Take the smaller of x and the previous sum", "correct": false}
+    ],
+    "hints": ["Either extend the old subarray or begin a new one."],
+    "solution": {
+      "explanation_md": "The best sum ending at x is either x alone (a fresh start) or the previous best ending sum plus x (extending). We pick the larger. Always adding would carry a harmful negative sum forward. Always restarting would ignore useful earlier values. Taking the smaller value would give the worst result, not the best."
+    },
+    "tags": ["kadane", "dp"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-kadanes-algorithm",
+    "question_type": "mcq",
+    "title": "Maximum subarray result",
+    "body_md": "What is the maximum subarray sum for the array [3, -4, 5, -1, 2]?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "5", "correct": false},
+      {"text": "6", "correct": true},
+      {"text": "7", "correct": false},
+      {"text": "3", "correct": false}
+    ],
+    "hints": ["Track the best sum ending at each position."],
+    "solution": {
+      "explanation_md": "Step by step, the best sum ending at each index is: 3; max(-4, 3 - 4 = -1) = -1; max(5, -1 + 5 = 4) = 5; max(-1, 5 - 1 = 4) = 4; max(2, 4 + 2 = 6) = 6. The largest value seen is 6, from the subarray [5, -1, 2]. The value 5 comes from stopping too early. The value 7 would need to include 3 and -4 as well, which lowers the sum. The value 3 is just the first element."
+    },
+    "tags": ["kadane", "calculation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-kadanes-algorithm",
+    "question_type": "mcq",
+    "title": "All-negative arrays",
+    "body_md": "For the array [-8, -3, -6], what should the maximum subarray sum be (a subarray must have at least one element)?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "0", "correct": false},
+      {"text": "-17", "correct": false},
+      {"text": "-9", "correct": false},
+      {"text": "-3", "correct": true}
+    ],
+    "hints": ["Extending a negative sum only makes it smaller."],
+    "solution": {
+      "explanation_md": "Since all numbers are negative, adding more elements only lowers the sum, so the best subarray is the single largest element, which is -3. The answer 0 would need an empty subarray, which is not allowed here. The value -17 is the sum of the whole array, which is the worst choice. The value -9 is -3 + -6, which is lower than -3. This is why Kadane's best value should start from the first element, not from 0."
+    },
+    "tags": ["kadane", "edge-cases"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-kadanes-algorithm",
+    "question_type": "short_answer",
+    "title": "Maximum product subarray idea",
+    "body_md": "Why does the maximum product subarray problem need you to track both the maximum and the minimum product ending at each position?",
+    "difficulty": "hard",
+    "estimated_minutes": 4,
+    "hints": ["Think about multiplying by a negative number."],
+    "solution": {
+      "explanation_md": "When we multiply by a negative number, a very small (most negative) product becomes a very large positive product, and a large product becomes a small one. So the smallest product so far can turn into the largest one at the next negative element. If we tracked only the maximum, we would miss this case. At each step, we compute candidates using the current number, the old maximum times it, and the old minimum times it, then take the new maximum and minimum from them. A zero resets both values, since any product through it becomes zero."
+    },
+    "tags": ["product", "kadane"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-matrix",
+    "question_type": "mcq",
+    "title": "Rotating a square matrix",
+    "body_md": "Which two steps rotate a square matrix 90 degrees clockwise?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Reverse each row, then reverse each column", "correct": false},
+      {"text": "Transpose the matrix, then reverse each row", "correct": true},
+      {"text": "Transpose the matrix, then reverse each column", "correct": false},
+      {"text": "Sort each row, then transpose", "correct": false}
+    ],
+    "hints": ["Try it on a 2 x 2 matrix [[1, 2], [3, 4]]."],
+    "solution": {
+      "explanation_md": "For [[1, 2], [3, 4]], the transpose is [[1, 3], [2, 4]]. Reversing each row gives [[3, 1], [4, 2]], which is the clockwise rotation. Reversing each column after transposing gives an anticlockwise rotation instead. Reversing rows and then columns makes a 180 degree rotation. Sorting changes the values and is not a rotation."
+    },
+    "tags": ["matrix", "rotation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-matrix",
+    "question_type": "mcq",
+    "title": "Starting corner for sorted matrix search",
+    "body_md": "Each row and each column of a matrix is sorted in increasing order. To search for a target in O(rows + cols), where should you start?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Top-left corner", "correct": false},
+      {"text": "Bottom-right corner", "correct": false},
+      {"text": "The exact middle cell", "correct": false},
+      {"text": "Top-right corner", "correct": true}
+    ],
+    "hints": ["You need a corner where one direction gets bigger and the other gets smaller."],
+    "solution": {
+      "explanation_md": "At the top-right corner, moving left gives smaller values and moving down gives larger values. So if the current value is too big, move left. If it is too small, move down. Each step removes a row or a column. At the top-left corner, both directions only increase, so you cannot decide which way to go. The same problem happens at the bottom-right corner, where both directions only decrease. The middle cell does not give a clear single move."
+    },
+    "tags": ["matrix", "search"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-matrix",
+    "question_type": "mcq",
+    "title": "Spiral order of a 3 x 3 matrix",
+    "body_md": "A 3 x 3 matrix is [[1, 2, 3], [4, 5, 6], [7, 8, 9]]. What is its spiral order starting from the top-left and going clockwise?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "1, 2, 3, 6, 9, 8, 7, 4, 5", "correct": true},
+      {"text": "1, 2, 3, 4, 5, 6, 7, 8, 9", "correct": false},
+      {"text": "1, 4, 7, 8, 9, 6, 3, 2, 5", "correct": false},
+      {"text": "1, 2, 3, 6, 5, 4, 7, 8, 9", "correct": false}
+    ],
+    "hints": ["Go right, then down, then left, then up, then move inward."],
+    "solution": {
+      "explanation_md": "Go right along the top row: 1, 2, 3. Go down the right column: 6, 9. Go left along the bottom row: 8, 7. Go up the left column: 4. Then move inward to the centre: 5. This gives 1, 2, 3, 6, 9, 8, 7, 4, 5. The second option is a plain row-by-row read. The third option starts by going down, which is an anticlockwise spiral. The fourth option snakes across rows and is not a spiral."
+    },
+    "tags": ["matrix", "spiral"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-matrix",
+    "question_type": "short_answer",
+    "title": "Idea of a 2D prefix sum",
+    "body_md": "Explain in simple words how a 2D prefix sum lets you find the sum of any sub-rectangle quickly.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think of big rectangles that start at the top-left corner."],
+    "solution": {
+      "explanation_md": "First, build a table where each cell stores the sum of the rectangle from the top-left corner of the matrix to that cell. This takes O(rows x cols) time. To get the sum of any sub-rectangle, take the big rectangle that ends at its bottom-right corner. Subtract the part above the sub-rectangle and the part to its left. These two removed parts overlap in one corner area, so that area was subtracted twice and must be added back once. This needs only four lookups, so each query takes O(1) after the build."
+    },
+    "tags": ["2d-prefix-sum", "matrix"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-string-functions",
+    "question_type": "mcq",
+    "title": "Purpose of TRIM",
+    "body_md": "What does the TRIM function do to a text value in most SQL databases when called with just the text?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Converts all letters to lowercase", "correct": false},
+      {"text": "Removes leading and trailing spaces", "correct": true},
+      {"text": "Removes every space inside the text", "correct": false},
+      {"text": "Cuts the text to ten characters", "correct": false}
+    ],
+    "hints": ["Think about spaces at the two ends."],
+    "solution": {
+      "explanation_md": "TRIM removes spaces from the start and the end of a string. It does not touch spaces in the middle, so removing every space would need REPLACE. Changing case is done by LOWER or UPPER. TRIM does not shorten text to a fixed length."
+    },
+    "tags": ["trim", "string"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-string-functions",
+    "question_type": "mcq",
+    "title": "Output of SUBSTRING",
+    "body_md": "In a database where string positions start at 1, what does `SUBSTRING('database', 2, 3)` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "ata", "correct": true},
+      {"text": "dat", "correct": false},
+      {"text": "ata", "correct": false},
+      {"text": "tab", "correct": false}
+    ],
+    "hints": ["Start at the second letter and take three characters."],
+    "solution": {
+      "explanation_md": "The letters of 'database' are d(1) a(2) t(3) a(4) b(5) a(6) s(7) e(8). Starting at position 2 and taking 3 characters gives a, t, a, which is 'ata'. The value 'dat' would come from starting at position 1. The value 'tab' would come from starting at position 3."
+    },
+    "tags": ["substring", "string"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-string-functions",
+    "question_type": "mcq",
+    "title": "Result of REPLACE",
+    "body_md": "What does `REPLACE('2024-05-17', '-', '/')` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "2024/05-17", "correct": false},
+      {"text": "20240517", "correct": false},
+      {"text": "2024-05-17", "correct": false},
+      {"text": "2024/05/17", "correct": true}
+    ],
+    "hints": ["REPLACE changes every matching piece, not just the first."],
+    "solution": {
+      "explanation_md": "REPLACE swaps every occurrence of the old text with the new text. Both hyphens become slashes, so the result is 2024/05/17. Replacing only the first hyphen would give 2024/05-17, but REPLACE does not stop after one match. Removing the hyphens would need an empty string as the new text. Returning the original would mean nothing was replaced."
+    },
+    "tags": ["replace", "string"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-string-functions",
+    "question_type": "short_answer",
+    "title": "Functions in a WHERE clause",
+    "body_md": "A query uses `WHERE LOWER(email) = 'a@example.com'`. Explain why this helps with matching, and mention one possible drawback.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about uppercase and lowercase letters, and about indexes."],
+    "solution": {
+      "explanation_md": "Emails may be stored with mixed case, such as 'A@Example.com'. Applying LOWER to the column makes all values lowercase, so they can be compared with a lowercase text value in a consistent way. This avoids missing rows because of letter case. One drawback is performance. When a function is applied to a column inside WHERE, the database may not be able to use a normal index on that column, so it might scan many rows. Some databases support function-based indexes, or you can store the email in a standard case from the start. Also, some databases already compare text without case by default, depending on settings."
+    },
+    "tags": ["lower", "where"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-select-basics",
+    "question_type": "mcq",
+    "title": "What SELECT does to data",
+    "body_md": "A simple SELECT query is run on a table. What happens to the stored data in the table?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The selected columns are removed from the table", "correct": false},
+      {"text": "The table is sorted permanently", "correct": false},
+      {"text": "Nothing changes; it only returns a result", "correct": true},
+      {"text": "The selected rows are copied to a new table automatically", "correct": false}
+    ],
+    "hints": ["SELECT is a read operation."],
+    "solution": {
+      "explanation_md": "SELECT only reads data and returns a result set. It does not delete columns, does not change the stored order of rows and does not create a new table by itself. Changing data needs commands like UPDATE, DELETE or INSERT."
+    },
+    "tags": ["select", "basics"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-select-basics",
+    "question_type": "mcq",
+    "title": "Drawback of SELECT star",
+    "body_md": "Which is a real drawback of using `SELECT *` in application queries?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It can return more data than needed and may break code if columns change", "correct": true},
+      {"text": "It always returns the rows in a random order", "correct": false},
+      {"text": "It can only be used on tables with one column", "correct": false},
+      {"text": "It permanently locks the table", "correct": false}
+    ],
+    "hints": ["Think about unused columns and future table changes."],
+    "solution": {
+      "explanation_md": "SELECT * brings back every column, even ones you do not need, which can waste time and network bandwidth. If someone adds, removes or reorders columns, code that depends on the old layout can break. It does not itself randomise row order, since order is not guaranteed without ORDER BY anyway. It works on tables with many columns, and a normal SELECT does not lock a table permanently."
+    },
+    "tags": ["select-star", "best-practice"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-select-basics",
+    "question_type": "mcq",
+    "title": "Alias in the SELECT list",
+    "body_md": "A student table has a column `marks`. What does `SELECT marks + 5 AS bonus_marks FROM students;` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It updates every student's marks by 5 in the table", "correct": false},
+      {"text": "An error, because AS cannot be used with expressions", "correct": false},
+      {"text": "A new permanent column called bonus_marks in the table", "correct": false},
+      {"text": "A result column named bonus_marks showing each marks value plus 5", "correct": true}
+    ],
+    "hints": ["An alias exists only in the result."],
+    "solution": {
+      "explanation_md": "The expression marks + 5 is calculated for each row, and AS gives that result column a temporary name. The stored data does not change, so it is not an update. AS works fine with expressions, so there is no error. The alias lives only in the query result and is not added to the table."
+    },
+    "tags": ["alias", "expression"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-select-basics",
+    "question_type": "short_answer",
+    "title": "Order of query processing",
+    "body_md": "Explain why, in many SQL databases, you cannot use a column alias defined in the SELECT list inside the WHERE clause of the same query.",
+    "difficulty": "hard",
+    "estimated_minutes": 4,
+    "hints": ["Think about which clause is processed first logically."],
+    "solution": {
+      "explanation_md": "Logically, a database first looks at the FROM clause to find the table, then applies WHERE to filter rows, and only after that evaluates the SELECT list, where aliases are created. So when WHERE runs, the alias does not exist yet. To filter on the calculation, repeat the expression in WHERE, or put the query inside a subquery or common table expression and filter in the outer query. Some databases allow aliases in certain clauses such as ORDER BY, because that step comes after SELECT. The rules can vary by system, so it is wise to check your database."
+    },
+    "tags": ["alias", "query-order"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-transactions-acid",
+    "question_type": "mcq",
+    "title": "Meaning of atomicity",
+    "body_md": "Which statement best describes atomicity in a transaction?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Committed data survives a system crash", "correct": false},
+      {"text": "All steps of the transaction happen, or none of them do", "correct": true},
+      {"text": "Concurrent transactions do not disturb each other", "correct": false},
+      {"text": "Data always follows the defined rules after the transaction", "correct": false}
+    ],
+    "hints": ["Think of an all-or-nothing rule."],
+    "solution": {
+      "explanation_md": "Atomicity means the transaction is treated as one unit: either every step is applied or the whole thing is undone. Surviving a crash describes durability. Not disturbing other transactions describes isolation. Keeping data valid under the defined rules describes consistency."
+    },
+    "tags": ["acid", "atomicity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-transactions-acid",
+    "question_type": "mcq",
+    "title": "Role of ROLLBACK",
+    "body_md": "In a money transfer, the first UPDATE succeeds but the second one fails with an error. Which command should be used to keep the data correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "COMMIT, to save the first update", "correct": false},
+      {"text": "ROLLBACK, to undo the changes made in the transaction", "correct": true},
+      {"text": "DROP TABLE, to reset the data", "correct": false},
+      {"text": "SELECT, to check the balance", "correct": false}
+    ],
+    "hints": ["The transaction should not stay half done."],
+    "solution": {
+      "explanation_md": "ROLLBACK undoes all changes made since the transaction began, so the data returns to its earlier correct state. COMMIT would save a half-finished transfer, which breaks atomicity and could lose money. DROP TABLE would destroy data. SELECT only reads and does not fix anything."
+    },
+    "tags": ["rollback", "transactions"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-transactions-acid",
+    "question_type": "mcq",
+    "title": "Which property prevents dirty reads",
+    "body_md": "A dirty read happens when a transaction reads data that another transaction has changed but not yet committed. Which ACID property is mainly meant to control this?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Atomicity", "correct": false},
+      {"text": "Durability", "correct": false},
+      {"text": "Consistency", "correct": false},
+      {"text": "Isolation", "correct": true}
+    ],
+    "hints": ["The problem involves transactions running at the same time."],
+    "solution": {
+      "explanation_md": "Isolation controls how much concurrent transactions can see of each other's work. Stricter isolation levels prevent dirty reads. Atomicity is about all-or-nothing execution. Durability is about keeping committed data after failures. Consistency is about keeping the database valid under its rules."
+    },
+    "tags": ["isolation", "dirty-read"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-transactions-acid",
+    "question_type": "short_answer",
+    "title": "Why transactions exist",
+    "body_md": "Using a bank transfer as an example, explain why transactions are needed and which ACID property each part of the example shows.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Cover all four letters of ACID in simple words."],
+    "solution": {
+      "explanation_md": "A transfer needs two updates: subtract from account A and add to account B. Without a transaction, a failure in the middle could remove money from A without adding it to B. A transaction groups both steps. Atomicity means both happen or neither does. Consistency means rules such as no negative balance, or total money staying the same, still hold after the transfer. Isolation means another transaction running at the same time does not see a half-finished transfer. Durability means once the transfer is committed, it stays saved even if the system crashes afterwards. Together, these guarantees keep important data reliable."
+    },
+    "tags": ["acid", "example"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-aggregate-functions",
+    "question_type": "mcq",
+    "title": "COUNT star versus COUNT column",
+    "body_md": "A column `score` has three rows with values 10, 20 and NULL. What do `COUNT(*)` and `COUNT(score)` return?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "3 and 3", "correct": false},
+      {"text": "2 and 2", "correct": false},
+      {"text": "3 and 2", "correct": true},
+      {"text": "2 and 3", "correct": false}
+    ],
+    "hints": ["One of them counts rows, the other counts non-NULL values."],
+    "solution": {
+      "explanation_md": "COUNT(*) counts all rows, including the one with NULL, so it returns 3. COUNT(score) counts only non-NULL values, so it returns 2. The other options either treat both counts the same or reverse them, which is not how the functions work."
+    },
+    "tags": ["count", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-aggregate-functions",
+    "question_type": "mcq",
+    "title": "AVG with a NULL value",
+    "body_md": "A column `amount` has the values 10, 20 and NULL in three rows. What does `AVG(amount)` return?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "15", "correct": true},
+      {"text": "10", "correct": false},
+      {"text": "20", "correct": false},
+      {"text": "NULL", "correct": false}
+    ],
+    "hints": ["Does AVG count the NULL row in its divisor?"],
+    "solution": {
+      "explanation_md": "AVG ignores NULL values. It uses only 10 and 20, so the sum is 30 and the count is 2, giving 15. If NULL were treated as 0, the answer would be 30 / 3 = 10, which is the wrong assumption. The value 20 and NULL do not match any correct calculation here."
+    },
+    "tags": ["avg", "null"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-aggregate-functions",
+    "question_type": "mcq",
+    "title": "Filtering on an aggregate",
+    "body_md": "You want only the customers whose total order amount is above 1000. Which query part correctly filters on `SUM(amount)`?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "WHERE SUM(amount) > 1000", "correct": false},
+      {"text": "HAVING SUM(amount) > 1000 after GROUP BY customer_id", "correct": true},
+      {"text": "ORDER BY SUM(amount) > 1000", "correct": false},
+      {"text": "DISTINCT SUM(amount) > 1000", "correct": false}
+    ],
+    "hints": ["WHERE works before grouping happens."],
+    "solution": {
+      "explanation_md": "HAVING filters groups after GROUP BY has calculated the aggregates, so it is the right place for a condition on SUM. WHERE filters individual rows before grouping, so aggregates are not allowed there. ORDER BY only sorts results and does not remove groups. DISTINCT removes duplicate rows and is not a way to apply a condition."
+    },
+    "tags": ["having", "group-by"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "sql-aggregate-functions",
+    "question_type": "short_answer",
+    "title": "Aggregates on empty or all-NULL data",
+    "body_md": "What do SUM and COUNT(column) return when every value in the column is NULL? Why does this matter when writing reports?",
+    "difficulty": "hard",
+    "estimated_minutes": 4,
+    "hints": ["One returns a number and the other returns NULL."],
+    "solution": {
+      "explanation_md": "If every value is NULL, SUM returns NULL, because there are no values to add. COUNT(column) returns 0, because it counts only non-NULL values. This matters in reports because a NULL total may be shown as blank or may break later calculations, while a count of 0 looks normal. To show 0 instead of NULL for a total, we can wrap the result with COALESCE, for example COALESCE(SUM(amount), 0). The same SUM behaviour applies when a query returns no rows at all, so it is good to handle it clearly."
+    },
+    "tags": ["null", "coalesce"]
+  }
+]

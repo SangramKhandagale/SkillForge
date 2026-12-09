@@ -1,0 +1,742 @@
+[
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-heap",
+    "question_type": "mcq",
+    "title": "Parent index in an array heap",
+    "body_md": "A binary heap is stored in a 0-indexed array. Which formula gives the index of the parent of the node at index i (for i > 0)?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "i // 2", "correct": false},
+      {"text": "2 * i + 1", "correct": false},
+      {"text": "(i - 1) // 2", "correct": true},
+      {"text": "(i + 1) // 2", "correct": false}
+    ],
+    "hints": ["The children of index p are at 2p + 1 and 2p + 2. Work backwards from that."],
+    "solution": {
+      "explanation_md": "In a 0-indexed array heap, the children of index p are 2p + 1 and 2p + 2. Reversing this gives the parent as (i - 1) // 2. For example, indices 1 and 2 both give parent 0. `i // 2` is the formula for a 1-indexed heap. `2 * i + 1` is the left child, not the parent. `(i + 1) // 2` does not match either layout."
+    },
+    "tags": ["heap", "array-representation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-heap",
+    "question_type": "mcq",
+    "title": "Cost of building a heap with heapify",
+    "body_md": "An unsorted array of n elements is turned into a heap by running sift-down on each non-leaf node, from the last parent back to the root. What is the time complexity of this whole construction?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n log n)", "correct": false},
+      {"text": "O(n)", "correct": true},
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(n^2)", "correct": false}
+    ],
+    "hints": ["Think about how many nodes sit near the bottom of the tree and how far they can move."],
+    "solution": {
+      "explanation_md": "Bottom-up heapify takes O(n) time. About half of the nodes are leaves and need no work. Nodes one level up can move at most one step, nodes two levels up at most two steps, and so on. Only a few nodes near the top can move about log n steps. Summing this work gives a linear total. O(n log n) is the cost of inserting n items one by one, which is a loose bound for heapify. O(log n) is the cost of a single insert or remove. O(n^2) is far too large."
+    },
+    "tags": ["heap", "heapify", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-heap",
+    "question_type": "mcq",
+    "title": "Removing the root of a min-heap",
+    "body_md": "In an array-based min-heap, the minimum is removed. Which sequence of steps correctly restores the heap?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Shift every element one place left, then sort the array", "correct": false},
+      {"text": "Move the last element to the root, shrink the array, then sift it down", "correct": true},
+      {"text": "Move the smallest child to the root and leave the other positions unchanged", "correct": false},
+      {"text": "Move the last element to the root, then sift it up", "correct": false}
+    ],
+    "hints": ["The replacement element is placed at the top, so it may be too large for that position."],
+    "solution": {
+      "explanation_md": "The last element is moved to the root, the array size is reduced by one, and the new root is sifted down by swapping with its smaller child until the heap rule holds. This keeps the tree complete and costs O(log n). Shifting and sorting is wasteful and unnecessary. Promoting only one child leaves a gap and breaks the complete shape. Sifting up is wrong because the root has no parent. The out-of-place value is too large, so it must move down."
+    },
+    "tags": ["heap", "removal", "sift-down"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-heap",
+    "question_type": "short_answer",
+    "title": "Heap versus sorted array for priority queues",
+    "body_md": "Explain in a few sentences why a binary heap is often preferred over a sorted array for implementing a priority queue. Mention the cost of insertion and of removing the highest-priority item.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Compare what each structure must do to stay organized after an insert."],
+    "solution": {
+      "explanation_md": "A binary heap supports insertion in O(log n) and removal of the highest-priority item in O(log n). It also lets you peek at that item in O(1). A sorted array can remove the best item quickly if it is stored at the end, but inserting a new item means finding its place and shifting elements, which costs O(n). A priority queue usually mixes inserts and removals, so the heap gives a better balance. A heap keeps only partial order, so it does less work than keeping everything sorted. It also fits in a plain array with no pointers, which saves memory. The trade-off is that a heap cannot list items in sorted order cheaply."
+    },
+    "tags": ["heap", "priority-queue"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-queue-implementation",
+    "question_type": "mcq",
+    "title": "Order of removal in a queue",
+    "body_md": "Items 4, 8, 15 are enqueued in this order into an empty queue. A dequeue is then performed. Which item is removed?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "15", "correct": false},
+      {"text": "8", "correct": false},
+      {"text": "The smallest item, which is 4, because queues sort their items", "correct": false},
+      {"text": "4", "correct": true}
+    ],
+    "hints": ["A queue follows first in, first out."],
+    "solution": {
+      "explanation_md": "A queue is FIFO, so the first item added, 4, is the first removed. 15 would be removed first in a stack, which is LIFO. 8 is in the middle and is never first. The third option contains a wrong reason: a queue does not sort its items. The answer 4 is a coincidence of being both first and smallest here, and the order of arrival is the real rule."
+    },
+    "tags": ["queue", "fifo"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-queue-implementation",
+    "question_type": "mcq",
+    "title": "Next index in a circular queue",
+    "body_md": "A circular queue uses an array of capacity 5. The rear index is currently 4. After adding one more element, where does the rear index move?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "5, and the array is resized", "correct": false},
+      {"text": "4, and the new element overwrites the old one", "correct": false},
+      {"text": "0, because the index wraps using (4 + 1) % 5", "correct": true},
+      {"text": "1, because the index skips position 0", "correct": false}
+    ],
+    "hints": ["Wrapping around is done with the modulo operator."],
+    "solution": {
+      "explanation_md": "The next index is (rear + 1) % capacity. Here that is (4 + 1) % 5 = 0, so the index wraps to the start of the array, provided that slot is free. Moving to 5 would be out of bounds for a fixed array. Staying at 4 would overwrite existing data. Skipping to 1 has no basis in the wrapping rule, since the modulo gives exactly 0."
+    },
+    "tags": ["circular-queue", "modulo"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-queue-implementation",
+    "question_type": "mcq",
+    "title": "Full versus empty circular queue",
+    "body_md": "In a circular queue that stores only front and rear indices, the two indices can be equal both when the queue is empty and when it is full. Which approach clearly solves this ambiguity?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Keep a size counter, or leave one slot permanently unused", "correct": true},
+      {"text": "Always reset both indices to 0 after every operation", "correct": false},
+      {"text": "Use a larger array and ignore the problem", "correct": false},
+      {"text": "Make the queue sorted so duplicates are impossible", "correct": false}
+    ],
+    "hints": ["You need one extra piece of information, or one spare slot, to tell the two states apart."],
+    "solution": {
+      "explanation_md": "Tracking a size counter tells you directly whether the queue holds zero items or a full set. Leaving one slot unused works too, because then full means (rear + 1) % capacity equals front. Resetting indices after each operation would lose track of where items are. A larger array only delays the problem. Sorting the queue has nothing to do with the index ambiguity and breaks FIFO order."
+    },
+    "tags": ["circular-queue", "edge-cases"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-queue-implementation",
+    "question_type": "short_answer",
+    "title": "Why use a circular queue",
+    "body_md": "A simple array queue moves a front index forward on each dequeue. Explain what problem this causes and how a circular queue fixes it.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about the empty slots left behind at the start of the array."],
+    "solution": {
+      "explanation_md": "In a simple array queue, each dequeue moves the front index forward, but the freed slots at the start are never reused. Once the rear reaches the end of the array, the queue appears full even though many slots at the beginning are empty. This wastes memory. A circular queue treats the array as a ring. When an index reaches the last position, it wraps back to 0 using the modulo operator. This reuses the freed slots. Both enqueue and dequeue stay O(1). The only extra care needed is telling a full queue from an empty one, usually with a size counter."
+    },
+    "tags": ["circular-queue", "array"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-string-basics",
+    "question_type": "mcq",
+    "title": "Changing an immutable string",
+    "body_md": "In Python, `s = \"cat\"` and then `t = s.upper()` is executed. What is true afterwards?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "s becomes \"CAT\" and t refers to the same string", "correct": false},
+      {"text": "Python raises an error because strings cannot be used with upper()", "correct": false},
+      {"text": "s is still \"cat\" and t is a new string \"CAT\"", "correct": true},
+      {"text": "s and t both become \"cat\"", "correct": false}
+    ],
+    "hints": ["Strings in Python cannot be changed in place."],
+    "solution": {
+      "explanation_md": "Python strings are immutable, so methods like upper() return a new string instead of changing the original. After the call, s still holds \"cat\" and t holds \"CAT\". The idea that s becomes \"CAT\" assumes in-place change, which is not possible. upper() is a valid string method, so no error is raised. t is the uppercase version, so it is not \"cat\"."
+    },
+    "tags": ["string", "immutability"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-string-basics",
+    "question_type": "mcq",
+    "title": "Cost of repeated concatenation",
+    "body_md": "A loop runs n times and each time does `result = result + ch` on a Python string. In the worst case, what is the overall time complexity, and why?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "O(n), because each step adds only one character", "correct": false},
+      {"text": "O(log n), because strings are stored in a tree", "correct": false},
+      {"text": "O(1), because Python caches the result", "correct": false},
+      {"text": "O(n^2), because each concatenation may copy all characters built so far", "correct": true}
+    ],
+    "hints": ["A new string is created at every step."],
+    "solution": {
+      "explanation_md": "Because strings are immutable, each concatenation can create a new string and copy the existing characters. The copies cost about 1 + 2 + ... + n, which grows as O(n^2) in the worst case. The claim of O(n) ignores the copying. Strings are not stored in a tree, so O(log n) is wrong. O(1) is wrong because the work grows with n. Some runtimes optimize this pattern, but you should not rely on that. Collecting pieces in a list and calling join once gives O(n)."
+    },
+    "tags": ["string", "concatenation", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-string-basics",
+    "question_type": "mcq",
+    "title": "Best way to build a large string",
+    "body_md": "You must build one long string from 100000 small pieces inside a loop. Which approach is generally the most efficient?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Append each piece to a list and join the list once at the end", "correct": true},
+      {"text": "Use + to extend the string at every step", "correct": false},
+      {"text": "Slice the final string repeatedly to add pieces", "correct": false},
+      {"text": "Convert the string to uppercase after each piece", "correct": false}
+    ],
+    "hints": ["You want to copy the characters only once."],
+    "solution": {
+      "explanation_md": "Appending to a list is cheap, and a single join at the end copies the characters once, giving O(n) total time. Using + at every step can copy the growing string again and again, which can reach O(n^2). Slicing creates new strings and does not add pieces. Converting to uppercase after each piece adds even more copying and has no connection to building the string. Java's StringBuilder follows the same idea as the list and join approach."
+    },
+    "tags": ["string", "efficiency"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-string-basics",
+    "question_type": "short_answer",
+    "title": "Benefits of immutable strings",
+    "body_md": "Give two benefits of making strings immutable, and one cost that programmers must watch out for.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Think about dictionary keys and about what happens when you build text in a loop."],
+    "solution": {
+      "explanation_md": "One benefit is safety: a string cannot change unexpectedly, so passing it to a function never risks the caller's copy being altered. A second benefit is that immutable strings are safe to use as dictionary keys or set members, because their hash value never changes. They can also be shared between parts of a program without copying. The cost is that any apparent change creates a new string. Repeated concatenation in a loop can therefore copy data many times and become O(n^2). To avoid this, collect pieces in a list and join them once, or use a builder class where the language provides one."
+    },
+    "tags": ["string", "immutability"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-basic-sorts",
+    "question_type": "mcq",
+    "title": "Best case of insertion sort",
+    "body_md": "Insertion sort is run on an array that is already sorted in ascending order. What is its time complexity?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n^2)", "correct": false},
+      {"text": "O(n)", "correct": true},
+      {"text": "O(n log n)", "correct": false},
+      {"text": "O(1)", "correct": false}
+    ],
+    "hints": ["Think about how many shifts are needed if every item is already in place."],
+    "solution": {
+      "explanation_md": "On sorted input, each new item is compared once with its left neighbour and is already in the right place, so no shifting happens. That is n - 1 comparisons, which is O(n). O(n^2) is the worst case, such as a reverse-sorted array. O(n log n) belongs to faster algorithms like merge sort. O(1) is too small because every element must at least be looked at once."
+    },
+    "tags": ["insertion-sort", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-basic-sorts",
+    "question_type": "mcq",
+    "title": "Which basic sort is usually unstable",
+    "body_md": "Which of these sorts is NOT stable in its usual swap-based form?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Bubble sort", "correct": false},
+      {"text": "Insertion sort", "correct": false},
+      {"text": "Selection sort", "correct": true},
+      {"text": "All three are always stable", "correct": false}
+    ],
+    "hints": ["Think about what happens when a far-away minimum is swapped to the front."],
+    "solution": {
+      "explanation_md": "Selection sort swaps the minimum with the item at the current position, which can jump an item over equal items and change their order. For example, [2a, 2b, 1] becomes [1, 2b, 2a], so the two 2s swap places. Bubble sort only swaps neighbours that are strictly out of order, so equal items keep their order. Insertion sort shifts only larger items and stops at equal ones, so it is stable. The last option is therefore false."
+    },
+    "tags": ["selection-sort", "stability"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-basic-sorts",
+    "question_type": "mcq",
+    "title": "Swaps made by selection sort",
+    "body_md": "Selection sort is run on an array of n elements. What is the maximum number of swaps it needs?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "About n^2 / 2", "correct": false},
+      {"text": "n log n", "correct": false},
+      {"text": "At most n - 1", "correct": true},
+      {"text": "Exactly n^2", "correct": false}
+    ],
+    "hints": ["Each pass places one element into its final position with at most one swap."],
+    "solution": {
+      "explanation_md": "Selection sort does one swap per pass, and there are n - 1 passes, so at most n - 1 swaps. This is why it is useful when writing to memory is expensive. Its comparisons are about n^2 / 2, which is where the first option comes from, but that counts comparisons, not swaps. n log n is unrelated to this algorithm's swap count. Exactly n^2 is far too many."
+    },
+    "tags": ["selection-sort", "swaps"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-basic-sorts",
+    "question_type": "short_answer",
+    "title": "Choosing among the simple sorts",
+    "body_md": "You have a very small list that is almost sorted. Which of bubble, selection or insertion sort would you pick, and why? Also explain what stability means.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["One of these sorts runs close to linear time on nearly sorted input."],
+    "solution": {
+      "explanation_md": "Insertion sort is a good pick. On nearly sorted data, each element only moves a short distance, so the running time is close to O(n). It is also stable and uses O(1) extra space. Selection sort always does about n^2 / 2 comparisons regardless of order, so it gains nothing from sorted input. Bubble sort with an early-exit check can also be fast, but it usually does more swaps than insertion sort. A sort is stable if equal items keep their original relative order. This matters when sorting records by one field after sorting by another."
+    },
+    "tags": ["sorting", "stability"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-graph-representation",
+    "question_type": "mcq",
+    "title": "Space used by an adjacency list",
+    "body_md": "A graph has V vertices and E edges. What is the space needed to store it as an adjacency list?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(V^2)", "correct": false},
+      {"text": "O(E^2)", "correct": false},
+      {"text": "O(V * E)", "correct": false},
+      {"text": "O(V + E)", "correct": true}
+    ],
+    "hints": ["You need one list per vertex, plus one entry per edge."],
+    "solution": {
+      "explanation_md": "An adjacency list keeps one list for each of the V vertices and one entry per edge (two entries per edge in an undirected graph). The total is O(V + E). O(V^2) is the space of an adjacency matrix. O(E^2) and O(V * E) do not match how the lists are stored, because each edge appears only a constant number of times."
+    },
+    "tags": ["graph", "adjacency-list"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-graph-representation",
+    "question_type": "mcq",
+    "title": "Best representation for a sparse graph",
+    "body_md": "A road network has 100000 junctions, but each junction connects to only a few others. Which representation is the best fit for storing it?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Adjacency matrix, because edge lookup is O(1)", "correct": false},
+      {"text": "Adjacency list, because space grows with vertices plus edges", "correct": true},
+      {"text": "A single sorted array of vertex names", "correct": false},
+      {"text": "A 2D matrix filled mostly with zeros, because it is easy to read", "correct": false}
+    ],
+    "hints": ["Compare 100000 x 100000 cells with the number of real edges."],
+    "solution": {
+      "explanation_md": "The graph is sparse, so an adjacency list stores only the edges that exist, using O(V + E) space. A matrix would need V^2 cells, which is 10 billion cells here, and almost all would be empty. The constant-time edge lookup of a matrix does not make up for that waste. A sorted array of names holds no edge information. The last option is simply the adjacency matrix described by a different reason, and it has the same memory problem."
+    },
+    "tags": ["graph", "sparse"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-graph-representation",
+    "question_type": "mcq",
+    "title": "Edges in an undirected adjacency list",
+    "body_md": "In an undirected graph stored as an adjacency list, the edge between vertices A and B must be recorded. What is the correct way to do it?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Add B to A's list only", "correct": false},
+      {"text": "Add A to B's list only", "correct": false},
+      {"text": "Add B to A's list and A to B's list", "correct": true},
+      {"text": "Add the pair (A, B) to a separate matrix as well", "correct": false}
+    ],
+    "hints": ["An undirected edge can be walked in both directions."],
+    "solution": {
+      "explanation_md": "An undirected edge works in both directions, so each endpoint must list the other. Adding B to A's list only, or A to B's list only, would make the edge behave like a directed one. A traversal starting from the missing side would not find it. A separate matrix is not needed and would duplicate the data, so it does not fix the representation."
+    },
+    "tags": ["graph", "undirected"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-graph-representation",
+    "question_type": "short_answer",
+    "title": "Comparing matrix, list and edge list",
+    "body_md": "Briefly compare an adjacency matrix, an adjacency list and an edge list. State one situation where each is a good choice.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Consider space, edge lookup speed, and whether you need to visit all edges or all neighbours."],
+    "solution": {
+      "explanation_md": "An adjacency matrix is a V by V table. It uses O(V^2) space but checks whether an edge exists in O(1). It suits dense graphs or small graphs where fast edge checks matter. An adjacency list gives each vertex a list of neighbours and uses O(V + E) space. It suits sparse graphs and traversals such as BFS and DFS, which need to visit the neighbours of a vertex. An edge list is just a list of edges, with weights if any. It is compact and works well for algorithms that process all edges, such as Kruskal's minimum spanning tree, but finding the neighbours of one vertex is slow."
+    },
+    "tags": ["graph", "representation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-tree-basics",
+    "question_type": "mcq",
+    "title": "Height of a single-node tree",
+    "body_md": "Using the common convention that height counts edges, what is the height of a binary tree that has only one node (the root)?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "0", "correct": true},
+      {"text": "1", "correct": false},
+      {"text": "-1", "correct": false},
+      {"text": "2", "correct": false}
+    ],
+    "hints": ["Count the edges on the longest path from the root down to a leaf."],
+    "solution": {
+      "explanation_md": "The root is also a leaf here, and the path from the root to itself has no edges, so the height is 0. The answer 1 comes from the other convention, where height counts nodes. The value -1 is sometimes used for an empty tree, not a one-node tree. 2 does not match any convention for a single node. Always state which convention you use."
+    },
+    "tags": ["binary-tree", "height"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-tree-basics",
+    "question_type": "mcq",
+    "title": "Nodes in a perfect binary tree",
+    "body_md": "A perfect binary tree has height 3, counting height in edges. How many nodes does it have in total?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "7", "correct": false},
+      {"text": "8", "correct": false},
+      {"text": "16", "correct": false},
+      {"text": "15", "correct": true}
+    ],
+    "hints": ["Levels 0, 1, 2 and 3 hold 1, 2, 4 and 8 nodes."],
+    "solution": {
+      "explanation_md": "A perfect tree fills every level. With height 3 there are four levels, holding 1, 2, 4 and 8 nodes. The sum is 1 + 2 + 4 + 8 = 15, which matches the formula 2^(h+1) - 1 = 2^4 - 1 = 15. The answer 7 is the count for height 2. The answer 8 is only the number of leaves. The answer 16 is 2^4 and forgets to subtract 1."
+    },
+    "tags": ["binary-tree", "perfect-tree"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-tree-basics",
+    "question_type": "mcq",
+    "title": "Full versus complete tree",
+    "body_md": "A binary tree has a root with a left child and a right child. The left child has two children. The right child has no children. Which description is correct?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "It is full but not complete", "correct": false},
+      {"text": "It is complete but not full", "correct": false},
+      {"text": "It is both full and complete", "correct": false},
+      {"text": "It is full and not perfect", "correct": true}
+    ],
+    "hints": ["Check whether each node has 0 or 2 children, then check if the last level fills from the left."],
+    "solution": {
+      "explanation_md": "Every node has either 0 or 2 children: the root has 2, the left child has 2, and all others have 0. So the tree is full. It is not complete, because the last level's nodes (under the left child) appear while the right child at the level above has no children, and a complete tree needs the last level filled from the left with every earlier level full. Here level 2 has only two nodes on the left side, which is allowed, but the right child being a leaf while the left has children is fine too; however, the leaf levels differ, so the tree is not perfect. The correct description among the options is full and not perfect, since leaves lie on different levels."
+    },
+    "tags": ["binary-tree", "full-tree"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-binary-tree-basics",
+    "question_type": "short_answer",
+    "title": "Why tree height matters",
+    "body_md": "Explain why the height of a binary tree is important when analyzing tree operations, and describe what a skewed tree looks like.",
+    "difficulty": "medium",
+    "estimated_minutes": 4,
+    "hints": ["Operations like search often follow one root-to-leaf path."],
+    "solution": {
+      "explanation_md": "Many tree operations, such as search, insert and delete in a binary search tree, follow a single path from the root toward a leaf. Their cost is therefore proportional to the height, written O(h). In a balanced tree, the height is about log n, so these operations are fast. A skewed (degenerate) tree is one where every node has only one child, so the tree looks like a linked list. Its height is n - 1, and operations become O(n). This is why self-balancing trees exist: they keep the height close to log n. Depth and height should not be confused: depth counts from the root down to a node, while height counts from a node down to its deepest leaf."
+    },
+    "tags": ["binary-tree", "height", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-memoization-tabulation",
+    "question_type": "mcq",
+    "title": "Memoization direction",
+    "body_md": "Which statement correctly describes memoization?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It fills a table from the smallest subproblem upward using loops", "correct": false},
+      {"text": "It is a top-down approach that caches results of recursive calls", "correct": true},
+      {"text": "It removes recursion by sorting the input first", "correct": false},
+      {"text": "It always uses less memory than tabulation", "correct": false}
+    ],
+    "hints": ["Memoization keeps the recursion and adds a cache."],
+    "solution": {
+      "explanation_md": "Memoization starts from the original problem, recurses into smaller ones, and stores each answer so that it is computed only once. The first option describes tabulation, which is bottom-up. Sorting the input has no role in memoization. The last option is false: memoization often uses extra stack space for recursion and may store states that are never needed, so it does not always use less memory."
+    },
+    "tags": ["dp", "memoization"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-memoization-tabulation",
+    "question_type": "mcq",
+    "title": "When dynamic programming helps",
+    "body_md": "Which condition most strongly suggests that dynamic programming will speed up a recursive solution?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "The input is stored in a sorted array", "correct": false},
+      {"text": "The same smaller subproblems are solved many times", "correct": true},
+      {"text": "The recursion depth is small", "correct": false},
+      {"text": "The function returns a boolean", "correct": false}
+    ],
+    "hints": ["Think about what repeated work looks like in a recursion tree."],
+    "solution": {
+      "explanation_md": "Overlapping subproblems mean the same smaller problem appears again and again, so saving its answer avoids repeated work. A sorted array may suggest binary search or two pointers, not DP. A small recursion depth says nothing about repeated work. The return type is irrelevant: DP problems can return numbers, booleans or other values. DP also needs optimal substructure for optimization problems."
+    },
+    "tags": ["dp", "overlapping-subproblems"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-memoization-tabulation",
+    "question_type": "mcq",
+    "title": "Space saving in Fibonacci DP",
+    "body_md": "A bottom-up Fibonacci solution computes dp[i] = dp[i-1] + dp[i-2] using a full array of size n + 1. How can its space be reduced, and to what?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "Keep only the last two values, giving O(1) space", "correct": true},
+      {"text": "Keep only the first value, giving O(1) space", "correct": false},
+      {"text": "Keep half of the array, giving O(n / 2) space", "correct": false},
+      {"text": "Use recursion instead, giving O(1) space", "correct": false}
+    ],
+    "hints": ["Which earlier entries does each new entry actually use?"],
+    "solution": {
+      "explanation_md": "Each state depends only on the previous two states, so you can store just two variables and update them as the loop moves forward. That reduces space from O(n) to O(1) while the time stays O(n). Keeping only the first value loses the information the next steps need. O(n / 2) is still O(n) and is not a real improvement. Plain recursion uses call stack space of O(n) in depth, so it does not give O(1) space."
+    },
+    "tags": ["dp", "space-optimization", "tabulation"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-memoization-tabulation",
+    "question_type": "short_answer",
+    "title": "Designing a DP solution",
+    "body_md": "List the main elements you should define when designing a dynamic programming solution, and explain each briefly using Fibonacci numbers as the example.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Think of state, transition and base cases."],
+    "solution": {
+      "explanation_md": "First define the state: the information that identifies one subproblem. For Fibonacci, the state is just n, meaning the n-th number. Next define the transition: how a state is built from smaller states. Here fib(n) = fib(n-1) + fib(n-2). Then define the base cases, which are answers that need no further work: fib(0) = 0 and fib(1) = 1. You also decide the order of computation, top-down with a cache or bottom-up with a table, and whether you can reduce space by keeping only the last two values. A clear state and transition show that you understand the problem's structure."
+    },
+    "tags": ["dp", "state", "transition"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-recursion",
+    "question_type": "mcq",
+    "title": "Purpose of a base case",
+    "body_md": "What is the main purpose of the base case in a recursive function?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "To stop the recursion by answering the simplest input directly", "correct": true},
+      {"text": "To make the function run faster in every case", "correct": false},
+      {"text": "To store results of earlier calls", "correct": false},
+      {"text": "To convert the recursion into a loop automatically", "correct": false}
+    ],
+    "hints": ["Without it, the function would keep calling itself."],
+    "solution": {
+      "explanation_md": "The base case handles the simplest input directly, without another recursive call, which ends the chain of calls. Without it, the function calls itself forever until the stack overflows. A base case does not guarantee speed. Storing earlier results is memoization, which is a separate technique. Recursion is not converted into a loop automatically by a base case."
+    },
+    "tags": ["recursion", "base-case"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-recursion",
+    "question_type": "mcq",
+    "title": "Stack depth of factorial",
+    "body_md": "A recursive function computes factorial(n) as n * factorial(n - 1) with factorial(0) returning 1. For factorial(5), what is the maximum number of calls on the call stack at the same time, counting the call for factorial(0)?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "5", "correct": false},
+      {"text": "7", "correct": false},
+      {"text": "1", "correct": false},
+      {"text": "6", "correct": true}
+    ],
+    "hints": ["List the calls for n = 5, 4, 3, 2, 1 and 0."],
+    "solution": {
+      "explanation_md": "The calls are factorial(5), factorial(4), factorial(3), factorial(2), factorial(1) and factorial(0). That is 6 calls. Each one waits for the next, so at the moment factorial(0) runs, all 6 are on the stack. The answer 5 forgets the base-case call. The answer 7 counts an extra call that does not exist. The answer 1 would apply only if there were no pending calls. In general the depth is n + 1, so space is O(n)."
+    },
+    "tags": ["recursion", "call-stack"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-recursion",
+    "question_type": "mcq",
+    "title": "Cause of stack overflow",
+    "body_md": "A recursive function `def f(n): return f(n + 1)` has no condition to stop. What is the most likely result when it runs?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "It returns None after one call", "correct": false},
+      {"text": "It runs forever without using extra memory", "correct": false},
+      {"text": "It finishes by returning n", "correct": false},
+      {"text": "It exhausts the call stack and fails with a stack overflow error", "correct": true}
+    ],
+    "hints": ["Each call adds a frame to the stack and none of them ever finishes."],
+    "solution": {
+      "explanation_md": "Every call waits for the next call, so frames keep piling up on the call stack. The stack has limited space, so the program eventually fails with a stack overflow. In Python, you would see a RecursionError because of the recursion limit. The function does not return after one call, because it always calls itself again. It does not use constant memory, since each frame needs space. It never reaches a return value for n."
+    },
+    "tags": ["recursion", "stack-overflow"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-recursion",
+    "question_type": "short_answer",
+    "title": "Tracing a recursive call",
+    "body_md": "Explain how the call stack behaves when a recursive function computes the sum of the numbers 1 to 3 using sum(n) = n + sum(n - 1), with sum(0) = 0. Describe the growing and shrinking phases.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Each call waits for the call below it before it can finish."],
+    "solution": {
+      "explanation_md": "The call sum(3) starts and needs sum(2), so it waits. sum(2) calls sum(1) and waits. sum(1) calls sum(0) and waits. This is the growing phase, with four frames on the stack. Then sum(0) hits the base case and returns 0. The stack shrinks as results flow back: sum(1) returns 1 + 0 = 1, sum(2) returns 2 + 1 = 3, and sum(3) returns 3 + 3 = 6. Each frame is removed after it returns. The maximum depth is n + 1, so the space cost is O(n), and the final answer is 6."
+    },
+    "tags": ["recursion", "tracing"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-bst-operations",
+    "question_type": "mcq",
+    "title": "BST ordering rule",
+    "body_md": "Which statement correctly describes the binary search tree property (assuming no duplicates)?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Every node is larger than its parent", "correct": false},
+      {"text": "Every node's left child is smaller and right child is larger, and nothing else is required", "correct": false},
+      {"text": "All values in a node's left subtree are smaller and all values in its right subtree are larger", "correct": true},
+      {"text": "The tree has at most two levels", "correct": false}
+    ],
+    "hints": ["The rule applies to whole subtrees, not just direct children."],
+    "solution": {
+      "explanation_md": "The BST property covers entire subtrees: everything in the left subtree is smaller than the node and everything in the right subtree is larger. Saying every node is larger than its parent is false, since left children are smaller. Checking only direct children is a common mistake, because a deeper node could still violate the rule. A BST can have any height, so a two-level limit is wrong."
+    },
+    "tags": ["bst", "property"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-bst-operations",
+    "question_type": "mcq",
+    "title": "Deleting a node with two children",
+    "body_md": "In a BST, you delete a node that has two children. Which replacement keeps the BST property?",
+    "difficulty": "medium",
+    "estimated_minutes": 3,
+    "options": [
+      {"text": "The root of the whole tree", "correct": false},
+      {"text": "Its inorder successor, the smallest value in its right subtree", "correct": true},
+      {"text": "Its left child directly, whatever its subtree looks like", "correct": false},
+      {"text": "Any leaf chosen at random", "correct": false}
+    ],
+    "hints": ["The replacement must be larger than everything on the left and not larger than anything on the right."],
+    "solution": {
+      "explanation_md": "The inorder successor is the next larger value. It is bigger than everything in the left subtree and not bigger than anything remaining in the right subtree, so placing its value in the deleted node's position keeps the ordering. Then the successor node is deleted from the right subtree, which is an easy case since it has no left child. The inorder predecessor works as well. Using the root or a random leaf can break the ordering. Using the left child directly can break it too if the left child has its own right subtree."
+    },
+    "tags": ["bst", "delete"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-bst-operations",
+    "question_type": "mcq",
+    "title": "Worst-case BST search time",
+    "body_md": "Values 1, 2, 3, 4, 5 are inserted in that order into an empty plain BST with no balancing. What is the worst-case time to search for a value in this tree, in terms of n nodes?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(log n)", "correct": false},
+      {"text": "O(1)", "correct": false},
+      {"text": "O(n)", "correct": true},
+      {"text": "O(n log n)", "correct": false}
+    ],
+    "hints": ["Draw the tree: each new value is larger than all before it."],
+    "solution": {
+      "explanation_md": "Each new value is larger than all earlier ones, so it goes to the right every time. The tree becomes a chain of height n - 1. Searching for the last value passes through every node, which is O(n). O(log n) holds only for a balanced tree. O(1) would need direct access, which a tree does not give. O(n log n) is not the cost of a single search. Self-balancing trees such as AVL or Red-Black trees avoid this chain shape."
+    },
+    "tags": ["bst", "complexity"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-bst-operations",
+    "question_type": "short_answer",
+    "title": "Three cases of BST deletion",
+    "body_md": "Describe the three cases that arise when deleting a node from a binary search tree and how each is handled.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Cases depend on the number of children the node has."],
+    "solution": {
+      "explanation_md": "First find the node using normal BST search. Case 1: the node is a leaf. Simply remove it by setting the parent's link to empty. Case 2: the node has one child. Replace the node with that child by linking the parent directly to it. Case 3: the node has two children. Find its inorder successor, which is the smallest value in the right subtree. Copy that value into the node, then delete the successor from the right subtree. The successor has no left child, so this deletion is case 1 or 2. The inorder predecessor can be used instead. The cost of the operation is O(h), where h is the height of the tree."
+    },
+    "tags": ["bst", "delete"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-pattern-recognition",
+    "question_type": "mcq",
+    "title": "Clue for a sliding window",
+    "body_md": "A problem asks for the length of the longest contiguous substring that satisfies a condition. Which technique does this clue most strongly suggest?",
+    "difficulty": "easy",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Sliding window", "correct": true},
+      {"text": "Heap", "correct": false},
+      {"text": "Union-find", "correct": false},
+      {"text": "Topological sort", "correct": false}
+    ],
+    "hints": ["The words 'contiguous' and 'longest' point to a range that grows and shrinks."],
+    "solution": {
+      "explanation_md": "A contiguous range that must be longest or shortest under some condition is the classic sign of a sliding window, where two pointers expand and shrink the range. A heap suits top-K or repeated min/max questions. Union-find suits connectivity between groups. Topological sort suits ordering tasks with dependencies in a directed acyclic graph. None of these match a contiguous substring clue."
+    },
+    "tags": ["patterns", "sliding-window"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-pattern-recognition",
+    "question_type": "mcq",
+    "title": "Clue for breadth-first search",
+    "body_md": "You must find the minimum number of moves to reach a target cell in a grid where every move costs the same. Which approach fits best?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "Backtracking over all possible paths", "correct": false},
+      {"text": "Binary search on the answer", "correct": false},
+      {"text": "Sorting the cells by value", "correct": false},
+      {"text": "Breadth-first search using a queue", "correct": true}
+    ],
+    "hints": ["Equal move costs and 'minimum number of moves' point to exploring level by level."],
+    "solution": {
+      "explanation_md": "Breadth-first search explores cells in increasing distance from the start, so the first time it reaches the target it has used the fewest moves when all moves cost the same. A queue holds the cells waiting to be explored. Backtracking would try many paths and is usually far slower. Binary search on the answer needs a yes or no check that grows monotonic, which is not the natural fit here. Sorting cells by value does not model movement at all."
+    },
+    "tags": ["patterns", "bfs"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-pattern-recognition",
+    "question_type": "mcq",
+    "title": "Using constraints to pick a target speed",
+    "body_md": "A problem says the input array can have up to 100000 elements. Which time complexity is generally the most reasonable target?",
+    "difficulty": "medium",
+    "estimated_minutes": 2,
+    "options": [
+      {"text": "O(n^2), because it is simple to write", "correct": false},
+      {"text": "O(2^n), because it checks every subset", "correct": false},
+      {"text": "O(n^3), because it uses three loops", "correct": false},
+      {"text": "O(n) or O(n log n)", "correct": true}
+    ],
+    "hints": ["Estimate how many basic steps each option needs when n = 100000."],
+    "solution": {
+      "explanation_md": "With n = 100000, O(n^2) is about 10 billion steps, which is usually too slow. O(n^3) and O(2^n) are far worse. O(n) is about 100000 steps and O(n log n) is about 1.7 million steps, both comfortably fast. Reading the constraints this way helps you decide whether a brute-force idea is acceptable or whether you need a smarter pattern such as hashing, sorting with two pointers, or a heap."
+    },
+    "tags": ["patterns", "constraints"]
+  },
+  {
+    "kind": "question",
+    "topic_slug": "dsa-pattern-recognition",
+    "question_type": "short_answer",
+    "title": "Approaching an unfamiliar problem",
+    "body_md": "Describe a step-by-step approach for tackling a new problem by recognizing patterns. Mention at least three clues and the techniques they suggest.",
+    "difficulty": "medium",
+    "estimated_minutes": 5,
+    "hints": ["Start by restating the problem and checking the constraints."],
+    "solution": {
+      "explanation_md": "Start by restating the problem in your own words and listing the input, output and constraints. Then try a simple brute-force idea to understand the problem and measure its cost. Next, look for clues. A sorted array with a pair or target suggests binary search or two pointers. A longest or shortest contiguous range suggests a sliding window. A need for fast lookup or counting suggests a hash map. Top-K or repeated min/max suggests a heap. Shortest path with equal costs suggests breadth-first search. Overlapping subproblems suggest dynamic programming. Use input size to judge the target complexity. Finally, explain your reasoning aloud, code carefully, and test with small examples and edge cases."
+    },
+    "tags": ["patterns", "problem-solving"]
+  }
+]
