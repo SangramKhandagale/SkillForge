@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useTransition } from "react";
+import { useEffect,useRef, useState, useTransition } from "react";
 import { reportQuestion, submitAnswer, type AnswerResult } from "../actions";
 import Md from "./md";
 
@@ -23,7 +23,10 @@ function QuestionCard({ q, index }: { q: PracticeQuestion; index: number }) {
   const [error, setError] = useState<string | null>(null);
   const [reported, setReported] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
-  const startedAt = useRef(Date.now());
+  const startedAt = useRef(0);
+useEffect(() => {
+  startedAt.current = Date.now();
+}, []);
 
   const isMcq = q.type === "mcq";
   const answered = result?.ok === true;
@@ -36,7 +39,7 @@ function QuestionCard({ q, index }: { q: PracticeQuestion; index: number }) {
         optionId: selected,
         text,
         hintsUsed: hintsShown,
-        seconds: Math.round((Date.now() - startedAt.current) / 1000),
+        seconds: startedAt.current ? Math.round((Date.now() - startedAt.current) / 1000) : 0,
       });
       if (!res.ok) setError(res.error ?? "Something went wrong.");
       else setResult(res);

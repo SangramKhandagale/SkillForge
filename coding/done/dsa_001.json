@@ -1,0 +1,470 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-pattern-recognition",
+    "title": "Quietest Stretch at the Help Desk",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A help desk records the number of calls received in each of `N` consecutive hours. A training session needs `K` consecutive hours with the **smallest total** number of adjusted calls. An adjusted value may be negative.\n\nPrint the starting hour (1-based) of that stretch and its total. If several stretches tie, choose the earliest one.\n\n**Example**\n\nFor `K = 3` and values `5 2 4 1 1 7`, the stretch totals are `11, 7, 6, 9`. The smallest is `6`, starting at hour `3`, so the output is `3 6`.",
+    "coding": {
+      "input_format": "Line 1: two integers N and K.\nLine 2: N space-separated integers, the value for each hour.",
+      "output_format": "One line: the 1-based starting hour and the total, separated by a space.",
+      "constraints_md": "- 1 <= K <= N <= 100000\n- -2000000000 <= value <= 2000000000\n- Totals need 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "The stretches all have the same fixed length. What changes between one stretch and the next?",
+      "Moving one hour forward adds one value and removes one value.",
+      "Replace the best answer only when the new total is strictly smaller, so ties keep the earliest start."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Fixed-size sliding window",
+      "explanation_md": "The clue is a run of consecutive items with a fixed length, which points to a sliding window. First add up the first K values. Then slide the window one position at a time by adding the value that enters and subtracting the value that leaves, so each new total costs constant time. Keep the smallest total seen and its starting position. Updating only on a strictly smaller total automatically keeps the earliest stretch when there is a tie. This avoids recomputing every window from scratch.",
+      "code": "n, k = map(int, input().split())\na = list(map(int, input().split()))\ncur = sum(a[:k])\nbest, start = cur, 1\nfor i in range(k, n):\n    cur += a[i] - a[i - k]\n    if cur < best:\n        best, start = cur, i - k + 2\nprint(start, best)",
+      "time_complexity": "O(N)",
+      "space_complexity": "O(N)"
+    },
+    "test_cases": [
+      {"input": "6 3\n5 2 4 1 1 7", "expected": "3 6", "hidden": false},
+      {"input": "1 1\n9", "expected": "1 9", "hidden": false},
+      {"input": "5 2\n3 3 3 3 3", "expected": "1 6", "hidden": false},
+      {"input": "4 2\n-1 -5 2 -8", "expected": "1 -6", "hidden": true},
+      {"input": "5 5\n1 2 3 4 5", "expected": "1 15", "hidden": true},
+      {"input": "6 2\n9 8 7 6 2 1", "expected": "5 3", "hidden": true},
+      {"input": "5 1\n4 0 7 0 3", "expected": "2 0", "hidden": true},
+      {"input": "3 2\n2000000000 2000000000 2000000000", "expected": "1 4000000000", "hidden": true}
+    ],
+    "tags": ["sliding-window", "arrays"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-pattern-recognition",
+    "title": "Stretches That Hit the Exact Average",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "You are given the daily scores of a student and a target `T`. Count the non-empty **contiguous** stretches of days whose average score is **exactly** `T`.\n\nStretches at different positions are counted separately, even if they contain the same values.\n\n**Example**\n\nFor `T = 3` and scores `1 5 3 4`, the valid stretches are `[1,5]`, `[3]` and `[1,5,3]`. The answer is `3`.",
+    "coding": {
+      "input_format": "Line 1: two integers N and T.\nLine 2: N space-separated integers, the daily scores.",
+      "output_format": "One integer: the number of contiguous stretches with average exactly T.",
+      "constraints_md": "- 1 <= N <= 100000\n- -1000000000 <= T, score <= 1000000000\n- Running sums and the answer need 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Avoid division. What happens to the average condition if you subtract T from every score?",
+      "After that change, you are counting stretches whose sum is zero.",
+      "A stretch sums to zero when the running total before it equals the running total at its end. Count how often each total has appeared."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Shifted prefix sums with a hash map",
+      "explanation_md": "A stretch has average T exactly when the sum of (score minus T) over it is zero. This turns the problem into counting zero-sum subarrays, a standard prefix-sum pattern. Walk through the array keeping a running total of the shifted values. Every earlier position with the same total marks the start of a valid stretch ending here. A hash map stores how many times each total has appeared, beginning with total zero seen once. Negative values cause no difficulty, unlike with a sliding window.",
+      "code": "n, t = map(int, input().split())\na = list(map(int, input().split()))\nseen = {0: 1}\np = ans = 0\nfor x in a:\n    p += x - t\n    ans += seen.get(p, 0)\n    seen[p] = seen.get(p, 0) + 1\nprint(ans)",
+      "time_complexity": "O(N)",
+      "space_complexity": "O(N)"
+    },
+    "test_cases": [
+      {"input": "4 3\n1 5 3 4", "expected": "3", "hidden": false},
+      {"input": "1 7\n7", "expected": "1", "hidden": false},
+      {"input": "3 5\n1 2 3", "expected": "0", "hidden": false},
+      {"input": "5 2\n2 2 2 2 2", "expected": "15", "hidden": true},
+      {"input": "4 0\n-1 1 -2 2", "expected": "3", "hidden": true},
+      {"input": "4 -3\n-3 -5 -1 -3", "expected": "6", "hidden": true},
+      {"input": "6 4\n4 8 0 4 1 7", "expected": "10", "hidden": true},
+      {"input": "2 10\n9 11", "expected": "1", "hidden": true}
+    ],
+    "tags": ["prefix-sum", "hashing"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-pattern-recognition",
+    "title": "Earliest Day the Savings Jars Reach the Goal",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "You have `N` savings jars. Jar `i` receives `a_i` coins on every day that is a multiple of `p_i` (days `p_i`, `2*p_i`, `3*p_i`, and so on).\n\nAll jars start empty. Find the **earliest day** by the end of which the jars hold at least `G` coins in total.\n\n**Example**\n\nWith `G = 10` and jars `(p=2, a=3)` and `(p=3, a=2)`: by day 5 the total is `6 + 2 = 8`, and by day 6 it is `9 + 4 = 13`. The answer is `6`.",
+    "coding": {
+      "input_format": "Line 1: two integers N and G.\nNext N lines: two integers p_i and a_i.",
+      "output_format": "One integer: the earliest day on which the total is at least G.",
+      "constraints_md": "- 1 <= N <= 100000\n- 1 <= G <= 1000000000000\n- 1 <= p_i, a_i <= 1000000\n- The answer can be as large as 10^18, so use 64-bit integers.\n- When adding up the jars, you may stop as soon as the total reaches G.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Simulating day by day is far too slow. Given a day D, can you compute the total directly?",
+      "The total never decreases as D grows. Which search technique uses that property?",
+      "For a safe upper limit, think about how long one single jar would need to reach G on its own."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Binary search on the answer",
+      "explanation_md": "The clue is a request for the smallest value satisfying a condition that stays true once it becomes true. For any day D, jar i holds floor(D / p_i) times a_i coins, so the total can be checked in one pass. That total never decreases as D grows, which allows binary search over days. A safe upper bound is the time the quickest single jar would need to reach G by itself. Each step halves the range, so only about sixty checks are needed.",
+      "code": "n, g = map(int, input().split())\njars = [tuple(map(int, input().split())) for _ in range(n)]\nlo = 0\nhi = min((g + a - 1) // a * p for p, a in jars)\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if sum(mid // p * a for p, a in jars) >= g:\n        hi = mid\n    else:\n        lo = mid + 1\nprint(lo)",
+      "time_complexity": "O(N log U), where U is the upper bound on the day",
+      "space_complexity": "O(N)"
+    },
+    "test_cases": [
+      {"input": "2 10\n2 3\n3 2", "expected": "6", "hidden": false},
+      {"input": "1 1\n1 1", "expected": "1", "hidden": false},
+      {"input": "1 7\n5 3", "expected": "15", "hidden": false},
+      {"input": "3 12\n4 4\n4 4\n4 4", "expected": "4", "hidden": true},
+      {"input": "2 11\n1 1\n10 100", "expected": "10", "hidden": true},
+      {"input": "1 1000000000000\n1000000 1", "expected": "1000000000000000000", "hidden": true},
+      {"input": "2 5\n7 5\n3 1", "expected": "7", "hidden": true},
+      {"input": "3 100\n6 7\n4 3\n9 20", "expected": "27", "hidden": true}
+    ],
+    "tags": ["binary-search", "math"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-pattern-recognition",
+    "title": "Escape the Lever-Controlled Maze",
+    "difficulty": "hard",
+    "estimated_minutes": 35,
+    "body_md": "A maze is a grid with these cells:\n\n- `S` start, `E` exit, `.` empty floor, `#` wall\n- `R` a red door, which can be entered only while the lever state is **0**\n- `B` a blue door, which can be entered only while the lever state is **1**\n- `L` a lever. **Every time** you step onto it, the state flips between 0 and 1.\n\nThe state starts at 0. In one move you step up, down, left or right. Print the minimum number of moves from `S` to `E`, or `-1` if it is impossible. Cells may be visited more than once.\n\n**Example**\n\nFor the single row `SLBE`: step onto the lever (state becomes 1), pass the blue door, reach the exit. The answer is `3`.",
+    "coding": {
+      "input_format": "Line 1: two integers R and C.\nNext R lines: a string of exactly C characters, one grid row each.",
+      "output_format": "One integer: the minimum number of moves, or -1.",
+      "constraints_md": "- 1 <= R, C <= 300\n- The grid contains exactly one S and exactly one E.\n- S behaves like empty floor after you leave it.\n- You cannot move outside the grid.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Every move costs the same, and you want the fewest moves. Which traversal fits?",
+      "Visiting a cell with state 0 is different from visiting it with state 1.",
+      "Search over (row, column, state). Decide whether a door is open using the state you have before stepping in."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "BFS over position and lever state",
+      "explanation_md": "Fewest moves in an unweighted grid suggests breadth-first search. The catch is that doors depend on the lever, so a position alone does not describe your situation. Treat each (row, column, state) triple as a separate node, giving at most twice as many nodes as cells. When expanding a node, skip walls and doors closed under the current state. Stepping onto a lever flips the state of the new node. The first time BFS removes any node standing on the exit gives the shortest distance.",
+      "code": "from collections import deque\nr, c = map(int, input().split())\ng = [input() for _ in range(r)]\nfor i in range(r):\n    for j in range(c):\n        if g[i][j] == 'S':\n            start = (i, j, 0)\ndist = {start: 0}\nq = deque([start])\nans = -1\nwhile q:\n    i, j, s = q.popleft()\n    if g[i][j] == 'E':\n        ans = dist[(i, j, s)]\n        break\n    for x, y in ((i+1, j), (i-1, j), (i, j+1), (i, j-1)):\n        if 0 <= x < r and 0 <= y < c:\n            ch = g[x][y]\n            if ch == '#' or (ch == 'R' and s == 1) or (ch == 'B' and s == 0):\n                continue\n            nxt = (x, y, s ^ 1 if ch == 'L' else s)\n            if nxt not in dist:\n                dist[nxt] = dist[(i, j, s)] + 1\n                q.append(nxt)\nprint(ans)",
+      "time_complexity": "O(R*C)",
+      "space_complexity": "O(R*C)"
+    },
+    "test_cases": [
+      {"input": "1 4\nSLBE", "expected": "3", "hidden": false},
+      {"input": "2 3\nSBE\nL..", "expected": "4", "hidden": false},
+      {"input": "1 3\nSBE", "expected": "-1", "hidden": false},
+      {"input": "1 2\nSE", "expected": "1", "hidden": true},
+      {"input": "1 4\nLSBE", "expected": "4", "hidden": true},
+      {"input": "1 5\nSLRBE", "expected": "-1", "hidden": true},
+      {"input": "3 3\nS#.\n##.\n..E", "expected": "-1", "hidden": true},
+      {"input": "2 5\nSRRRE\nL###.", "expected": "4", "hidden": true}
+    ],
+    "tags": ["bfs", "graphs", "state-space"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-lru-cache",
+    "title": "Recently Opened Files Menu",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "An editor shows a menu of at most `C` recently opened files. Each file has an integer ID.\n\nWhen a file is opened, it moves to the **front** of the menu (it is added if absent). If the menu then holds more than `C` files, the one at the back is removed.\n\nStarting with an empty menu, print its contents from front to back after all openings.\n\n**Example**\n\nFor `C = 3` and openings `1 2 3 1 4`, the final menu is `4 1 3`.",
+    "coding": {
+      "input_format": "Line 1: two integers C and N.\nLine 2: N space-separated integers, the file IDs in the order they are opened.",
+      "output_format": "One line: the IDs in the menu from most recent to least recent, separated by spaces.",
+      "constraints_md": "- 1 <= C <= 1000\n- 1 <= N <= 10000\n- -1000000000 <= ID <= 1000000000\n- A file never appears twice in the menu.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Keep the menu as an ordered list with the newest file first.",
+      "If the opened file is already listed, take it out before putting it at the front.",
+      "Only after inserting should you check whether the list is too long."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Ordered list simulation",
+      "explanation_md": "This is the recency rule behind an LRU cache, without stored values. Keep a list ordered from most recent to least recent. For each opening, remove the file if it is already present, then insert it at the front. If the list now exceeds the capacity, drop the last element, which is the least recently used one. With the small limits here, a plain list is fast enough. Larger limits would call for a hash map combined with a doubly linked list.",
+      "code": "c, n = map(int, input().split())\norder = []\nfor x in input().split():\n    if x in order:\n        order.remove(x)\n    order.insert(0, x)\n    if len(order) > c:\n        order.pop()\nprint(*order)",
+      "time_complexity": "O(N*C)",
+      "space_complexity": "O(N + C)"
+    },
+    "test_cases": [
+      {"input": "3 6\n1 2 3 1 4 2", "expected": "2 4 1", "hidden": false},
+      {"input": "1 1\n5", "expected": "5", "hidden": false},
+      {"input": "1 4\n1 2 3 4", "expected": "4", "hidden": false},
+      {"input": "5 3\n7 8 9", "expected": "9 8 7", "hidden": true},
+      {"input": "2 5\n6 6 6 6 6", "expected": "6", "hidden": true},
+      {"input": "3 5\n-1 -2 -3 -1 -4", "expected": "-4 -1 -3", "hidden": true},
+      {"input": "2 5\n1 2 1 3 1", "expected": "1 3", "hidden": true},
+      {"input": "4 8\n1 2 3 4 1 2 5 1", "expected": "1 5 2 4", "hidden": true}
+    ],
+    "tags": ["lru", "simulation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-lru-cache",
+    "title": "Page Cache Eviction Log",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "A server keeps at most `C` pages in memory using the **least recently used** policy. It starts empty and handles page requests one at a time.\n\n- If the page is in memory, it is a **hit** and the page becomes the most recently used.\n- Otherwise it is loaded. If memory is full, the least recently used page is evicted first.\n\nReport the number of hits and the evicted pages in the order they were evicted.\n\n**Example**\n\nFor `C = 2` and requests `1 2 1 3 2 1`, there is `1` hit and the evictions are `2 1 3`.",
+    "coding": {
+      "input_format": "Line 1: two integers C and N.\nLine 2: N space-separated integers, the requested page IDs.",
+      "output_format": "Line 1: the number of hits.\nLine 2: the evicted page IDs in order, separated by spaces, or the word NONE if nothing was evicted.",
+      "constraints_md": "- 1 <= C <= 100000\n- 1 <= N <= 100000\n- -1000000000 <= page ID <= 1000000000",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "You need to find a page quickly and also know which page was used longest ago.",
+      "A hash map gives fast lookup. A doubly linked list keeps the pages in order of use.",
+      "On a hit, move the page to the recent end. On a miss with full memory, remove from the old end."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Hash map with recency order",
+      "explanation_md": "An LRU cache needs constant-time lookup and constant-time reordering. Python's OrderedDict provides both, because it combines a hash table with a doubly linked list. Keep the oldest page at the front and the newest at the end. A hit moves the page to the end. A miss first checks whether the cache is full; if so, it pops the front page and records it in the log. The new page is then added at the end. In C, build the two structures yourself.",
+      "code": "from collections import OrderedDict\nc, n = map(int, input().split())\ncache = OrderedDict()\nhits = 0\nout = []\nfor x in input().split():\n    if x in cache:\n        hits += 1\n        cache.move_to_end(x)\n    else:\n        if len(cache) == c:\n            out.append(cache.popitem(last=False)[0])\n        cache[x] = True\nprint(hits)\nprint(' '.join(out) if out else 'NONE')",
+      "time_complexity": "O(N) on average",
+      "space_complexity": "O(N)"
+    },
+    "test_cases": [
+      {"input": "2 6\n1 2 1 3 2 1", "expected": "1\n2 1 3", "hidden": false},
+      {"input": "1 1\n4", "expected": "0\nNONE", "hidden": false},
+      {"input": "3 3\n1 2 3", "expected": "0\nNONE", "hidden": false},
+      {"input": "2 5\n7 7 7 7 7", "expected": "4\nNONE", "hidden": true},
+      {"input": "1 4\n1 2 1 2", "expected": "0\n1 2 1", "hidden": true},
+      {"input": "3 7\n1 2 3 1 4 1 2", "expected": "2\n2 3", "hidden": true},
+      {"input": "2 6\n-5 -6 -5 -7 -5 -6", "expected": "2\n-6 -7", "hidden": true},
+      {"input": "3 8\n1 2 3 4 1 2 3 4", "expected": "0\n1 2 3 4 1", "hidden": true}
+    ],
+    "tags": ["lru", "hashing", "linked-list"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-lru-cache",
+    "title": "LRU Store with Peek and Delete",
+    "difficulty": "medium",
+    "estimated_minutes": 25,
+    "body_md": "Build a key-value store holding at most `C` keys, with these operations:\n\n- `PUT k v`: set key `k` to `v` and make it the most recently used. If `k` is new and the store is full, first evict the least recently used key.\n- `GET k`: print the value, or `-1` if absent. A found key becomes the most recently used.\n- `PEEK k`: print the value, or `-1` if absent. It does **not** change the order.\n- `DEL k`: remove `k` if present.\n\nAfter all operations, print `STATE` followed by the keys from most to least recently used.\n\n**Example**\n\nWith `C = 2`: `PUT 1 10`, `PUT 2 20`, `PEEK 1` (prints `10`), `PUT 3 30` (evicts key 1), `GET 1` (prints `-1`). The last line is `STATE 3 2`.",
+    "coding": {
+      "input_format": "Line 1: two integers C and Q.\nNext Q lines: one operation each, in the form PUT k v, GET k, PEEK k or DEL k.",
+      "output_format": "One line for each GET and PEEK, then a final line: STATE followed by the keys from most to least recently used, separated by spaces. If the store is empty, print only STATE.",
+      "constraints_md": "- 1 <= C <= 100000\n- 1 <= Q <= 100000\n- 0 <= k, v <= 1000000000",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Combine a hash map for lookup with a doubly linked list for the order of use.",
+      "Only PUT and a successful GET move a key. PEEK must leave the list untouched.",
+      "Updating an existing key must never evict another key. Deleting must free a slot."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "OrderedDict with selective reordering",
+      "explanation_md": "An OrderedDict acts as a hash map joined to a doubly linked list, with the oldest key first. PUT moves an existing key to the end, or evicts the front key when a new key arrives at full capacity, and then stores the value. GET prints the value and moves a found key to the end. PEEK only reads. DEL removes the key wherever it sits, which a doubly linked list does in constant time. Finally, print the keys in reverse order.",
+      "code": "from collections import OrderedDict\nc, q = map(int, input().split())\nd = OrderedDict()\nfor _ in range(q):\n    p = input().split()\n    op, k = p[0], p[1]\n    if op == 'PUT':\n        if k in d:\n            d.move_to_end(k)\n        elif len(d) == c:\n            d.popitem(last=False)\n        d[k] = p[2]\n    elif op == 'DEL':\n        d.pop(k, None)\n    else:\n        print(d.get(k, -1))\n        if op == 'GET' and k in d:\n            d.move_to_end(k)\nprint('STATE', *reversed(d))",
+      "time_complexity": "O(Q) on average",
+      "space_complexity": "O(C)"
+    },
+    "test_cases": [
+      {"input": "2 5\nPUT 1 10\nPUT 2 20\nPEEK 1\nPUT 3 30\nGET 1", "expected": "10\n-1\nSTATE 3 2", "hidden": false},
+      {"input": "1 2\nGET 5\nPEEK 5", "expected": "-1\n-1\nSTATE", "hidden": false},
+      {"input": "2 5\nPUT 1 10\nPUT 2 20\nGET 1\nPUT 3 30\nGET 2", "expected": "10\n-1\nSTATE 3 1", "hidden": false},
+      {"input": "2 6\nPUT 1 1\nPUT 2 2\nDEL 1\nPUT 3 3\nGET 2\nGET 3", "expected": "2\n3\nSTATE 3 2", "hidden": true},
+      {"input": "2 5\nPUT 1 1\nPUT 2 2\nPUT 1 9\nPUT 3 3\nGET 1", "expected": "9\nSTATE 1 3", "hidden": true},
+      {"input": "1 4\nPUT 4 0\nGET 4\nDEL 4\nGET 4", "expected": "0\n-1\nSTATE", "hidden": true},
+      {"input": "3 3\nPUT 1 5\nDEL 2\nDEL 1", "expected": "STATE", "hidden": true},
+      {"input": "2 6\nPUT 1 7\nPUT 2 7\nPEEK 1\nPEEK 1\nPUT 3 7\nPEEK 1", "expected": "7\n7\n-1\nSTATE 3 2", "hidden": true}
+    ],
+    "tags": ["lru", "design", "linked-list"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-lru-cache",
+    "title": "LRU Cache with Expiring Entries",
+    "difficulty": "hard",
+    "estimated_minutes": 40,
+    "body_md": "A cache holds at most `C` entries, and every entry has a lifetime. Operations arrive at strictly increasing times.\n\n- `PUT t k v life`: store value `v` for key `k`. It expires at time `t + life`. The key becomes the most recently used.\n- `GET t k`: print the value of `k`, or `-1` if absent. A found key becomes the most recently used. Its expiry time does not change.\n\nBefore handling an operation at time `t`, **all** entries with expiry time `<= t` are removed. After that, if a `PUT` brings a new key and the cache is still full, evict the least recently used entry.\n\n**Example**\n\nWith `C = 2`: `PUT 1 1 10 100`, `PUT 2 2 20 3`, `PUT 6 3 30 100`. At time 6, key 2 has already expired, so key 1 is **not** evicted. Then `GET 7 1`, `GET 8 2`, `GET 9 3` print `10`, `-1`, `30`.",
+    "coding": {
+      "input_format": "Line 1: two integers C and Q.\nNext Q lines: either PUT t k v life or GET t k.",
+      "output_format": "One line for each GET operation: the value or -1.",
+      "constraints_md": "- 1 <= C, Q <= 100000\n- 1 <= t <= 1000000000, strictly increasing\n- 0 <= k, v <= 1000000000\n- 1 <= life <= 2000000000\n- Expiry times need 64-bit integers.\n- A PUT on an existing key replaces both its value and its expiry time.\n- The input contains at least one GET.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "The least recently used entry and the entry expiring soonest are usually different. You need both orders.",
+      "Keep the LRU structure, and also a min-heap ordered by expiry time.",
+      "A key can be stored again, leaving an old record in the heap. Check that a popped record still matches the current expiry before removing the key."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "LRU order plus expiry min-heap",
+      "explanation_md": "Two orderings are needed. An OrderedDict tracks recency and stores each value with its expiry time. A min-heap holds (expiry, key) pairs so expired entries can be found quickly. Before every operation, pop all heap records whose time has passed. A record may be stale because the key was updated or evicted, so delete the key only if its stored expiry matches. Then apply the normal LRU rules. Each PUT adds one heap record, so the total heap work stays logarithmic per operation.",
+      "code": "from collections import OrderedDict\nimport heapq\nc, q = map(int, input().split())\nd = OrderedDict()\nheap = []\nfor _ in range(q):\n    p = input().split()\n    op, t, k = p[0], int(p[1]), p[2]\n    while heap and heap[0][0] <= t:\n        e, old = heapq.heappop(heap)\n        if old in d and d[old][1] == e:\n            del d[old]\n    if op == 'PUT':\n        e = t + int(p[4])\n        if k in d:\n            d.move_to_end(k)\n        elif len(d) == c:\n            d.popitem(last=False)\n        d[k] = (p[3], e)\n        heapq.heappush(heap, (e, k))\n    elif k in d:\n        d.move_to_end(k)\n        print(d[k][0])\n    else:\n        print(-1)",
+      "time_complexity": "O(Q log Q)",
+      "space_complexity": "O(Q)"
+    },
+    "test_cases": [
+      {"input": "2 6\nPUT 1 1 10 100\nPUT 2 2 20 3\nPUT 6 3 30 100\nGET 7 1\nGET 8 2\nGET 9 3", "expected": "10\n-1\n30", "hidden": false},
+      {"input": "1 1\nGET 1 5", "expected": "-1", "hidden": false},
+      {"input": "1 3\nPUT 1 7 70 5\nGET 5 7\nGET 6 7", "expected": "70\n-1", "hidden": false},
+      {"input": "2 5\nPUT 1 1 1 50\nPUT 2 2 2 50\nGET 3 1\nPUT 4 3 3 50\nGET 5 2", "expected": "1\n-1", "hidden": true},
+      {"input": "2 5\nPUT 1 1 5 3\nPUT 2 1 6 100\nGET 4 1\nGET 50 1\nGET 102 1", "expected": "6\n6\n-1", "hidden": true},
+      {"input": "2 6\nPUT 1 1 5 100\nPUT 2 2 6 2\nGET 3 2\nPUT 5 3 7 100\nGET 6 1\nGET 7 3", "expected": "6\n5\n7", "hidden": true},
+      {"input": "1 4\nPUT 1 1 4 10\nPUT 2 2 5 10\nGET 3 1\nGET 4 2", "expected": "-1\n5", "hidden": true},
+      {"input": "2 4\nPUT 1 1 9 5\nGET 5 1\nGET 6 1\nGET 7 1", "expected": "9\n-1\n-1", "hidden": true}
+    ],
+    "tags": ["lru", "heap", "design"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-bitwise-operators",
+    "title": "Permission Flag Editor",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A user's permissions are stored as the bits of an integer `X`. Bit `0` is the least significant bit.\n\nApply `Q` operations in order:\n\n- `SET b`: turn bit `b` on\n- `CLEAR b`: turn bit `b` off\n- `TOGGLE b`: flip bit `b`\n\nPrint the final integer and the number of bits that are on.\n\n**Example**\n\nStart with `X = 5` (binary `101`). `SET 1` gives `7`, `CLEAR 0` gives `6`, `TOGGLE 3` gives `14` (binary `1110`). The output is `14 3`.",
+    "coding": {
+      "input_format": "Line 1: two integers X and Q.\nNext Q lines: an operation name (SET, CLEAR or TOGGLE) and a bit position b.",
+      "output_format": "One line: the final value of X and its number of 1 bits, separated by a space.",
+      "constraints_md": "- 0 <= X < 2^62\n- 1 <= Q <= 100000\n- 0 <= b <= 61\n- Use 64-bit integers, including when building the mask.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Build a mask that has only bit b turned on by using a shift.",
+      "Each operation matches one of OR, AND with an inverted mask, or XOR.",
+      "In languages with fixed-size integers, shift a 64-bit one, not a 32-bit one."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Single-bit masks",
+      "explanation_md": "For each operation, create a mask by shifting 1 left by b positions. OR with the mask turns the bit on without affecting others. AND with the inverted mask turns it off. XOR with the mask flips it. After all operations, count the 1 bits in the binary form of the result. In Java, C or C++, the shifted constant must be a 64-bit type, otherwise positions of 32 and above give wrong results.",
+      "code": "x, q = map(int, input().split())\nfor _ in range(q):\n    op, b = input().split()\n    m = 1 << int(b)\n    if op == 'SET':\n        x |= m\n    elif op == 'CLEAR':\n        x &= ~m\n    else:\n        x ^= m\nprint(x, bin(x).count('1'))",
+      "time_complexity": "O(Q)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "5 3\nSET 1\nCLEAR 0\nTOGGLE 3", "expected": "14 3", "hidden": false},
+      {"input": "0 1\nCLEAR 0", "expected": "0 0", "hidden": false},
+      {"input": "0 1\nSET 0", "expected": "1 1", "hidden": false},
+      {"input": "7 2\nSET 1\nSET 1", "expected": "7 3", "hidden": true},
+      {"input": "8 1\nCLEAR 1", "expected": "8 1", "hidden": true},
+      {"input": "0 2\nTOGGLE 5\nTOGGLE 5", "expected": "0 0", "hidden": true},
+      {"input": "0 1\nSET 40", "expected": "1099511627776 1", "hidden": true},
+      {"input": "15 4\nCLEAR 0\nCLEAR 1\nCLEAR 2\nCLEAR 3", "expected": "0 0", "hidden": true}
+    ],
+    "tags": ["bit-manipulation", "masks"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-bitwise-operators",
+    "title": "Arithmetic Versus Logical Right Shift",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "A register is `W` bits wide and stores signed integers in **two's complement**. For each query `W X K`, print:\n\n1. the `W`-bit pattern of `X`\n2. the signed value after an **arithmetic** right shift by `K` (copies of the sign bit enter from the left)\n3. the signed value after a **logical** right shift by `K` (zeros enter from the left)\n\nBoth results are read as `W`-bit two's complement numbers.\n\n**Example**\n\nFor `W = 8`, `X = -20`, `K = 2`: the pattern is `11101100`. The arithmetic shift gives `11111011`, which is `-5`. The logical shift gives `00111011`, which is `59`. The output is `11101100 -5 59`.",
+    "coding": {
+      "input_format": "Line 1: an integer Q.\nNext Q lines: three integers W, X and K.",
+      "output_format": "For each query, one line: the bit pattern (exactly W characters), the arithmetic shift result and the logical shift result, separated by spaces.",
+      "constraints_md": "- 1 <= Q <= 10000\n- 2 <= W <= 32\n- -2^(W-1) <= X <= 2^(W-1) - 1\n- 0 <= K < W\n- Use 64-bit integers to handle W = 32 safely.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A mask with W ones keeps exactly the bits that fit in the register.",
+      "The logical shift works on the masked, non-negative pattern.",
+      "After the logical shift, check the top bit of the W-bit result. It decides the sign, especially when K is 0."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Mask then reinterpret",
+      "explanation_md": "Applying AND with a mask of W ones converts X into its unsigned two's complement pattern. Printing that value with leading zeros gives the first output. Python's right shift on a signed integer preserves the sign, so X shifted by K is the arithmetic result. Shifting the unsigned pattern instead fills zeros from the left, giving the logical result. If bit W minus 1 of that result is still set, which happens when K is zero and X is negative, subtract 2 to the power W.",
+      "code": "q = int(input())\nfor _ in range(q):\n    w, x, k = map(int, input().split())\n    mask = (1 << w) - 1\n    u = x & mask\n    logical = u >> k\n    if logical >> (w - 1):\n        logical -= 1 << w\n    print(format(u, '0' + str(w) + 'b'), x >> k, logical)",
+      "time_complexity": "O(Q*W)",
+      "space_complexity": "O(W)"
+    },
+    "test_cases": [
+      {"input": "2\n8 -20 2\n8 20 2", "expected": "11101100 -5 59\n00010100 5 5", "hidden": false},
+      {"input": "1\n2 0 0", "expected": "00 0 0", "hidden": false},
+      {"input": "1\n8 -1 1", "expected": "11111111 -1 127", "hidden": false},
+      {"input": "1\n8 -128 7", "expected": "10000000 -1 1", "hidden": true},
+      {"input": "1\n8 -5 0", "expected": "11111011 -5 -5", "hidden": true},
+      {"input": "1\n4 7 3", "expected": "0111 0 0", "hidden": true},
+      {"input": "1\n32 -2147483648 1", "expected": "10000000000000000000000000000000 -1073741824 1073741824", "hidden": true},
+      {"input": "3\n5 -7 1\n5 -7 1\n16 -1 15", "expected": "11001 -4 12\n11001 -4 12\n1111111111111111 -1 1", "hidden": true}
+    ],
+    "tags": ["bit-manipulation", "twos-complement", "shifts"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-bitwise-operators",
+    "title": "Rotate and Invert a Register",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "A register of width `W` starts with the unsigned value `X`. Apply `Q` operations:\n\n- `ROL k`: rotate left by `k` positions. Bits leaving the left end re-enter on the right.\n- `ROR k`: rotate right by `k` positions.\n- `NOT`: flip all `W` bits.\n\nPrint the final value read as unsigned, then read as a signed two's complement number.\n\n**Example**\n\nFor `W = 8`, `X = 150` (`10010110`): `ROL 1` gives `00101101`, then `NOT` gives `11010010`. This is `210` unsigned and `-46` signed.",
+    "coding": {
+      "input_format": "Line 1: three integers W, X and Q.\nNext Q lines: ROL k, ROR k or NOT.",
+      "output_format": "One line: the unsigned value and the signed value, separated by a space.",
+      "constraints_md": "- 2 <= W <= 32\n- 0 <= X < 2^W\n- 1 <= Q <= 100000\n- 0 <= k <= 1000000000\n- Use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Rotating by W positions changes nothing, so reduce k first.",
+      "A left rotation combines a left shift and a right shift with OR, then keeps only W bits.",
+      "A right rotation can be written as a left rotation by a different amount."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Shift, combine and mask",
+      "explanation_md": "Keep the register as an unsigned number and use a mask of W ones. NOT is the complement of the value limited by the mask. For rotation, reduce k modulo W. A right rotation by k equals a left rotation by W minus k, again taken modulo W. A left rotation ORs the value shifted left by k with the value shifted right by W minus k, then applies the mask. At the end, if the top bit is set, subtract 2 to the power W for the signed reading.",
+      "code": "w, x, q = map(int, input().split())\nmask = (1 << w) - 1\nfor _ in range(q):\n    p = input().split()\n    if p[0] == 'NOT':\n        x = ~x & mask\n    else:\n        k = int(p[1]) % w\n        if p[0] == 'ROR':\n            k = (w - k) % w\n        x = ((x << k) | (x >> (w - k))) & mask\ns = x - (1 << w) if x >> (w - 1) else x\nprint(x, s)",
+      "time_complexity": "O(Q)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "8 150 2\nROL 1\nNOT", "expected": "210 -46", "hidden": false},
+      {"input": "2 0 1\nNOT", "expected": "3 -1", "hidden": false},
+      {"input": "8 1 1\nROR 1", "expected": "128 -128", "hidden": false},
+      {"input": "8 255 2\nROL 3\nROR 5", "expected": "255 -1", "hidden": true},
+      {"input": "4 9 1\nROL 4", "expected": "9 -7", "hidden": true},
+      {"input": "8 3 1\nROL 1000000000", "expected": "3 3", "hidden": true},
+      {"input": "32 0 1\nNOT", "expected": "4294967295 -1", "hidden": true},
+      {"input": "5 6 3\nROR 7\nNOT\nROL 2", "expected": "25 -7", "hidden": true}
+    ],
+    "tags": ["bit-manipulation", "rotation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-bitwise-operators",
+    "title": "Count Clash-Free Shift Pairs",
+    "difficulty": "hard",
+    "estimated_minutes": 35,
+    "body_md": "Each of `N` volunteers has a busy mask of 16 bits. Bit `b` is on if the volunteer is busy in time slot `b`.\n\nTwo volunteers are **clash-free** if no slot has both of them busy, meaning the bitwise AND of their masks is `0`.\n\nCount the pairs of volunteers `(i, j)` with `i < j` that are clash-free.\n\n**Example**\n\nFor masks `1 2 3 4`, the clash-free pairs are `(1,2)`, `(1,4)`, `(2,4)` and `(3,4)`, so the answer is `4`.",
+    "coding": {
+      "input_format": "Line 1: an integer N.\nLine 2: N space-separated integers, the masks.",
+      "output_format": "One integer: the number of clash-free pairs.",
+      "constraints_md": "- 1 <= N <= 100000\n- 0 <= mask <= 65535\n- The answer needs 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Checking every pair is too slow. A partner of x may only use bits that x does not use.",
+      "So you need, for the complement of x, how many masks are submasks of it.",
+      "Precompute these counts for all 65536 masks one bit at a time. Then think about a mask of 0 pairing with itself, and about counting each pair twice."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Sum over subsets DP",
+      "explanation_md": "A mask y is clash-free with x exactly when y is a submask of the 16-bit complement of x. Start with the frequency of each mask. Process the bits one at a time, adding the count of the mask without that bit into the mask containing it. Afterwards each entry holds the number of volunteers whose masks are its submasks. Summing the entry at each volunteer's complement counts ordered pairs. Only a zero mask matches itself, so subtract the number of zeros, then divide by two.",
+      "code": "n = int(input())\na = list(map(int, input().split()))\nB = 16\nf = [0] * (1 << B)\nfor x in a:\n    f[x] += 1\nfor b in range(B):\n    bit = 1 << b\n    for m in range(1 << B):\n        if m & bit:\n            f[m] += f[m ^ bit]\nfull = (1 << B) - 1\ntotal = sum(f[full ^ x] for x in a)\ntotal -= a.count(0)\nprint(total // 2)",
+      "time_complexity": "O(N + B * 2^B) with B = 16",
+      "space_complexity": "O(N + 2^B)"
+    },
+    "test_cases": [
+      {"input": "4\n1 2 3 4", "expected": "4", "hidden": false},
+      {"input": "1\n0", "expected": "0", "hidden": false},
+      {"input": "3\n0 0 0", "expected": "3", "hidden": false},
+      {"input": "4\n5 5 5 5", "expected": "0", "hidden": true},
+      {"input": "2\n65535 0", "expected": "1", "hidden": true},
+      {"input": "6\n1 2 4 8 16 32", "expected": "15", "hidden": true},
+      {"input": "5\n21845 43690 21845 43690 1", "expected": "6", "hidden": true},
+      {"input": "7\n0 7 8 15 16 3 12", "expected": "14", "hidden": true}
+    ],
+    "tags": ["bit-manipulation", "dp", "bitmask"]
+  }
+]

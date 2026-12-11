@@ -1,0 +1,470 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-priority-queue",
+    "title": "Order the Support Tickets",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A help desk receives `n` tickets. Each ticket has an id and an integer priority. A **larger** priority number means the ticket is more urgent.\n\nTickets are handled in this order:\n\n1. Higher priority first.\n2. If two tickets have the same priority, the id that comes first in alphabetical (dictionary) order goes first.\n\nPrint the ids in the order they are handled.\n\n**Example**\n\nInput:\n\n    4\n    bug 3\n    ui 5\n    db 3\n    api 5\n\nOutput:\n\n    api ui bug db\n\nPriority 5 comes first (`api` before `ui`), then priority 3 (`bug` before `db`).",
+    "coding": {
+      "input_format": "Line 1: integer n.\nNext n lines: an id (a string without spaces) and an integer priority, separated by one space.",
+      "output_format": "One line with the n ids in handling order, separated by single spaces.",
+      "constraints_md": "- 1 <= n <= 1000\n- id has 1 to 10 characters, only lowercase letters and digits\n- -10^9 <= priority <= 10^9\n- Ids are compared as plain strings (character by character), so `a10` comes before `a2`.\n- Ids are distinct.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A library heap is usually a min-heap. How can you make the most urgent ticket look like the smallest item?",
+      "Store each ticket as a pair or tuple so the heap compares priority first and the id second.",
+      "Negating the priority turns 'largest first' into 'smallest first'. Then repeatedly remove the top of the heap."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Min-heap with negated priority",
+      "explanation_md": "Python's heapq is a min-heap that compares tuples element by element. Pushing the tuple (-priority, id) makes the largest priority look smallest, and ties on priority are broken by the id string in dictionary order. After pushing all tickets, repeatedly pop the smallest tuple and record its id. Each push and pop costs O(log n), so the whole process takes O(n log n). The heap holds n items at most.",
+      "code": "import heapq\nn=int(input())\nh=[]\nfor _ in range(n):\n    a,b=input().split()\n    heapq.heappush(h,(-int(b),a))\nr=[]\nwhile h:\n    r.append(heapq.heappop(h)[1])\nprint(' '.join(r))",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "4\nbug 3\nui 5\ndb 3\napi 5", "expected": "api ui bug db", "hidden": false},
+      {"input": "1\nx 1", "expected": "x", "hidden": false},
+      {"input": "3\na -2\nb 0\nc -5", "expected": "b a c", "hidden": false},
+      {"input": "3\nzeta 7\nalpha 7\nmid 7", "expected": "alpha mid zeta", "hidden": true},
+      {"input": "3\na1 2\na10 2\na2 2", "expected": "a1 a10 a2", "hidden": true},
+      {"input": "3\np 1000000000\nq -1000000000\nr 999999999", "expected": "p r q", "hidden": true},
+      {"input": "5\ne 5\nd 4\nc 3\nb 2\na 1", "expected": "e d c b a", "hidden": true},
+      {"input": "5\nt1 2\nt2 2\nt3 9\nt4 -1\nt5 2", "expected": "t3 t1 t2 t5 t4", "hidden": true}
+    ],
+    "tags": ["heap", "custom-ordering"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-priority-queue",
+    "title": "Least-Loaded Server Dispatcher",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A dispatcher has `k` servers numbered `1..k`. All servers start with load 0. Jobs arrive one by one in the given order, and each job has a duration.\n\nEach job is sent to the server with the **smallest current load** (the sum of the durations already given to it). If several servers have the same smallest load, choose the one with the **smallest number**. After assignment, that server's load grows by the job's duration.\n\nPrint the server number chosen for every job.\n\n**Example**\n\nInput:\n\n    3 5\n    4 2 7 1 3\n\nOutput:\n\n    1 2 3 2 2\n\nLoads after each job: (4,0,0), (4,2,0), (4,2,7), (4,3,7), (4,6,7).",
+    "coding": {
+      "input_format": "Line 1: two integers k and n.\nLine 2: n integers, the job durations in arrival order.",
+      "output_format": "One line with n integers: the server number for each job, separated by single spaces.",
+      "constraints_md": "- 1 <= k <= 1000\n- 1 <= n <= 100000\n- 1 <= duration <= 10^9\n- Loads can exceed 32 bits, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "You need the server with the smallest load again and again, and loads keep changing. Which data structure gives the minimum quickly?",
+      "Keep (load, server number) pairs in a min-heap. Comparing pairs automatically applies the tie rule.",
+      "For every job, remove the top pair, record its server number, then push it back with the load increased by the job's duration."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Min-heap of (load, index)",
+      "explanation_md": "Put every server in a min-heap as the pair (load, number), all with load 0. For each job, pop the smallest pair. Tuple comparison means the lowest load wins, and equal loads are decided by the smaller server number, exactly as the statement demands. Record the number, then push the server back with load plus the job duration. Each job costs O(log k), so the total is O((k + n) log k).",
+      "code": "import heapq\nk,n=map(int,input().split())\nd=list(map(int,input().split()))\nh=[(0,i) for i in range(1,k+1)]\nheapq.heapify(h)\nr=[]\nfor x in d:\n    l,i=heapq.heappop(h)\n    r.append(i)\n    heapq.heappush(h,(l+x,i))\nprint(' '.join(map(str,r)))",
+      "time_complexity": "O((k + n) log k)",
+      "space_complexity": "O(k + n)"
+    },
+    "test_cases": [
+      {"input": "3 5\n4 2 7 1 3", "expected": "1 2 3 2 2", "hidden": false},
+      {"input": "1 3\n5 5 5", "expected": "1 1 1", "hidden": false},
+      {"input": "2 4\n3 3 3 3", "expected": "1 2 1 2", "hidden": false},
+      {"input": "4 2\n10 10", "expected": "1 2", "hidden": true},
+      {"input": "2 3\n1000000000 1000000000 1000000000", "expected": "1 2 1", "hidden": true},
+      {"input": "3 6\n1 1 1 1 1 1", "expected": "1 2 3 1 2 3", "hidden": true},
+      {"input": "2 5\n9 1 1 1 1", "expected": "1 2 2 2 2", "hidden": true},
+      {"input": "3 4\n5 5 2 2", "expected": "1 2 3 3", "hidden": true}
+    ],
+    "tags": ["heap", "simulation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-priority-queue",
+    "title": "Single Clerk Shortest-Job-First Waiting",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "One clerk serves customers. Customer `i` arrives at time `a_i` and needs `d_i` time units of service. The clerk is free at time 0 and serves one customer at a time without interruption.\n\nWhenever the clerk becomes free, they pick, among the customers that have **already arrived** (arrival time <= current time), the one with the **smallest service duration**. Ties are broken in favour of the customer listed earlier in the input. If nobody is waiting, the clerk stays idle until the next customer arrives.\n\nA customer's waiting time is (time service starts) - (arrival time). Print the **sum** of waiting times of all customers.\n\n**Example**\n\nInput:\n\n    3\n    0 5\n    1 3\n    2 1\n\nOutput:\n\n    8\n\nCustomer 1 is served at 0 (wait 0). At time 5 both others are waiting, so the shorter job (duration 1) goes next and starts at 5 (wait 3). The last one starts at 6 (wait 5). Total 8.",
+    "coding": {
+      "input_format": "Line 1: integer n.\nNext n lines: two integers a_i and d_i (arrival time and duration). Arrival times are in non-decreasing order.",
+      "output_format": "One integer: the total waiting time.",
+      "constraints_md": "- 1 <= n <= 100000\n- 0 <= a_i <= 10^9, a_i <= a_(i+1)\n- 1 <= d_i <= 10^9\n- The total can exceed 32 bits, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Simulate the clock. At each moment the clerk is free, which customers are available to choose from?",
+      "Keep available customers in a min-heap ordered by (duration, input position). Push every customer whose arrival time is not later than the clock.",
+      "If the heap is empty, jump the clock forward to the next arrival. Otherwise pop the best customer, add (clock - arrival) to the answer, and advance the clock by the duration."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Event simulation with a min-heap",
+      "explanation_md": "Keep a clock t and a pointer i into the arrival-sorted list. Whenever the clerk is free, if the heap is empty, move t forward to the next arrival. Push every customer with arrival <= t into a min-heap keyed by (duration, index). Pop the top, add t minus its arrival to the total, and advance t by its duration. Every customer is pushed and popped once, so the running time is O(n log n).",
+      "code": "import heapq\nn=int(input())\nc=[]\nfor _ in range(n):\n    a,d=map(int,input().split())\n    c.append((a,d))\nh=[]\nt=0\ni=0\nw=0\nwhile i<n or h:\n    if not h and t<c[i][0]:\n        t=c[i][0]\n    while i<n and c[i][0]<=t:\n        heapq.heappush(h,(c[i][1],i))\n        i+=1\n    d,j=heapq.heappop(h)\n    w+=t-c[j][0]\n    t+=d\nprint(w)",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "3\n0 5\n1 3\n2 1", "expected": "8", "hidden": false},
+      {"input": "1\n4 10", "expected": "0", "hidden": false},
+      {"input": "3\n0 2\n5 2\n5 1", "expected": "1", "hidden": false},
+      {"input": "3\n0 4\n0 4\n0 4", "expected": "12", "hidden": true},
+      {"input": "4\n0 1000000000\n0 1000000000\n0 1000000000\n0 1000000000", "expected": "6000000000", "hidden": true},
+      {"input": "3\n0 1\n10 3\n11 1", "expected": "2", "hidden": true},
+      {"input": "4\n0 10\n1 10\n2 1\n3 5", "expected": "31", "hidden": true},
+      {"input": "4\n0 3\n1 2\n2 2\n2 2", "expected": "10", "hidden": true}
+    ],
+    "tags": ["heap", "simulation", "scheduling"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-priority-queue",
+    "title": "Half-Price Toll Coupon",
+    "difficulty": "hard",
+    "estimated_minutes": 25,
+    "body_md": "A country has `n` cities connected by `m` two-way toll roads. Using a road costs its toll `w`. You travel from city `1` to city `n`.\n\nYou own **one coupon**. You may use it on **at most one road traversal** during the trip; that traversal then costs `w // 2` (integer division, rounding down) instead of `w`.\n\nPrint the minimum total cost to get from city 1 to city n, or `-1` if city n cannot be reached.\n\n**Example**\n\nInput:\n\n    4 4\n    1 2 10\n    2 4 10\n    1 3 4\n    3 4 30\n\nOutput:\n\n    15\n\nRoute 1-2-4 costs 20 normally. Using the coupon on one of the two roads gives 5 + 10 = 15.",
+    "coding": {
+      "input_format": "Line 1: two integers n and m.\nNext m lines: three integers u, v, w describing a two-way road between cities u and v with toll w.",
+      "output_format": "One integer: the minimum cost, or -1 if unreachable.",
+      "constraints_md": "- 2 <= n <= 1000\n- 1 <= m <= 3000\n- 1 <= u, v <= n\n- 1 <= w <= 10^9\n- Several roads may connect the same pair of cities.\n- Totals can exceed 32 bits, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Plain shortest path is not enough: the best route may not be the cheapest one without a coupon. Think about what extra information a state needs to remember.",
+      "Use states (city, coupon used or not). Each state has its own best known distance, so you need two distance values per city.",
+      "Run Dijkstra with a priority queue over these states. From (u, 0) you can pay full price and stay at 0, or pay w // 2 and move to state 1. From (u, 1) you can only pay full price. The answer is the smaller of the two distances at city n."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Dijkstra on (city, coupon-used) states",
+      "explanation_md": "Treat each (city, used) pair as a graph node, with used being 0 or 1. Run Dijkstra with a min-heap. From a state with the coupon unused, every road can be taken at full price (stay unused) or at half price (move to used). From a used state, only full price applies. The best cost to reach city n is the smaller of its two state distances. If both are infinite, print -1. There are 2n states and 4m transitions, so the time is O(m log n).",
+      "code": "import heapq\nn,m=map(int,input().split())\ng=[[] for _ in range(n+1)]\nfor _ in range(m):\n    u,v,w=map(int,input().split())\n    g[u].append((v,w))\n    g[v].append((u,w))\nINF=float('inf')\ndist=[[INF,INF] for _ in range(n+1)]\ndist[1][0]=0\nh=[(0,1,0)]\nwhile h:\n    d,u,c=heapq.heappop(h)\n    if d>dist[u][c]:\n        continue\n    for v,w in g[u]:\n        nd=d+w\n        if nd<dist[v][c]:\n            dist[v][c]=nd\n            heapq.heappush(h,(nd,v,c))\n        if c==0:\n            nd=d+w//2\n            if nd<dist[v][1]:\n                dist[v][1]=nd\n                heapq.heappush(h,(nd,v,1))\nr=min(dist[n])\nprint(-1 if r==INF else r)",
+      "time_complexity": "O(m log n)",
+      "space_complexity": "O(n + m)"
+    },
+    "test_cases": [
+      {"input": "4 4\n1 2 10\n2 4 10\n1 3 4\n3 4 30", "expected": "15", "hidden": false},
+      {"input": "2 1\n1 2 7", "expected": "3", "hidden": false},
+      {"input": "3 1\n1 2 5", "expected": "-1", "hidden": false},
+      {"input": "3 3\n1 2 5\n2 3 5\n1 3 11", "expected": "5", "hidden": true},
+      {"input": "3 3\n1 2 1\n2 3 100\n1 3 150", "expected": "51", "hidden": true},
+      {"input": "4 3\n1 2 1000000000\n2 3 1000000000\n3 4 1000000000", "expected": "2500000000", "hidden": true},
+      {"input": "2 1\n1 2 1", "expected": "0", "hidden": true},
+      {"input": "4 4\n1 2 5\n2 4 5\n1 3 1\n3 4 10", "expected": "6", "hidden": true}
+    ],
+    "tags": ["heap", "dijkstra", "graph"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-tree-traversals",
+    "title": "Preorder Reading of a Family Tree",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A binary tree is given in **level order**. Missing children are written as `#`. The children of a `#` are not listed, and trailing `#` tokens are omitted.\n\nPrint the **preorder** traversal of the tree (node, then left subtree, then right subtree).\n\n**Example**\n\nInput:\n\n    1 2 3 4 5\n\nThe tree has root 1 with children 2 and 3, and node 2 has children 4 and 5.\n\nOutput:\n\n    1 2 4 5 3",
+    "coding": {
+      "input_format": "One line: space-separated tokens in level order. Each token is an integer or `#` for a missing child. The first token is always an integer (the tree is never empty).",
+      "output_format": "One line: the preorder values separated by single spaces.",
+      "constraints_md": "- 1 <= number of nodes <= 1000\n- -10^9 <= value <= 10^9\n- Values may repeat.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "First build the tree: process the tokens with a queue, giving each node taken from the queue its next two tokens as left and right children.",
+      "Preorder visits a node before its children, and the left subtree before the right subtree.",
+      "To avoid deep recursion you can use a stack: pop a node, record it, then push its right child first and its left child second so the left one is popped next."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Queue build, stack preorder",
+      "explanation_md": "Build the tree by walking the tokens with a queue: for each node taken from the queue, the next token is its left child and the following token is its right child, with # meaning none. Then run an iterative preorder with a stack. Pop a node, append its value, push the right child, then push the left child, so the left subtree is processed before the right one. Every node is handled once, so the time is O(n).",
+      "code": "class N:\n    def __init__(s,v):\n        s.v=v\n        s.l=None\n        s.r=None\nt=input().split()\nroot=N(int(t[0]))\nq=[root]\nh=0\ni=1\nwhile h<len(q) and i<len(t):\n    x=q[h]\n    h+=1\n    if t[i]!='#':\n        x.l=N(int(t[i]))\n        q.append(x.l)\n    i+=1\n    if i<len(t) and t[i]!='#':\n        x.r=N(int(t[i]))\n        q.append(x.r)\n    i+=1\nst=[root]\nr=[]\nwhile st:\n    x=st.pop()\n    r.append(x.v)\n    if x.r:\n        st.append(x.r)\n    if x.l:\n        st.append(x.l)\nprint(' '.join(map(str,r)))",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "1 2 3 4 5", "expected": "1 2 4 5 3", "hidden": false},
+      {"input": "7", "expected": "7", "hidden": false},
+      {"input": "5 # 8 # 9", "expected": "5 8 9", "hidden": false},
+      {"input": "-1 -2 -3", "expected": "-1 -2 -3", "hidden": true},
+      {"input": "1 2 # 3 # 4", "expected": "1 2 3 4", "hidden": true},
+      {"input": "4 4 4 4 4 4 4", "expected": "4 4 4 4 4 4 4", "hidden": true},
+      {"input": "10 5 15 3 7 # 20", "expected": "10 5 3 7 15 20", "hidden": true},
+      {"input": "8 3 10 1 6 # 14 # # 4 7 13", "expected": "8 3 1 6 4 7 10 14 13", "hidden": true}
+    ],
+    "tags": ["binary-tree", "preorder", "stack"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-tree-traversals",
+    "title": "Postorder Subtree Sums",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A binary tree is given in level order, with `#` for a missing child (children of `#` are not listed, trailing `#` tokens are omitted).\n\nThe **subtree sum** of a node is the sum of the values of that node and everything below it. Visit the nodes in **postorder** (left subtree, right subtree, node) and print the subtree sum of each visited node.\n\n**Example**\n\nInput:\n\n    1 2 3 4 5\n\nPostorder of nodes is 4, 5, 2, 3, 1 with subtree sums 4, 5, 11, 3, 15.\n\nOutput:\n\n    4 5 11 3 15",
+    "coding": {
+      "input_format": "One line: space-separated tokens in level order. Each token is an integer or `#`. The first token is always an integer.",
+      "output_format": "One line: the subtree sums in postorder of the nodes, separated by single spaces.",
+      "constraints_md": "- 1 <= number of nodes <= 500\n- -10^9 <= value <= 10^9\n- Subtree sums can exceed 32 bits, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A node's subtree sum needs the sums of its two children first. Which traversal order finishes children before the parent?",
+      "Write a recursive function that returns the sum of a subtree and returns 0 for an empty subtree.",
+      "In that function, compute the left sum, then the right sum, add the node's own value, and only then append the result to the output list."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Recursive postorder returning sums",
+      "explanation_md": "Postorder visits both children before the node, which is exactly when the subtree sum becomes known. Define go(x) to return 0 for an empty subtree. Otherwise compute the left sum, the right sum, add the node's value, append that total to the output list, and return it to the parent. Each node is visited once, so the time is O(n). The recursion depth is at most the tree height, which is bounded by 500 here.",
+      "code": "class N:\n    def __init__(s,v):\n        s.v=v\n        s.l=None\n        s.r=None\nt=input().split()\nroot=N(int(t[0]))\nq=[root]\nh=0\ni=1\nwhile h<len(q) and i<len(t):\n    x=q[h]\n    h+=1\n    if t[i]!='#':\n        x.l=N(int(t[i]))\n        q.append(x.l)\n    i+=1\n    if i<len(t) and t[i]!='#':\n        x.r=N(int(t[i]))\n        q.append(x.r)\n    i+=1\nr=[]\ndef go(x):\n    if x is None:\n        return 0\n    s=go(x.l)+go(x.r)+x.v\n    r.append(s)\n    return s\ngo(root)\nprint(' '.join(map(str,r)))",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "1 2 3 4 5", "expected": "4 5 11 3 15", "hidden": false},
+      {"input": "9", "expected": "9", "hidden": false},
+      {"input": "5 -2 3", "expected": "-2 3 6", "hidden": false},
+      {"input": "1 # 2 # 3", "expected": "3 5 6", "hidden": true},
+      {"input": "0 0 0 0", "expected": "0 0 0 0", "hidden": true},
+      {"input": "1000000000 1000000000 1000000000 1000000000 1000000000", "expected": "1000000000 1000000000 3000000000 1000000000 5000000000", "hidden": true},
+      {"input": "10 -5 -5 2 3 # 4", "expected": "2 3 0 4 -1 9", "hidden": true},
+      {"input": "6 # 7 8 #", "expected": "8 15 21", "hidden": true}
+    ],
+    "tags": ["binary-tree", "postorder", "recursion"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-tree-traversals",
+    "title": "Inorder Successor Queries",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A binary tree (not necessarily a search tree) with **distinct positive** values is given in level order, using `#` for a missing child (children of `#` are not listed, trailing `#` tokens are omitted).\n\nIn the **inorder** traversal (left, node, right), the *successor* of a value is the value that comes right after it. For each query value, print its successor, or `-1` if it is the last value in the inorder traversal.\n\n**Example**\n\nInput:\n\n    1 2 3 4 5\n    3\n    4\n    5\n    3\n\nInorder is 4 2 5 1 3. Successors: 4 gives 2, 5 gives 1, 3 gives -1.\n\nOutput:\n\n    2\n    1\n    -1",
+    "coding": {
+      "input_format": "Line 1: the tree tokens in level order.\nLine 2: integer q, the number of queries.\nNext q lines: one integer each, a value that exists in the tree.",
+      "output_format": "q lines, each with the successor of the corresponding query, or -1.",
+      "constraints_md": "- 1 <= number of nodes <= 1000\n- 1 <= value <= 10^9, all values distinct\n- 1 <= q <= 100\n- Every queried value is present in the tree.\n- The tree is not necessarily ordered, so do not assume the successor is the next larger value.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "The successor is simply the next element in the inorder sequence. Can you produce that sequence once and answer every query from it?",
+      "Do an inorder traversal with an explicit stack: go left as far as possible, pop and record a node, then move to its right child and repeat.",
+      "After you have the inorder list, store for each value the value after it (or -1 for the last) in a dictionary, then answer each query by lookup."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Iterative inorder plus lookup table",
+      "explanation_md": "Build the tree, then run an iterative inorder traversal with a stack: push nodes while moving left, pop one, record it, and continue with its right child. The recorded list is the inorder sequence. Since values are distinct, map each value to the next element of the list, using -1 for the last element. Each query is then a dictionary lookup. Building and traversing take O(n) and the queries take O(q).",
+      "code": "class N:\n    def __init__(s,v):\n        s.v=v\n        s.l=None\n        s.r=None\nt=input().split()\nroot=N(int(t[0]))\nq=[root]\nh=0\ni=1\nwhile h<len(q) and i<len(t):\n    x=q[h]\n    h+=1\n    if t[i]!='#':\n        x.l=N(int(t[i]))\n        q.append(x.l)\n    i+=1\n    if i<len(t) and t[i]!='#':\n        x.r=N(int(t[i]))\n        q.append(x.r)\n    i+=1\nr=[]\nst=[]\nx=root\nwhile st or x:\n    while x:\n        st.append(x)\n        x=x.l\n    x=st.pop()\n    r.append(x.v)\n    x=x.r\nnxt={}\nfor i in range(len(r)):\n    nxt[r[i]]=r[i+1] if i+1<len(r) else -1\nk=int(input())\nout=[]\nfor _ in range(k):\n    out.append(str(nxt[int(input())]))\nprint('\\n'.join(out))",
+      "time_complexity": "O(n + q)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "1 2 3 4 5\n3\n4\n5\n3", "expected": "2\n1\n-1", "hidden": false},
+      {"input": "7\n1\n7", "expected": "-1", "hidden": false},
+      {"input": "5 3 8 2 4 7 9\n4\n2\n3\n4\n9", "expected": "3\n4\n5\n-1", "hidden": false},
+      {"input": "10 30 20 5 # 1\n3\n30\n10\n20", "expected": "10\n1\n-1", "hidden": true},
+      {"input": "4 3 # 2 # 1\n2\n1\n4", "expected": "2\n-1", "hidden": true},
+      {"input": "1 # 2 # 3 # 4\n2\n3\n1", "expected": "4\n2", "hidden": true},
+      {"input": "1000000000 1 999999999\n3\n1\n1000000000\n999999999", "expected": "1000000000\n999999999\n-1", "hidden": true},
+      {"input": "6 2 9 1 4\n3\n4\n4\n6", "expected": "6\n6\n9", "hidden": true}
+    ],
+    "tags": ["binary-tree", "inorder", "stack"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-tree-traversals",
+    "title": "Do These Three Traversals Match One Tree?",
+    "difficulty": "hard",
+    "estimated_minutes": 25,
+    "body_md": "You are given three sequences of length `n`. Within each sequence all values are distinct. Decide whether there exists **one** binary tree whose preorder traversal is the first sequence, whose inorder traversal is the second, and whose postorder traversal is the third.\n\nPrint `YES` if such a tree exists, otherwise `NO`.\n\n**Example 1**\n\nInput:\n\n    5\n    1 2 4 5 3\n    4 2 5 1 3\n    4 5 2 3 1\n\nOutput:\n\n    YES\n\n**Example 2**\n\nInput:\n\n    2\n    1 2\n    2 1\n    1 2\n\nOutput:\n\n    NO\n\nIn Example 2 the postorder would have to end with the root, but the preorder says the root is 1 while the postorder ends with 2.",
+    "coding": {
+      "input_format": "Line 1: integer n.\nLine 2: n integers, the preorder sequence.\nLine 3: n integers, the inorder sequence.\nLine 4: n integers, the postorder sequence.",
+      "output_format": "A single word: YES or NO.",
+      "constraints_md": "- 1 <= n <= 300\n- -10^9 <= value <= 10^9\n- Values are distinct within each of the three lines, but the three lines may contain different sets of values (then the answer is NO).",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "In a valid tree the first preorder value and the last postorder value must both be the root. What else can you read off from the root's position in the inorder sequence?",
+      "If the root sits at index k in the inorder sequence, exactly k nodes form the left subtree. Use k to cut all three sequences into a left part and a right part.",
+      "Check the pieces recursively: an empty piece is fine, and each non-empty piece must satisfy the same root rule. Make sure the root actually appears in the inorder sequence."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Recursive split by inorder position",
+      "explanation_md": "Write a recursive check on three equal-length lists. An empty triple is valid. Otherwise the preorder's first value must equal the postorder's last value and must occur in the inorder list. If it occurs at index k, the left subtree has k nodes, so the preorder slice 1 to k, inorder slice before k and postorder slice before k must be valid together, and the remaining slices must be valid for the right subtree. If every level passes, the tree built this way matches all three orders. The time is O(n^2) because of slicing.",
+      "code": "n=int(input())\np=list(map(int,input().split()))\ni=list(map(int,input().split()))\nq=list(map(int,input().split()))\ndef ok(p,i,q):\n    if not p:\n        return True\n    if p[0]!=q[-1] or p[0] not in i:\n        return False\n    k=i.index(p[0])\n    return ok(p[1:1+k],i[:k],q[:k]) and ok(p[1+k:],i[k+1:],q[k:-1])\nprint('YES' if ok(p,i,q) else 'NO')",
+      "time_complexity": "O(n^2)",
+      "space_complexity": "O(n^2)"
+    },
+    "test_cases": [
+      {"input": "5\n1 2 4 5 3\n4 2 5 1 3\n4 5 2 3 1", "expected": "YES", "hidden": false},
+      {"input": "1\n5\n5\n5", "expected": "YES", "hidden": false},
+      {"input": "3\n1 2 3\n2 1 3\n3 2 1", "expected": "NO", "hidden": false},
+      {"input": "2\n1 2\n2 1\n1 2", "expected": "NO", "hidden": true},
+      {"input": "3\n1 2 3\n2 1 4\n2 4 1", "expected": "NO", "hidden": true},
+      {"input": "4\n1 2 3 4\n4 3 2 1\n4 3 2 1", "expected": "YES", "hidden": true},
+      {"input": "6\n10 5 3 7 15 20\n3 5 7 10 15 20\n3 7 5 20 15 10", "expected": "YES", "hidden": true},
+      {"input": "6\n10 5 3 7 15 20\n3 5 7 10 15 20\n7 3 5 20 15 10", "expected": "NO", "hidden": true}
+    ],
+    "tags": ["binary-tree", "recursion", "traversal-validation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-one-dimensional-dp",
+    "title": "Stair Climbing with Steps 1, 2 and 4",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A staircase has `n` steps. In one move you may climb exactly 1, 2 or 4 steps. Count the number of different sequences of moves that take you from the ground exactly to step `n`.\n\nTwo sequences are different if they differ in the order or the sizes of moves.\n\n**Example**\n\nInput:\n\n    4\n\nOutput:\n\n    6\n\nThe sequences are 1+1+1+1, 1+1+2, 1+2+1, 2+1+1, 2+2 and 4.",
+    "coding": {
+      "input_format": "One line: integer n.",
+      "output_format": "One integer: the number of move sequences.",
+      "constraints_md": "- 1 <= n <= 50\n- The answer can exceed 32 bits, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Think about the very last move. Which positions could you have been standing on just before it?",
+      "Let ways[i] be the number of sequences reaching step i. Then ways[i] is the sum of ways for the steps from which a legal move lands on i.",
+      "Start from ways[0] = 1 (one way to stay on the ground), be careful not to look at negative indices, and fill the table upward to n."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Bottom-up counting table",
+      "explanation_md": "Let ways[i] be the number of move sequences that end exactly on step i, with ways[0] = 1 for the empty sequence. The last move was of size 1, 2 or 4, so ways[i] equals ways[i-1] plus ways[i-2] if i is at least 2, plus ways[i-4] if i is at least 4. Fill the table from 1 to n and print ways[n]. This takes O(n) time and O(n) space.",
+      "code": "n=int(input())\nw=[0]*(n+1)\nw[0]=1\nfor i in range(1,n+1):\n    w[i]=w[i-1]\n    if i>=2:\n        w[i]+=w[i-2]\n    if i>=4:\n        w[i]+=w[i-4]\nprint(w[n])",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "1", "expected": "1", "hidden": false},
+      {"input": "4", "expected": "6", "hidden": false},
+      {"input": "5", "expected": "10", "hidden": false},
+      {"input": "2", "expected": "2", "hidden": true},
+      {"input": "3", "expected": "3", "hidden": true},
+      {"input": "10", "expected": "169", "hidden": true},
+      {"input": "20", "expected": "46754", "hidden": true},
+      {"input": "30", "expected": "12950466", "hidden": true}
+    ],
+    "tags": ["dp", "counting"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-one-dimensional-dp",
+    "title": "Donation Boxes with a Two-Box Gap",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "Boxes stand in a row, and box `i` holds `a_i` coins (which may be negative: a box can contain an IOU). You may collect from any set of boxes, but any two collected boxes must be **at least 3 positions apart**, meaning at least two boxes are skipped between them. Collecting from no box at all is allowed and gives 0.\n\nPrint the maximum total you can obtain.\n\n**Example**\n\nInput:\n\n    6\n    5 1 1 6 1 1\n\nOutput:\n\n    11\n\nTake the first box (5) and the fourth box (6).",
+    "coding": {
+      "input_format": "Line 1: integer n.\nLine 2: n integers a_1 ... a_n.",
+      "output_format": "One integer: the maximum total.",
+      "constraints_md": "- 1 <= n <= 100000\n- -10^9 <= a_i <= 10^9\n- The total can exceed 32 bits, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Let best[i] be the answer using only the first i boxes. Think about whether box i is collected or not.",
+      "If box i is not collected, the answer is best[i-1]. If it is collected, the previous collected box must be at least 3 positions earlier.",
+      "That means the previous part can only use the first i-3 boxes (or none, when i < 3). Take the larger of the two options, and remember the empty choice is worth 0."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Prefix DP with a three-step look-back",
+      "explanation_md": "Let dp[i] be the best total using only the first i boxes, with dp[0] = 0. For box i there are two choices. Skip it and keep dp[i-1]. Or collect it: its value plus the best result among the first i-3 boxes, because the previous collected box must be at least three positions earlier. When i is less than 3 there is nothing before, so add 0. Take the maximum. Because dp never goes below 0, the empty choice is covered. One pass gives O(n) time.",
+      "code": "n=int(input())\na=list(map(int,input().split()))\ndp=[0]*(n+1)\nfor i in range(1,n+1):\n    prev=dp[i-3] if i>=3 else 0\n    dp[i]=max(dp[i-1],a[i-1]+prev)\nprint(dp[n])",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "6\n5 1 1 6 1 1", "expected": "11", "hidden": false},
+      {"input": "1\n7", "expected": "7", "hidden": false},
+      {"input": "3\n-4 -1 -9", "expected": "0", "hidden": false},
+      {"input": "7\n2 2 2 2 2 2 2", "expected": "6", "hidden": true},
+      {"input": "5\n4 5 4 1 5", "expected": "10", "hidden": true},
+      {"input": "4\n1000000000 1 1 1000000000", "expected": "2000000000", "hidden": true},
+      {"input": "7\n-3 8 -2 -2 9 -5 4", "expected": "17", "hidden": true},
+      {"input": "2\n5 6", "expected": "6", "hidden": true}
+    ],
+    "tags": ["dp", "house-robber-variant"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-one-dimensional-dp",
+    "title": "Decode Digits with Codes up to 34",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A secret system uses the numbers `1` to `34` as codes, each standing for a different symbol. A message is written as a string of digits with the codes glued together. Count in how many ways the string can be cut into valid codes.\n\nRules for a valid code:\n\n- It is the decimal number of a piece of the string, from 1 to 34.\n- It has **no leading zero** (so `05` and `0` are invalid).\n\nIf no split is possible, print 0.\n\n**Example**\n\nInput:\n\n    123\n\nOutput:\n\n    3\n\nThe splits are 1|2|3, 12|3 and 1|23.",
+    "coding": {
+      "input_format": "One line: a string of digits (no spaces).",
+      "output_format": "One integer: the number of valid ways.",
+      "constraints_md": "- 1 <= length of the string <= 60\n- The string may start with 0 or contain zeros.\n- The answer fits in a 64-bit integer.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Let ways[i] be the number of ways to decode the first i digits. Look at how the last code could have ended at digit i.",
+      "The last code is either the single digit i (valid if it is not 0) or the two digits i-1 and i (valid if the first of them is not 0 and the number is at most 34).",
+      "Add the contributions of the valid options from ways[i-1] and ways[i-2]. Start with ways[0] = 1, and make sure a lone 0 contributes nothing."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Prefix counting DP",
+      "explanation_md": "Let dp[i] be the number of ways to decode the first i digits, with dp[0] = 1 for the empty prefix. For digit i, a one-digit code is valid when the digit is not 0, adding dp[i-1]. A two-digit code made of digits i-1 and i is valid when the first digit is not 0 and the value is at most 34, adding dp[i-2]. Zeros that cannot be paired validly leave dp at 0, which correctly propagates. The answer is dp[n], computed in one pass.",
+      "code": "s=input().strip()\nn=len(s)\ndp=[0]*(n+1)\ndp[0]=1\nfor i in range(1,n+1):\n    if s[i-1]!='0':\n        dp[i]+=dp[i-1]\n    if i>=2 and s[i-2]!='0' and int(s[i-2:i])<=34:\n        dp[i]+=dp[i-2]\nprint(dp[n])",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "123", "expected": "3", "hidden": false},
+      {"input": "5", "expected": "1", "hidden": false},
+      {"input": "0", "expected": "0", "hidden": false},
+      {"input": "3435", "expected": "2", "hidden": true},
+      {"input": "3030", "expected": "1", "hidden": true},
+      {"input": "100", "expected": "0", "hidden": true},
+      {"input": "1111111111", "expected": "89", "hidden": true},
+      {"input": "2610", "expected": "2", "hidden": true}
+    ],
+    "tags": ["dp", "strings", "counting"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-one-dimensional-dp",
+    "title": "Tiling a Strip with No Three Unit Tiles in a Row",
+    "difficulty": "hard",
+    "estimated_minutes": 25,
+    "body_md": "A strip of length `n` must be fully covered, without gaps or overlaps, using tiles of length 1, 2 and 3 placed end to end. There is one kind of tile of each length.\n\nA tiling is **valid** only if it never contains **three or more consecutive tiles of length 1**.\n\nCount the number of valid tilings.\n\n**Example**\n\nInput:\n\n    4\n\nOutput:\n\n    6\n\nAll tilings of length 4 are: 1+1+1+1 (invalid), 1+1+2, 1+2+1, 2+1+1, 2+2, 1+3, 3+1. That is 7 tilings, and only 1+1+1+1 breaks the rule, so the answer is 6... counting carefully, the valid ones are 1+1+2, 1+2+1, 2+1+1, 2+2, 1+3, 3+1 which gives 6.",
+    "coding": {
+      "input_format": "One line: integer n.",
+      "output_format": "One integer: the number of valid tilings.",
+      "constraints_md": "- 1 <= n <= 40\n- The answer can exceed 32 bits, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Counting tilings by the last tile alone is not enough, because the rule depends on how many unit tiles were just placed. What extra piece of information must each state remember?",
+      "Let state (i, r) mean the strip is covered up to length i and the last r tiles were all of length 1, with r being 0, 1 or 2.",
+      "From (i, r) you can add a unit tile (only if r is below 2, giving (i+1, r+1)), or a tile of length 2 or 3 (resetting r to 0). Start from (0, 0) and sum the states at length n."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "DP with run-length state",
+      "explanation_md": "Let dp[i][r] count valid partial tilings that cover exactly length i and end with a run of r unit tiles, where r is 0, 1 or 2. Start with dp[0][0] = 1. From each non-zero state, add a unit tile to reach dp[i+1][r+1] when r is less than 2, add a length-2 tile to reach dp[i+2][0], and add a length-3 tile to reach dp[i+3][0]. Runs of three are never created. The answer is the sum of dp[n][0], dp[n][1] and dp[n][2]. The time is O(n).",
+      "code": "n=int(input())\ndp=[[0]*3 for _ in range(n+4)]\ndp[0][0]=1\nfor i in range(n):\n    for r in range(3):\n        v=dp[i][r]\n        if v==0:\n            continue\n        if r<2:\n            dp[i+1][r+1]+=v\n        dp[i+2][0]+=v\n        dp[i+3][0]+=v\nprint(sum(dp[n]))",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "3", "expected": "3", "hidden": false},
+      {"input": "4", "expected": "6", "hidden": false},
+      {"input": "5", "expected": "10", "hidden": false},
+      {"input": "1", "expected": "1", "hidden": true},
+      {"input": "2", "expected": "2", "hidden": true},
+      {"input": "6", "expected": "17", "hidden": true},
+      {"input": "7", "expected": "30", "hidden": true},
+      {"input": "12", "expected": "470", "hidden": true}
+    ],
+    "tags": ["dp", "state-dp", "counting"]
+  }
+]

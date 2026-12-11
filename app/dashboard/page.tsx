@@ -140,9 +140,12 @@ async function DashboardContent() {
           </h1>
           <p className="text-sm text-gray-400">Role: {profile?.role}</p>
         </div>
-        <form action={logout}>
-          <button className="rounded border border-gray-500 px-4 py-2">Log out</button>
-        </form>
+        <div className="flex items-center gap-3">
+  <Link href="/practice" className="rounded border border-blue-500 px-4 py-2 text-blue-300">Practice</Link>
+  <form action={logout}>
+    <button className="rounded border border-gray-500 px-4 py-2">Log out</button>
+  </form>
+</div>
       </header>
 
       <section className="flex flex-col gap-3 rounded border border-blue-700 p-5">

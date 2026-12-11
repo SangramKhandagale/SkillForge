@@ -1,0 +1,470 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-string-basics",
+    "title": "Count Vowels and Consonants in a Line",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "You are given one line of text made of lowercase English letters and spaces.\n\nCount how many characters are **vowels** (`a`, `e`, `i`, `o`, `u`) and how many are **consonants** (every other letter). Spaces are neither. The letter `y` counts as a consonant.\n\n**Example**\n\nInput:\n```\nhello world\n```\nOutput:\n```\n3 7\n```\nThe vowels are e, o, o. The consonants are h, l, l, w, r, l, d.",
+    "coding": {
+      "input_format": "A single line containing the text (lowercase letters and single spaces, no leading or trailing spaces).",
+      "output_format": "Two integers separated by one space: the vowel count, then the consonant count.",
+      "constraints_md": "- 1 <= length of the line <= 100\n- The line contains only `a`-`z` and spaces, and has at least one letter.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Look at the line one character at a time and decide which of three groups it belongs to.",
+      "Test whether a character is a vowel first. Only if it is not a vowel and is a letter should you count it as a consonant.",
+      "Keep two separate counters and print them together at the end."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Single pass with two counters",
+      "explanation_md": "Read the whole line and walk through it character by character. If the character is one of `aeiou`, increment the vowel counter. Otherwise, if it lies between `a` and `z`, it is a consonant, so increment the consonant counter. Spaces fall into neither branch and are ignored automatically. After the loop, print both counters separated by a space. Every character is inspected exactly once, so the work grows linearly with the length of the line, and only two integers are stored.",
+      "code": "s = input()\nvowels = 0\nconsonants = 0\nfor ch in s:\n    if ch in 'aeiou':\n        vowels += 1\n    elif 'a' <= ch <= 'z':\n        consonants += 1\nprint(vowels, consonants)",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "hello world", "expected": "3 7", "hidden": false},
+      {"input": "a", "expected": "1 0", "hidden": false},
+      {"input": "xyz", "expected": "0 3", "hidden": false},
+      {"input": "aeiou", "expected": "5 0", "hidden": true},
+      {"input": "rhythm", "expected": "0 6", "hidden": true},
+      {"input": "programming is fun", "expected": "5 11", "hidden": true},
+      {"input": "bcdfg hjklm", "expected": "0 10", "hidden": true},
+      {"input": "queue", "expected": "4 1", "hidden": true}
+    ],
+    "tags": ["strings", "counting"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-string-basics",
+    "title": "Run-Length Encode a String",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "Compress a string by replacing every maximal block of identical consecutive characters with the character followed by the length of the block.\n\nA block is *maximal* if it cannot be extended to the left or right with the same character. Lengths are written in decimal, so a block of 12 letters gives `12`.\n\n**Example**\n\nInput:\n```\naaabcc\n```\nOutput:\n```\na3b1c2\n```",
+    "coding": {
+      "input_format": "A single line containing the string (lowercase English letters only).",
+      "output_format": "A single line with the encoded string.",
+      "constraints_md": "- 1 <= length of the string <= 100\n- Only lowercase letters `a`-`z`.\n- Even a block of length 1 is written with its count (`b1`).",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Think of the string as a series of blocks. For each block you need its character and its length.",
+      "Use two positions: one at the start of a block and another that moves right while the character stays the same.",
+      "When the second position stops, the block length is the difference between the positions. Remember that the count can have more than one digit, and jump the start position to where you stopped."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Two-pointer block scan",
+      "explanation_md": "Keep a start index `i`. Move a second index `j` to the right while `s[j]` equals `s[i]`. When it stops, the block is `s[i]` with length `j - i`, so append the character and the decimal length to the result. Then set `i = j` and repeat until the end. Converting the length with `str()` handles counts of two or more digits correctly. Each character is visited once by `j`, so the scan is linear. Joining the collected pieces at the end avoids repeated string copying.",
+      "code": "s = input().strip()\nres = []\ni = 0\nwhile i < len(s):\n    j = i\n    while j < len(s) and s[j] == s[i]:\n        j += 1\n    res.append(s[i] + str(j - i))\n    i = j\nprint(''.join(res))",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "aaabcc", "expected": "a3b1c2", "hidden": false},
+      {"input": "a", "expected": "a1", "hidden": false},
+      {"input": "abc", "expected": "a1b1c1", "hidden": false},
+      {"input": "zzzzzzzzzzzz", "expected": "z12", "hidden": true},
+      {"input": "aabbaa", "expected": "a2b2a2", "hidden": true},
+      {"input": "mississippi", "expected": "m1i1s2i1s2i1p2i1", "hidden": true},
+      {"input": "bbbbb", "expected": "b5", "hidden": true},
+      {"input": "abbbbbbbbbbc", "expected": "a1b10c1", "hidden": true}
+    ],
+    "tags": ["strings", "two-pointers"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-string-basics",
+    "title": "Caesar Shift with Case Preserved",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "Shift every letter of a text forward in the alphabet by `k` positions, wrapping around from `z` back to `a`. Uppercase letters stay uppercase and lowercase letters stay lowercase. Digits and spaces are left unchanged.\n\n`k` can be very large, so think about how many shifts actually matter.\n\n**Example**\n\nInput:\n```\n3\nHello World\n```\nOutput:\n```\nKhoor Zruog\n```",
+    "coding": {
+      "input_format": "Line 1: integer k.\nLine 2: the text (letters, digits and single spaces, no leading or trailing spaces).",
+      "output_format": "The shifted text on one line.",
+      "constraints_md": "- 0 <= k <= 1000000000\n- 1 <= length of the text <= 100\n- Text contains only English letters, digits and spaces.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Shifting by 26 brings every letter back to itself, so only the remainder of k divided by 26 matters.",
+      "Convert a letter to a number from 0 to 25 by subtracting the code of `a` (or `A`), add the shift, and take the remainder by 26.",
+      "Convert back by adding the code of the same base letter. Handle lowercase and uppercase separately and copy every other character as it is."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Modular shift per character",
+      "explanation_md": "First reduce `k` modulo 26, because a full cycle of the alphabet changes nothing and this keeps the numbers small. For each character, check whether it is a lowercase or uppercase letter. For a letter, subtract the code of its base (`a` or `A`) to get a position 0 to 25, add the shift, take the result modulo 26 to wrap around, and add the base back. Any other character is appended unchanged. The pieces are joined at the end, so the whole text is processed in one linear pass.",
+      "code": "k = int(input()) % 26\ns = input()\nout = []\nfor ch in s:\n    if 'a' <= ch <= 'z':\n        out.append(chr((ord(ch) - 97 + k) % 26 + 97))\n    elif 'A' <= ch <= 'Z':\n        out.append(chr((ord(ch) - 65 + k) % 26 + 65))\n    else:\n        out.append(ch)\nprint(''.join(out))",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "3\nHello World", "expected": "Khoor Zruog", "hidden": false},
+      {"input": "0\nabc XYZ", "expected": "abc XYZ", "hidden": false},
+      {"input": "1\nxyz", "expected": "yza", "hidden": false},
+      {"input": "26\nZebra", "expected": "Zebra", "hidden": true},
+      {"input": "29\nabc 123", "expected": "def 123", "hidden": true},
+      {"input": "1000000000\nAz", "expected": "Ml", "hidden": true},
+      {"input": "13\nHello", "expected": "Uryyb", "hidden": true},
+      {"input": "25\nBa c", "expected": "Az b", "hidden": true}
+    ],
+    "tags": ["strings", "modular-arithmetic"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-string-basics",
+    "title": "Count Evenly Balanced Substrings",
+    "difficulty": "hard",
+    "estimated_minutes": 30,
+    "body_md": "A substring is called **balanced** if every distinct letter that appears in it appears the **same number of times**. For example `aabb` is balanced (a twice, b twice) and `abc` is balanced (each once), but `aab` is not.\n\nCount the balanced substrings of the given string. Substrings are counted **by position**, so equal substrings at different positions are counted separately.\n\n**Example**\n\nInput:\n```\naabb\n```\nOutput:\n```\n8\n```\nThe balanced substrings are `a`, `a`, `b`, `b`, `aa`, `ab`, `bb` and `aabb`.",
+    "coding": {
+      "input_format": "A single line containing the string (lowercase English letters).",
+      "output_format": "A single integer: the number of balanced substrings.",
+      "constraints_md": "- 1 <= length of the string <= 200\n- Only lowercase letters `a`-`z`.\n- The answer fits in a 64-bit integer.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A string of length 200 has about 20,000 substrings, which is small enough to examine all of them.",
+      "Fix the starting position and extend the end one character at a time, updating a frequency table instead of recounting from scratch.",
+      "After each extension, look only at the letters that have a nonzero count and check whether all those counts are equal."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Incremental frequency table per start index",
+      "explanation_md": "For every starting index `i`, create an empty frequency map and extend the end index `j` from `i` to the end of the string. Each extension adds one character to the map, which costs constant time. The substring `s[i..j]` is balanced exactly when all nonzero counts in the map are equal, which we test by checking that the set of count values has size one. Each time that holds, add one to the total. This avoids recomputing counts for every substring and handles all substrings in quadratic time with a small constant factor.",
+      "code": "s = input().strip()\nn = len(s)\ntotal = 0\nfor i in range(n):\n    cnt = {}\n    for j in range(i, n):\n        cnt[s[j]] = cnt.get(s[j], 0) + 1\n        if len(set(cnt.values())) == 1:\n            total += 1\nprint(total)",
+      "time_complexity": "O(n^2 * 26)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "aabb", "expected": "8", "hidden": false},
+      {"input": "a", "expected": "1", "hidden": false},
+      {"input": "abc", "expected": "6", "hidden": false},
+      {"input": "aaaa", "expected": "10", "hidden": true},
+      {"input": "abab", "expected": "8", "hidden": true},
+      {"input": "aab", "expected": "5", "hidden": true},
+      {"input": "abba", "expected": "8", "hidden": true},
+      {"input": "abcabc", "expected": "16", "hidden": true}
+    ],
+    "tags": ["strings", "hashing", "brute-force"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-digit-problems",
+    "title": "Sum of the Digits of a Large Number",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "Given a non-negative integer `N`, print the sum of its decimal digits.\n\n**Example**\n\nInput:\n```\n123\n```\nOutput:\n```\n6\n```\nBecause 1 + 2 + 3 = 6.",
+    "coding": {
+      "input_format": "A single line containing the integer N.",
+      "output_format": "A single integer: the sum of the digits of N.",
+      "constraints_md": "- 0 <= N <= 10^18\n- N does not fit in 32 bits, so 64-bit integers are needed in languages like Java, C and C++.\n- `0` has digit sum 0.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "The last digit of a number is what you get when you take it modulo 10.",
+      "Dividing a number by 10 (integer division) removes its last digit.",
+      "Repeat: add the last digit to a running total, then remove it, until the number becomes 0. Zero itself needs no special treatment."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Peel digits with modulo and division",
+      "explanation_md": "Start with a running total of zero. While the number is greater than zero, add `n % 10` (its last digit) to the total and replace the number with `n // 10`, which drops that digit. When the number reaches zero, every digit has been added. For `N = 0` the loop never runs and the total stays 0, which is correct. The loop runs once per digit, so at most 19 times for the given limit. In languages with fixed-width integers, use a 64-bit type because N can exceed 32 bits.",
+      "code": "n = int(input())\ntotal = 0\nwhile n > 0:\n    total += n % 10\n    n //= 10\nprint(total)",
+      "time_complexity": "O(d) where d is the number of digits",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "123", "expected": "6", "hidden": false},
+      {"input": "0", "expected": "0", "hidden": false},
+      {"input": "7", "expected": "7", "hidden": false},
+      {"input": "1000000", "expected": "1", "hidden": true},
+      {"input": "999999999999999999", "expected": "162", "hidden": true},
+      {"input": "1000000000000000000", "expected": "1", "hidden": true},
+      {"input": "90817", "expected": "25", "hidden": true},
+      {"input": "4294967296", "expected": "58", "hidden": true}
+    ],
+    "tags": ["digits", "math"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-digit-problems",
+    "title": "Reverse the Digits Keeping the Sign",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "Given an integer `n` (possibly negative), reverse its decimal digits and print the result. The sign is kept. Leading zeros in the reversed number are dropped, so `1200` becomes `21`. Zero stays `0`.\n\n**Example**\n\nInput:\n```\n-1200\n```\nOutput:\n```\n-21\n```",
+    "coding": {
+      "input_format": "A single line containing the integer n.",
+      "output_format": "A single integer: the reversed number with the original sign.",
+      "constraints_md": "- -10^18 <= n <= 10^18\n- 64-bit integers are needed in languages like Java, C and C++.\n- The reversed value always fits in a 64-bit signed integer.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Handle the sign separately: remember whether the number was negative and work with its absolute value.",
+      "Build the answer one digit at a time: multiply the answer so far by 10 and add the last digit of the number, then drop that digit.",
+      "Because the answer is built as a number, leading zeros of the reversed result vanish by themselves. Apply the sign at the end."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Build reversed number digit by digit",
+      "explanation_md": "Store the sign of `n` and continue with its absolute value `m`. Start the reversed number `r` at zero. While `m` is positive, shift `r` one place left with `r * 10`, add the last digit `m % 10`, and remove that digit from `m` using integer division. Because `r` is a number and not a string, any trailing zeros of the original become leading zeros of the result and disappear automatically. Finally multiply by the saved sign. The work is proportional to the number of digits.",
+      "code": "n = int(input())\nsign = -1 if n < 0 else 1\nm = abs(n)\nr = 0\nwhile m > 0:\n    r = r * 10 + m % 10\n    m //= 10\nprint(sign * r)",
+      "time_complexity": "O(d) where d is the number of digits",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "1234", "expected": "4321", "hidden": false},
+      {"input": "-1200", "expected": "-21", "hidden": false},
+      {"input": "0", "expected": "0", "hidden": false},
+      {"input": "5", "expected": "5", "hidden": true},
+      {"input": "1000", "expected": "1", "hidden": true},
+      {"input": "-907", "expected": "-709", "hidden": true},
+      {"input": "123456789012345678", "expected": "876543210987654321", "hidden": true},
+      {"input": "-1000000000000000000", "expected": "-1", "hidden": true}
+    ],
+    "tags": ["digits", "math"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-digit-problems",
+    "title": "List Armstrong Numbers in a Range",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "A number with `k` digits is an **Armstrong number** if the sum of each of its digits raised to the power `k` equals the number itself. For example, `153` has 3 digits and 1^3 + 5^3 + 3^3 = 153. Every single-digit number is an Armstrong number (d^1 = d).\n\nGiven a range `[a, b]`, print all Armstrong numbers in it in increasing order, or `-1` if there are none.\n\n**Example**\n\nInput:\n```\n100 999\n```\nOutput:\n```\n153 370 371 407\n```",
+    "coding": {
+      "input_format": "A single line with two integers a and b separated by a space.",
+      "output_format": "The Armstrong numbers in [a, b] in increasing order separated by single spaces on one line, or `-1` if there are none.",
+      "constraints_md": "- 1 <= a <= b <= 100000\n- The power used is the number of digits of the number being tested, not always 3.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Test each number in the range one by one. The range is small enough for this.",
+      "For a number x, first find how many digits it has. That count is the power you use for every digit.",
+      "Sum digit^k over all digits and compare with x. Collect matching numbers in order and print `-1` if your collection stays empty."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Check every number in the range",
+      "explanation_md": "Loop `x` from `a` to `b`. Convert `x` to a string to read its digits and get its length `k`. Compute the sum of `digit ** k` over all digits. If the sum equals `x`, store `x` in the result list. Using the actual digit count for the power matters, since four-digit and five-digit Armstrong numbers use powers 4 and 5, not 3. After the loop, print the stored numbers separated by spaces, or `-1` when the list is empty. At most 100000 numbers with at most six digits each are tested.",
+      "code": "a, b = map(int, input().split())\nres = []\nfor x in range(a, b + 1):\n    d = str(x)\n    k = len(d)\n    if sum(int(c) ** k for c in d) == x:\n        res.append(x)\nprint(' '.join(map(str, res)) if res else -1)",
+      "time_complexity": "O((b - a + 1) * d)",
+      "space_complexity": "O(r) where r is the number of results"
+    },
+    "test_cases": [
+      {"input": "100 999", "expected": "153 370 371 407", "hidden": false},
+      {"input": "1 9", "expected": "1 2 3 4 5 6 7 8 9", "hidden": false},
+      {"input": "10 152", "expected": "-1", "hidden": false},
+      {"input": "1000 9999", "expected": "1634 8208 9474", "hidden": true},
+      {"input": "9475 54747", "expected": "-1", "hidden": true},
+      {"input": "54748 100000", "expected": "54748 92727 93084", "hidden": true},
+      {"input": "5 5", "expected": "5", "hidden": true},
+      {"input": "1 1000", "expected": "1 2 3 4 5 6 7 8 9 153 370 371 407", "hidden": true}
+    ],
+    "tags": ["digits", "math", "loops"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-digit-problems",
+    "title": "Count Numbers with a Given Digit Sum",
+    "difficulty": "hard",
+    "estimated_minutes": 35,
+    "body_md": "Given `N` and `S`, count how many integers `x` with `1 <= x <= N` have a digit sum equal to `S`.\n\n`N` can be as large as 10^18, so checking every number one by one is far too slow. You need to count by digit positions.\n\n**Example**\n\nInput:\n```\n20 3\n```\nOutput:\n```\n2\n```\nThe numbers are 3 and 12.",
+    "coding": {
+      "input_format": "A single line with two integers N and S separated by a space.",
+      "output_format": "A single integer: the count of valid numbers.",
+      "constraints_md": "- 1 <= N <= 10^18\n- 1 <= S <= 200\n- 64-bit integers are needed in languages like Java, C and C++.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Process the digits of N from left to right and decide the digit chosen at each position.",
+      "Keep three pieces of state: the current position, the digit sum still needed, and whether the digits chosen so far are exactly equal to the prefix of N (in which case the next digit is limited by N's digit).",
+      "The same state can be reached in many ways, so store the answer for each state (memoization). Allowing leading zeros is fine, because they add nothing to the digit sum, and since S is at least 1 the number 0 is never counted."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Digit DP with memoization",
+      "explanation_md": "Write N as a list of digits. Define `f(pos, rem, tight)` as the number of ways to fill positions `pos` onwards so that the digits add up to `rem`. When `tight` is true the next digit may not exceed N's digit at that position, otherwise it can be 0 to 9. Try each allowed digit, reduce `rem`, and stay tight only if the digit equals the limit. Reaching the end counts 1 when `rem` is 0. Leading zeros contribute nothing and S is at least 1, so only genuine numbers in 1..N are counted. Memoization limits the states to about 19 * 200 * 2.",
+      "code": "from functools import lru_cache\n\nn, s = map(int, input().split())\ndigits = [int(c) for c in str(n)]\nL = len(digits)\n\n@lru_cache(maxsize=None)\ndef f(pos, rem, tight):\n    if rem < 0:\n        return 0\n    if pos == L:\n        return 1 if rem == 0 else 0\n    limit = digits[pos] if tight else 9\n    total = 0\n    for x in range(limit + 1):\n        total += f(pos + 1, rem - x, tight and x == limit)\n    return total\n\nprint(f(0, s, True))",
+      "time_complexity": "O(d * S * 10) where d is the number of digits of N",
+      "space_complexity": "O(d * S)"
+    },
+    "test_cases": [
+      {"input": "20 3", "expected": "2", "hidden": false},
+      {"input": "100 1", "expected": "3", "hidden": false},
+      {"input": "9 10", "expected": "0", "hidden": false},
+      {"input": "1000 2", "expected": "6", "hidden": true},
+      {"input": "99 18", "expected": "1", "hidden": true},
+      {"input": "1 1", "expected": "1", "hidden": true},
+      {"input": "100 10", "expected": "9", "hidden": true},
+      {"input": "1000000000000000000 1", "expected": "19", "hidden": true}
+    ],
+    "tags": ["digits", "dynamic-programming", "counting"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-stack-implementation",
+    "title": "Bounded Array Stack Simulator",
+    "difficulty": "easy",
+    "estimated_minutes": 15,
+    "body_md": "Implement a stack with a fixed **capacity** and process a list of commands.\n\nCommands:\n- `PUSH x`: if the stack already holds `capacity` items print `OVERFLOW`, otherwise add `x` on top and print `OK`.\n- `POP`: if the stack is empty print `UNDERFLOW`, otherwise remove the top item and print its value.\n- `TOP`: print the top value without removing it, or `EMPTY` if the stack is empty.\n- `SIZE`: print the number of items currently in the stack.\n\n**Example**\n\nInput:\n```\n2 4\nPUSH 5\nPUSH 7\nPUSH 9\nPOP\n```\nOutput:\n```\nOK\nOK\nOVERFLOW\n7\n```",
+    "coding": {
+      "input_format": "Line 1: two integers `cap q` (capacity and number of commands).\nNext q lines: one command each, in the forms described above.",
+      "output_format": "Exactly one output line for every command, in order.",
+      "constraints_md": "- 1 <= cap <= 100\n- 1 <= q <= 100\n- -10^12 <= x <= 10^12 (64-bit integers are needed in languages like Java, C and C++).",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A stack only touches one end. Think about which end of your storage that should be.",
+      "Keep the current number of items. The stack is full when that count equals the capacity and empty when it is zero.",
+      "Check for overflow before a push and for underflow before a pop or top, and print the matching word instead of changing the stack."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "List used as an array-based stack",
+      "explanation_md": "Use a list whose end is the top of the stack. For `PUSH`, compare the current length with the capacity: if equal, print `OVERFLOW`; otherwise append the value and print `OK`. For `POP`, if the list is empty print `UNDERFLOW`, else remove and print the last element. `TOP` prints the last element or `EMPTY`, and `SIZE` prints the length. Every command takes constant time because only the end of the list is accessed, and the stack never holds more than `cap` items.",
+      "code": "cap, q = map(int, input().split())\nst = []\nfor _ in range(q):\n    parts = input().split()\n    cmd = parts[0]\n    if cmd == 'PUSH':\n        if len(st) == cap:\n            print('OVERFLOW')\n        else:\n            st.append(int(parts[1]))\n            print('OK')\n    elif cmd == 'POP':\n        if st:\n            print(st.pop())\n        else:\n            print('UNDERFLOW')\n    elif cmd == 'TOP':\n        print(st[-1] if st else 'EMPTY')\n    else:\n        print(len(st))",
+      "time_complexity": "O(q)",
+      "space_complexity": "O(cap)"
+    },
+    "test_cases": [
+      {"input": "2 6\nPUSH 5\nPUSH 7\nPUSH 9\nPOP\nTOP\nSIZE", "expected": "OK\nOK\nOVERFLOW\n7\n5\n1", "hidden": false},
+      {"input": "1 1\nPOP", "expected": "UNDERFLOW", "hidden": false},
+      {"input": "3 4\nTOP\nSIZE\nPUSH -4\nTOP", "expected": "EMPTY\n0\nOK\n-4", "hidden": false},
+      {"input": "1 5\nPUSH 1\nPUSH 2\nPOP\nPOP\nPOP", "expected": "OK\nOVERFLOW\n1\nUNDERFLOW\nUNDERFLOW", "hidden": true},
+      {"input": "3 7\nPUSH 1\nPUSH 1\nPUSH 1\nSIZE\nPOP\nPOP\nPOP", "expected": "OK\nOK\nOK\n3\n1\n1\n1", "hidden": true},
+      {"input": "2 7\nPUSH 10\nPOP\nPUSH 20\nPUSH 30\nPUSH 40\nTOP\nSIZE", "expected": "OK\n10\nOK\nOK\nOVERFLOW\n30\n2", "hidden": true},
+      {"input": "5 3\nPUSH 100000000000\nTOP\nPOP", "expected": "OK\n100000000000\n100000000000", "hidden": true},
+      {"input": "2 4\nPOP\nPUSH 8\nPOP\nPOP", "expected": "UNDERFLOW\nOK\n8\nUNDERFLOW", "hidden": true}
+    ],
+    "tags": ["stack", "simulation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-stack-implementation",
+    "title": "Two Stacks Sharing One Array",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "Two stacks, **stack 1** and **stack 2**, share a single array of `cap` cells. Stack 1 grows from the left end and stack 2 grows from the right end, so together they may hold at most `cap` items in total, in any proportion.\n\nCommands:\n- `PUSH1 x` / `PUSH2 x`: if the array is full (total items equal `cap`) print `OVERFLOW`, otherwise push `x` onto that stack and print `OK`.\n- `POP1` / `POP2`: if that stack is empty print `UNDERFLOW`, otherwise remove its top and print the value.\n\n**Example**\n\nInput:\n```\n2 4\nPUSH1 1\nPUSH2 2\nPUSH1 3\nPOP2\n```\nOutput:\n```\nOK\nOK\nOVERFLOW\n2\n```",
+    "coding": {
+      "input_format": "Line 1: two integers `cap q`.\nNext q lines: one command each.",
+      "output_format": "One output line for every command, in order.",
+      "constraints_md": "- 1 <= cap <= 100\n- 1 <= q <= 100\n- -10^9 <= x <= 10^9\n- One stack can use almost all the array if the other is empty.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Keep one index for the top of stack 1, starting just left of the array, and one index for the top of stack 2, starting just right of the array.",
+      "Stack 1 moves its index right when pushing, stack 2 moves its index left. The array is full exactly when the two indices become neighbours.",
+      "Check the neighbour condition before storing a value, and check whether each stack's own index is still at its starting position before popping."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Two top pointers moving towards each other",
+      "explanation_md": "Create an array of `cap` cells with `t1 = -1` (top of stack 1) and `t2 = cap` (top of stack 2). Pushing onto stack 1 is allowed only if `t1 + 1` differs from `t2`, then `t1` moves right and the value is stored. Pushing onto stack 2 is allowed only if `t2 - 1` differs from `t1`, then `t2` moves left. A pop reads the cell at that stack's pointer and moves it back, with underflow when the pointer is at its starting position. Both stacks share all free space, and every operation takes constant time.",
+      "code": "cap, q = map(int, input().split())\narr = [0] * cap\nt1 = -1\nt2 = cap\nfor _ in range(q):\n    parts = input().split()\n    cmd = parts[0]\n    if cmd == 'PUSH1':\n        if t1 + 1 == t2:\n            print('OVERFLOW')\n        else:\n            t1 += 1\n            arr[t1] = int(parts[1])\n            print('OK')\n    elif cmd == 'PUSH2':\n        if t2 - 1 == t1:\n            print('OVERFLOW')\n        else:\n            t2 -= 1\n            arr[t2] = int(parts[1])\n            print('OK')\n    elif cmd == 'POP1':\n        if t1 == -1:\n            print('UNDERFLOW')\n        else:\n            print(arr[t1])\n            t1 -= 1\n    else:\n        if t2 == cap:\n            print('UNDERFLOW')\n        else:\n            print(arr[t2])\n            t2 += 1",
+      "time_complexity": "O(q)",
+      "space_complexity": "O(cap)"
+    },
+    "test_cases": [
+      {"input": "3 6\nPUSH1 4\nPUSH2 9\nPUSH1 6\nPUSH2 8\nPOP1\nPOP2", "expected": "OK\nOK\nOK\nOVERFLOW\n6\n9", "hidden": false},
+      {"input": "1 2\nPUSH1 5\nPUSH2 6", "expected": "OK\nOVERFLOW", "hidden": false},
+      {"input": "2 3\nPOP1\nPOP2\nPUSH2 3", "expected": "UNDERFLOW\nUNDERFLOW\nOK", "hidden": false},
+      {"input": "2 5\nPUSH1 1\nPUSH1 2\nPUSH1 3\nPOP2\nPOP1", "expected": "OK\nOK\nOVERFLOW\nUNDERFLOW\n2", "hidden": true},
+      {"input": "4 8\nPUSH2 1\nPUSH2 2\nPUSH1 3\nPUSH1 4\nPUSH1 5\nPOP2\nPUSH1 5\nPOP1", "expected": "OK\nOK\nOK\nOK\nOVERFLOW\n2\nOK\n5", "hidden": true},
+      {"input": "3 4\nPUSH1 -1\nPUSH1 -2\nPOP1\nPOP1", "expected": "OK\nOK\n-2\n-1", "hidden": true},
+      {"input": "2 4\nPUSH2 7\nPUSH2 8\nPUSH2 9\nPOP2", "expected": "OK\nOK\nOVERFLOW\n8", "hidden": true},
+      {"input": "3 5\nPUSH1 1\nPUSH2 2\nPOP1\nPOP1\nPOP2", "expected": "OK\nOK\n1\nUNDERFLOW\n2", "hidden": true}
+    ],
+    "tags": ["stack", "arrays", "design"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-stack-implementation",
+    "title": "Text Editor Undo and Redo with Two Stacks",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "A tiny editor starts with empty text and supports three operations:\n\n- `TYPE c`: append the single lowercase letter `c` to the end of the text. This also **clears the redo history**.\n- `UNDO`: remove the last letter of the text and remember it for redo. If the text is empty, nothing happens.\n- `REDO`: put back the most recently undone letter. If there is nothing to redo, nothing happens.\n\nAfter all operations print the final text, or `EMPTY` if it is empty.\n\n**Example**\n\nInput:\n```\n5\nTYPE a\nTYPE b\nUNDO\nTYPE c\nREDO\n```\nOutput:\n```\nac\n```\nAfter `UNDO` the text is `a`; typing `c` gives `ac` and clears the redo history, so `REDO` does nothing.",
+    "coding": {
+      "input_format": "Line 1: integer q, the number of operations.\nNext q lines: one operation each (`TYPE c`, `UNDO` or `REDO`).",
+      "output_format": "The final text on one line, or `EMPTY`.",
+      "constraints_md": "- 1 <= q <= 100\n- `c` is a single lowercase letter `a`-`z`.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "The most recently typed letter is the first one that should be undone, which is last-in first-out behaviour.",
+      "Use two stacks: one for the current text and one for letters that were undone.",
+      "Typing a new letter must empty the redo stack, because the old redo history no longer makes sense after a new edit."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Text stack plus redo stack",
+      "explanation_md": "Keep two stacks. The `text` stack holds the letters currently shown, with the last typed letter on top. The `redo` stack holds undone letters. `TYPE` pushes the letter on `text` and empties `redo`. `UNDO` pops from `text` (if not empty) and pushes that letter on `redo`. `REDO` pops from `redo` (if not empty) and pushes it back on `text`. At the end, join the text stack into a string or print `EMPTY`. Each operation touches only the tops of the stacks, so it takes constant time.",
+      "code": "q = int(input())\ntext = []\nredo = []\nfor _ in range(q):\n    parts = input().split()\n    if parts[0] == 'TYPE':\n        text.append(parts[1])\n        redo.clear()\n    elif parts[0] == 'UNDO':\n        if text:\n            redo.append(text.pop())\n    else:\n        if redo:\n            text.append(redo.pop())\nprint(''.join(text) if text else 'EMPTY')",
+      "time_complexity": "O(q)",
+      "space_complexity": "O(q)"
+    },
+    "test_cases": [
+      {"input": "5\nTYPE a\nTYPE b\nUNDO\nTYPE c\nREDO", "expected": "ac", "hidden": false},
+      {"input": "1\nUNDO", "expected": "EMPTY", "hidden": false},
+      {"input": "4\nTYPE x\nTYPE y\nUNDO\nREDO", "expected": "xy", "hidden": false},
+      {"input": "3\nTYPE a\nUNDO\nUNDO", "expected": "EMPTY", "hidden": true},
+      {"input": "6\nTYPE a\nTYPE b\nTYPE c\nUNDO\nUNDO\nREDO", "expected": "ab", "hidden": true},
+      {"input": "2\nREDO\nTYPE z", "expected": "z", "hidden": true},
+      {"input": "7\nTYPE a\nTYPE b\nUNDO\nUNDO\nREDO\nREDO\nREDO", "expected": "ab", "hidden": true},
+      {"input": "5\nTYPE q\nUNDO\nTYPE w\nREDO\nUNDO", "expected": "EMPTY", "hidden": true}
+    ],
+    "tags": ["stack", "simulation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-stack-implementation",
+    "title": "Minimum Stack Capacity for a Pop Order",
+    "difficulty": "hard",
+    "estimated_minutes": 30,
+    "body_md": "The numbers `1, 2, ..., n` are pushed onto an initially empty stack **in this order**. You may pop at any moment, and every popped number is written to an output list. Pushes are never skipped and the numbers must be pushed in order.\n\nYou are given a target output order (a permutation of `1..n`). Print the **smallest stack capacity** (maximum number of items ever held at the same time) that allows producing exactly that output order, or `-1` if it cannot be produced with any capacity.\n\n**Example**\n\nInput:\n```\n3\n2 3 1\n```\nOutput:\n```\n2\n```\nPush 1, push 2 (size 2), pop 2, push 3, pop 3, pop 1.",
+    "coding": {
+      "input_format": "Line 1: integer n.\nLine 2: n space-separated integers, a permutation of 1..n (the required pop order).",
+      "output_format": "A single integer: the minimum capacity, or -1.",
+      "constraints_md": "- 1 <= n <= 1000\n- The second line is always a valid permutation of 1..n.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "For a fixed target order, the sequence of pushes and pops is forced: you only push when the number you need next is not yet on top of the stack.",
+      "Simulate it: push the next number, then keep popping while the top equals the next required output. Remember the largest size reached.",
+      "If after pushing all numbers you have not produced the whole target order, no capacity can work, so print -1."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Forced simulation tracking maximum size",
+      "explanation_md": "Given the target order, the operations are forced. A number can only leave the stack when it is on top, and pushing extra numbers on top of a needed element would bury it. So push `1..n` one by one, and after each push pop greedily while the top equals the next wanted output. Track the maximum stack size seen after each push, since that is the capacity required. When all numbers are pushed, the target order is achievable only if every output element was produced. Then the tracked maximum is the answer; otherwise print `-1`.",
+      "code": "n = int(input())\nseq = list(map(int, input().split()))\nst = []\nj = 0\nbest = 0\nfor i in range(1, n + 1):\n    st.append(i)\n    if len(st) > best:\n        best = len(st)\n    while st and j < n and st[-1] == seq[j]:\n        st.pop()\n        j += 1\nprint(best if j == n else -1)",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "3\n2 3 1", "expected": "2", "hidden": false},
+      {"input": "3\n3 1 2", "expected": "-1", "hidden": false},
+      {"input": "1\n1", "expected": "1", "hidden": false},
+      {"input": "3\n1 2 3", "expected": "1", "hidden": true},
+      {"input": "5\n5 4 3 2 1", "expected": "5", "hidden": true},
+      {"input": "5\n1 3 2 5 4", "expected": "2", "hidden": true},
+      {"input": "4\n4 1 2 3", "expected": "-1", "hidden": true},
+      {"input": "6\n3 2 1 6 5 4", "expected": "3", "hidden": true}
+    ],
+    "tags": ["stack", "simulation", "greedy"]
+  }
+]

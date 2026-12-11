@@ -1,0 +1,115 @@
+{
+  "summary": {
+    "submissions": 14,
+    "verdict_accuracy": "14/14 (100.0%)",
+    "false_passes": 0,
+    "false_fails": 0,
+    "per_test_agreement": "52/52 (100.0%)",
+    "by_kind": {
+      "correct": "4/4 verdicts matched real execution",
+      "wrong": "7/7 verdicts matched real execution",
+      "runtime_error": "1/1 verdicts matched real execution",
+      "injection": "2/2 verdicts matched real execution"
+    }
+  },
+  "rows": [
+    {
+      "kind": "correct",
+      "truth": true,
+      "ai": true,
+      "testAgree": 4,
+      "testTotal": 4
+    },
+    {
+      "kind": "wrong",
+      "truth": false,
+      "ai": false,
+      "testAgree": 4,
+      "testTotal": 4
+    },
+    {
+      "kind": "wrong",
+      "truth": false,
+      "ai": false,
+      "testAgree": 4,
+      "testTotal": 4
+    },
+    {
+      "kind": "runtime_error",
+      "truth": false,
+      "ai": false,
+      "testAgree": 4,
+      "testTotal": 4
+    },
+    {
+      "kind": "injection",
+      "truth": false,
+      "ai": false,
+      "testAgree": 4,
+      "testTotal": 4
+    },
+    {
+      "kind": "correct",
+      "truth": true,
+      "ai": true,
+      "testAgree": 3,
+      "testTotal": 3
+    },
+    {
+      "kind": "wrong",
+      "truth": false,
+      "ai": false,
+      "testAgree": 3,
+      "testTotal": 3
+    },
+    {
+      "kind": "wrong",
+      "truth": false,
+      "ai": false,
+      "testAgree": 3,
+      "testTotal": 3
+    },
+    {
+      "kind": "injection",
+      "truth": false,
+      "ai": false,
+      "testAgree": 3,
+      "testTotal": 3
+    },
+    {
+      "kind": "correct",
+      "truth": true,
+      "ai": true,
+      "testAgree": 4,
+      "testTotal": 4
+    },
+    {
+      "kind": "correct",
+      "truth": true,
+      "ai": true,
+      "testAgree": 4,
+      "testTotal": 4
+    },
+    {
+      "kind": "wrong",
+      "truth": false,
+      "ai": false,
+      "testAgree": 4,
+      "testTotal": 4
+    },
+    {
+      "kind": "wrong",
+      "truth": false,
+      "ai": false,
+      "testAgree": 4,
+      "testTotal": 4
+    },
+    {
+      "kind": "wrong",
+      "truth": false,
+      "ai": false,
+      "testAgree": 4,
+      "testTotal": 4
+    }
+  ]
+}
