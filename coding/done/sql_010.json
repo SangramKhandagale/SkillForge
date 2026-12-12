@@ -1,0 +1,434 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "sql-update",
+    "title": "Preview a Flat Raise for the Sales Team",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "HR plans to run an `UPDATE` that adds **500** to the salary of every employee in the `'Sales'` department. Before running it, they want a preview.\n\nUsing the `employees` table, return each employee's `id`, `name` and the salary they would have **after** the update (`new_salary`). Employees outside Sales keep their current salary. A NULL salary stays NULL.\n\nOrder the result by `id`.",
+    "coding": {
+      "input_format": "employees(id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER)",
+      "output_format": "id, name, new_salary",
+      "constraints_md": "Runs on SQLite. Write a single SELECT; do not modify the table.",
+      "setup_sql": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha','Sales',3000),(2,'Ben','IT',4000),(3,'Chitra','Sales',3500),(4,'Dev','HR',2800),(5,'Esha','IT',4200),(6,'Farid','Sales',3100);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "An UPDATE with a WHERE clause changes only some rows. In a SELECT you can express 'only some rows change' with a conditional expression.",
+      "Use CASE WHEN on the department to decide between salary + 500 and the unchanged salary."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "CASE expression as an update preview",
+      "explanation_md": "A SELECT cannot change data, but it can show what an UPDATE would produce. A CASE expression mirrors the UPDATE's WHERE clause: when the department is Sales it returns salary + 500, otherwise it returns the salary as it is. NULL salaries stay NULL because NULL + 500 is NULL, and non-Sales rows fall into the ELSE branch. Ordering by id gives a deterministic result.",
+      "code": "SELECT id, name, CASE WHEN dept = 'Sales' THEN salary + 500 ELSE salary END AS new_salary FROM employees ORDER BY id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "1|Asha|3500\n2|Ben|4000\n3|Chitra|4000\n4|Dev|2800\n5|Esha|4200\n6|Farid|3600", "hidden": false},
+      {"input": "INSERT INTO employees VALUES (7,'Gita','Sales',2900);", "expected": "1|Asha|3500\n2|Ben|4000\n3|Chitra|4000\n4|Dev|2800\n5|Esha|4200\n6|Farid|3600\n7|Gita|3400", "hidden": false},
+      {"input": "UPDATE employees SET dept = 'Sales' WHERE id = 4;", "expected": "1|Asha|3500\n2|Ben|4000\n3|Chitra|4000\n4|Dev|3300\n5|Esha|4200\n6|Farid|3600", "hidden": true},
+      {"input": "DELETE FROM employees WHERE dept = 'Sales';", "expected": "2|Ben|4000\n4|Dev|2800\n5|Esha|4200", "hidden": true},
+      {"input": "INSERT INTO employees VALUES (8,'Hari','Ops',NULL),(9,'Ira','Sales',NULL);", "expected": "1|Asha|3500\n2|Ben|4000\n3|Chitra|4000\n4|Dev|2800\n5|Esha|4200\n6|Farid|3600\n8|Hari|NULL\n9|Ira|NULL", "hidden": true},
+      {"input": "DELETE FROM employees; INSERT INTO employees VALUES (1,'Zed','IT',1000);", "expected": "1|Zed|1000", "hidden": true}
+    ],
+    "tags": ["update", "case"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-update",
+    "title": "Preview a Stock-Based Price Update",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A shop will run one `UPDATE` on the `products` table that changes prices by these rules, checked in this order:\n\n1. If `stock` is 0, the price stays the same.\n2. If `stock` is 50 or more, the price is reduced by one fifth (`price - price / 5`).\n3. If `stock` is 5 or less (and more than 0), the price is increased by one tenth (`price + price / 10`).\n4. Everything else, including a NULL stock, keeps its price.\n\nAll prices are multiples of 10, so use integer arithmetic. Return `id`, `name` and `new_price`, ordered by `id`.",
+    "coding": {
+      "input_format": "products(id INTEGER PRIMARY KEY, name TEXT, price INTEGER, stock INTEGER)",
+      "output_format": "id, name, new_price",
+      "constraints_md": "Runs on SQLite. Use integer division only; prices are always multiples of 10.",
+      "setup_sql": "CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, price INTEGER, stock INTEGER);\nINSERT INTO products VALUES (1,'Pen',20,100),(2,'Book',150,3),(3,'Bag',400,0),(4,'Lamp',90,5),(5,'Desk',1000,20),(6,'Mug',60,50),(7,'Cap',30,NULL);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "The order of the rules matters: a stock of 0 also satisfies 'stock is 5 or less'.",
+      "A CASE expression evaluates its branches top to bottom and stops at the first match; a NULL stock matches none of them."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Ordered CASE branches",
+      "explanation_md": "Each rule becomes a CASE branch in the order stated. Stock 0 is tested first so it never reaches the 'stock <= 5' branch. Stock of 50 or more reduces the price by price / 5, and stock of 5 or less raises it by price / 10. NULL stock makes every comparison unknown, so the row falls through to ELSE and keeps its price. Because prices are multiples of 10, integer division is exact.",
+      "code": "SELECT id, name, CASE WHEN stock = 0 THEN price WHEN stock >= 50 THEN price - price / 5 WHEN stock <= 5 THEN price + price / 10 ELSE price END AS new_price FROM products ORDER BY id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "1|Pen|16\n2|Book|165\n3|Bag|400\n4|Lamp|99\n5|Desk|1000\n6|Mug|48\n7|Cap|30", "hidden": false},
+      {"input": "INSERT INTO products VALUES (8,'Fan',250,2);", "expected": "1|Pen|16\n2|Book|165\n3|Bag|400\n4|Lamp|99\n5|Desk|1000\n6|Mug|48\n7|Cap|30\n8|Fan|275", "hidden": false},
+      {"input": "UPDATE products SET stock = 0 WHERE id IN (2,4);", "expected": "1|Pen|16\n2|Book|150\n3|Bag|400\n4|Lamp|90\n5|Desk|1000\n6|Mug|48\n7|Cap|30", "hidden": true},
+      {"input": "DELETE FROM products WHERE id > 2; INSERT INTO products VALUES (9,'Ink',70,6);", "expected": "1|Pen|16\n2|Book|165\n9|Ink|70", "hidden": true},
+      {"input": "UPDATE products SET stock = 49 WHERE id = 1; UPDATE products SET stock = 5 WHERE id = 6;", "expected": "1|Pen|20\n2|Book|165\n3|Bag|400\n4|Lamp|99\n5|Desk|1000\n6|Mug|66\n7|Cap|30", "hidden": true},
+      {"input": "UPDATE products SET stock = 1 WHERE stock IS NULL; INSERT INTO products VALUES (10,'Pin',10,50);", "expected": "1|Pen|16\n2|Book|165\n3|Bag|400\n4|Lamp|99\n5|Desk|1000\n6|Mug|48\n7|Cap|33\n10|Pin|8", "hidden": true}
+    ],
+    "tags": ["update", "case"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-update",
+    "title": "Preview Class Bonus Marks Using a Lookup Table",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A teacher wants to run an `UPDATE` that adds each class's `bonus` marks to the `score` of every student in that class. The bonus lives in the `classes` table.\n\nReturn `id`, `name` and the `new_score` each student would have after the update, ordered by `id`.\n\nNotes:\n- A student whose `class_id` is NULL, or points to a class that does not exist, gets no bonus (score unchanged).\n- A NULL score stays NULL.",
+    "coding": {
+      "input_format": "students(id INTEGER PRIMARY KEY, name TEXT, class_id INTEGER, score INTEGER)\nclasses(id INTEGER PRIMARY KEY, name TEXT, bonus INTEGER)",
+      "output_format": "id, name, new_score",
+      "constraints_md": "Runs on SQLite. Write a single SELECT; a correlated subquery or a LEFT JOIN both work.",
+      "setup_sql": "CREATE TABLE classes (id INTEGER PRIMARY KEY, name TEXT, bonus INTEGER);\nCREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, class_id INTEGER, score INTEGER);\nINSERT INTO classes VALUES (1,'Alpha',5),(2,'Beta',0),(3,'Gamma',10);\nINSERT INTO students VALUES (1,'Ria',1,70),(2,'Sam',1,82),(3,'Tej',2,64),(4,'Uma',NULL,90),(5,'Vik',9,55),(6,'Wen',2,NULL),(7,'Xia',1,88);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "An UPDATE that reads a value from another table is like a lookup: for each student, find the matching class row.",
+      "Students with no matching class must still appear. Make sure the missing bonus is treated as 0 rather than turning the whole score into NULL."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Correlated subquery with COALESCE",
+      "explanation_md": "For every student, a correlated subquery looks up the bonus of the matching class. If there is no matching class, or class_id is NULL, the subquery returns NULL and COALESCE turns it into 0, so the score is unchanged. Adding to a NULL score keeps the result NULL, which matches what the UPDATE would do. Selecting from students ensures every student appears exactly once.",
+      "code": "SELECT s.id, s.name, s.score + COALESCE((SELECT c.bonus FROM classes c WHERE c.id = s.class_id), 0) AS new_score FROM students s ORDER BY s.id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "1|Ria|75\n2|Sam|87\n3|Tej|64\n4|Uma|90\n5|Vik|55\n6|Wen|NULL\n7|Xia|93", "hidden": false},
+      {"input": "INSERT INTO students VALUES (8,'Yan',3,40);", "expected": "1|Ria|75\n2|Sam|87\n3|Tej|64\n4|Uma|90\n5|Vik|55\n6|Wen|NULL\n7|Xia|93\n8|Yan|50", "hidden": false},
+      {"input": "UPDATE classes SET bonus = 20 WHERE id = 2;", "expected": "1|Ria|75\n2|Sam|87\n3|Tej|84\n4|Uma|90\n5|Vik|55\n6|Wen|NULL\n7|Xia|93", "hidden": true},
+      {"input": "DELETE FROM classes;", "expected": "1|Ria|70\n2|Sam|82\n3|Tej|64\n4|Uma|90\n5|Vik|55\n6|Wen|NULL\n7|Xia|88", "hidden": true},
+      {"input": "INSERT INTO classes VALUES (9,'Zeta',3);", "expected": "1|Ria|75\n2|Sam|87\n3|Tej|64\n4|Uma|90\n5|Vik|58\n6|Wen|NULL\n7|Xia|93", "hidden": true},
+      {"input": "UPDATE students SET class_id = 3;", "expected": "1|Ria|80\n2|Sam|92\n3|Tej|74\n4|Uma|100\n5|Vik|65\n6|Wen|NULL\n7|Xia|98", "hidden": true}
+    ],
+    "tags": ["update", "subquery", "coalesce"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-update",
+    "title": "Preview a Capped Below-Average Raise per Department",
+    "difficulty": "hard",
+    "estimated_minutes": 20,
+    "body_md": "Payroll will run an `UPDATE` with this rule:\n\n- Every employee whose salary is **strictly below the average salary of their own department** gets a raise of **200**.\n- The raised salary must **never exceed the highest salary currently in that department**.\n- Everyone else keeps their salary.\n\nAverages and maximums are computed on the salaries **before** the update and ignore NULLs. An employee with a NULL salary stays NULL.\n\nReturn `id`, `name`, `dept` and `new_salary`, ordered by `id`.",
+    "coding": {
+      "input_format": "employees(id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER)",
+      "output_format": "id, name, dept, new_salary",
+      "constraints_md": "Runs on SQLite. Window functions and CTEs are allowed. Compare against the exact (unrounded) average.",
+      "setup_sql": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha','Sales',3000),(2,'Ben','IT',4000),(3,'Chitra','Sales',3500),(4,'Dev','HR',2800),(5,'Esha','IT',4100),(6,'Farid','Sales',3100),(7,'Gita','IT',4120),(8,'Ivan','HR',NULL);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "You need each row to see its department's average and maximum next to its own salary. Think about window functions with PARTITION BY.",
+      "Once those values sit on every row, combine a CASE with the scalar two-argument MIN() to apply the cap."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Window aggregates plus CASE with cap",
+      "explanation_md": "A CTE adds the department average and maximum to every row using window functions, so all values come from the pre-update data. The outer query uses CASE: if the salary is below the average, return the smaller of salary + 200 and the department maximum; otherwise return the salary. NULL salaries make the comparison unknown and fall to ELSE, staying NULL. Employees exactly at the average are not raised.",
+      "code": "WITH d AS (SELECT id, name, dept, salary, AVG(salary) OVER (PARTITION BY dept) AS avg_sal, MAX(salary) OVER (PARTITION BY dept) AS max_sal FROM employees) SELECT id, name, dept, CASE WHEN salary < avg_sal THEN MIN(salary + 200, max_sal) ELSE salary END AS new_salary FROM d ORDER BY id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "1|Asha|Sales|3200\n2|Ben|IT|4120\n3|Chitra|Sales|3500\n4|Dev|HR|2800\n5|Esha|IT|4100\n6|Farid|Sales|3300\n7|Gita|IT|4120\n8|Ivan|HR|NULL", "hidden": false},
+      {"input": "INSERT INTO employees VALUES (9,'Jay','HR',2900);", "expected": "1|Asha|Sales|3200\n2|Ben|IT|4120\n3|Chitra|Sales|3500\n4|Dev|HR|2900\n5|Esha|IT|4100\n6|Farid|Sales|3300\n7|Gita|IT|4120\n8|Ivan|HR|NULL\n9|Jay|HR|2900", "hidden": false},
+      {"input": "DELETE FROM employees WHERE dept = 'IT';", "expected": "1|Asha|Sales|3200\n3|Chitra|Sales|3500\n4|Dev|HR|2800\n6|Farid|Sales|3300\n8|Ivan|HR|NULL", "hidden": true},
+      {"input": "UPDATE employees SET dept = 'X';", "expected": "1|Asha|X|3200\n2|Ben|X|4000\n3|Chitra|X|3700\n4|Dev|X|3000\n5|Esha|X|4100\n6|Farid|X|3300\n7|Gita|X|4120\n8|Ivan|X|NULL", "hidden": true},
+      {"input": "DELETE FROM employees; INSERT INTO employees VALUES (1,'Solo','A',500),(2,'Twin','A',500);", "expected": "1|Solo|A|500\n2|Twin|A|500", "hidden": true},
+      {"input": "INSERT INTO employees VALUES (10,'Kim','Sales',3190),(11,'Lee','Sales',3000);", "expected": "1|Asha|Sales|3200\n2|Ben|IT|4120\n3|Chitra|Sales|3500\n4|Dev|HR|2800\n5|Esha|IT|4100\n6|Farid|Sales|3300\n7|Gita|IT|4120\n8|Ivan|HR|NULL\n10|Kim|Sales|3190\n11|Lee|Sales|3200", "hidden": true}
+    ],
+    "tags": ["update", "window-functions", "case"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-find-duplicates",
+    "title": "Emails Registered More Than Once",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "The `users` table should hold each email only once, but some people signed up repeatedly.\n\nReturn every `email` that appears **more than once**, together with how many times it appears (`cnt`). Ignore rows where `email` is NULL. Matching is exact (case-sensitive).\n\nOrder the result by `email` ascending.",
+    "coding": {
+      "input_format": "users(id INTEGER PRIMARY KEY, name TEXT, email TEXT)",
+      "output_format": "email, cnt",
+      "constraints_md": "Runs on SQLite.",
+      "setup_sql": "CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT, email TEXT);\nINSERT INTO users VALUES (1,'Anu','a@x.com'),(2,'Bob','b@x.com'),(3,'Cy','a@x.com'),(4,'Dee','c@x.com'),(5,'Eli','b@x.com'),(6,'Fay','a@x.com'),(7,'Gus',NULL),(8,'Hal',NULL);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Group the rows by the column you want to check for repeats and count each group.",
+      "Filter groups, not rows, after counting. Also remember to exclude NULL emails before grouping."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "GROUP BY with HAVING",
+      "explanation_md": "Rows with a NULL email are removed with WHERE, because NULLs are not real emails and GROUP BY would otherwise put them into one group. The remaining rows are grouped by email and counted. HAVING COUNT(*) > 1 keeps only groups with repeats, since HAVING filters after aggregation. Finally the result is ordered by email so the output is deterministic.",
+      "code": "SELECT email, COUNT(*) AS cnt FROM users WHERE email IS NOT NULL GROUP BY email HAVING COUNT(*) > 1 ORDER BY email",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "a@x.com|3\nb@x.com|2", "hidden": false},
+      {"input": "INSERT INTO users VALUES (9,'Ivy','c@x.com');", "expected": "a@x.com|3\nb@x.com|2\nc@x.com|2", "hidden": false},
+      {"input": "DELETE FROM users WHERE email = 'a@x.com';", "expected": "b@x.com|2", "hidden": true},
+      {"input": "INSERT INTO users VALUES (9,'Ivy','A@x.com');", "expected": "a@x.com|3\nb@x.com|2", "hidden": true},
+      {"input": "UPDATE users SET email = 'b@x.com' WHERE id IN (4,7);", "expected": "a@x.com|3\nb@x.com|4", "hidden": true},
+      {"input": "INSERT INTO users VALUES (9,'Z','z@x.com'),(10,'Y','z@x.com'),(11,'X','z@x.com'),(12,'W','z@x.com'),(13,'V','z@x.com');", "expected": "a@x.com|3\nb@x.com|2\nz@x.com|5", "hidden": true}
+    ],
+    "tags": ["group-by", "having", "duplicates"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-find-duplicates",
+    "title": "Repeated Orders for the Same Customer, Product and Date",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The `orders` table may contain accidental double entries. Two orders are duplicates when they have the same `customer_id`, `product` **and** `order_date`.\n\nReturn `customer_id`, `product`, `order_date` and the number of copies (`cnt`) for every combination that appears more than once. For this task, two NULL dates count as equal.\n\nOrder by `customer_id`, then `product`, then `order_date` (all ascending).",
+    "coding": {
+      "input_format": "orders(id INTEGER PRIMARY KEY, customer_id INTEGER, product TEXT, order_date TEXT)",
+      "output_format": "customer_id, product, order_date, cnt",
+      "constraints_md": "Runs on SQLite. Dates are stored as text such as '2024-01-05'.",
+      "setup_sql": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, product TEXT, order_date TEXT);\nINSERT INTO orders VALUES (1,10,'Pen','2024-01-05'),(2,10,'Pen','2024-01-05'),(3,10,'Pen','2024-01-06'),(4,11,'Pen','2024-01-05'),(5,11,'Ink','2024-01-07'),(6,11,'Ink','2024-01-07'),(7,11,'Ink','2024-01-07'),(8,12,'Cap',NULL),(9,12,'Cap',NULL);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "A duplicate is defined by a combination of columns, so the GROUP BY needs all of them.",
+      "GROUP BY already treats NULLs as one group, so you only need HAVING to keep groups with more than one row."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Multi-column GROUP BY",
+      "explanation_md": "Grouping by customer_id, product and order_date puts identical orders into the same group. COUNT(*) gives the group size and HAVING COUNT(*) > 1 keeps only repeated combinations. SQLite groups NULL values together, which matches the rule that two NULL dates are equal. The ORDER BY on the three grouping columns makes the output order fixed.",
+      "code": "SELECT customer_id, product, order_date, COUNT(*) AS cnt FROM orders GROUP BY customer_id, product, order_date HAVING COUNT(*) > 1 ORDER BY customer_id, product, order_date",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "10|Pen|2024-01-05|2\n11|Ink|2024-01-07|3\n12|Cap|NULL|2", "hidden": false},
+      {"input": "INSERT INTO orders VALUES (10,11,'Pen','2024-01-05');", "expected": "10|Pen|2024-01-05|2\n11|Ink|2024-01-07|3\n11|Pen|2024-01-05|2\n12|Cap|NULL|2", "hidden": false},
+      {"input": "DELETE FROM orders WHERE id IN (2,7);", "expected": "11|Ink|2024-01-07|2\n12|Cap|NULL|2", "hidden": true},
+      {"input": "INSERT INTO orders VALUES (10,12,'Cap','2024-01-01');", "expected": "10|Pen|2024-01-05|2\n11|Ink|2024-01-07|3\n12|Cap|NULL|2", "hidden": true},
+      {"input": "UPDATE orders SET order_date = '2024-01-05';", "expected": "10|Pen|2024-01-05|3\n11|Ink|2024-01-05|3\n12|Cap|2024-01-05|2", "hidden": true},
+      {"input": "UPDATE orders SET product = 'Pen' WHERE customer_id = 11;", "expected": "10|Pen|2024-01-05|2\n11|Pen|2024-01-07|3\n12|Cap|NULL|2", "hidden": true}
+    ],
+    "tags": ["group-by", "having", "duplicates"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-find-duplicates",
+    "title": "Extra Copies of Contacts After Cleaning Emails",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The `contacts` table was filled from several spreadsheets, so the same email may appear with different capitalisation or stray spaces. Two contacts are duplicates when their emails are equal after applying `LOWER(TRIM(email))`.\n\nFor each group of duplicates, the contact with the **smallest `id`** is the one to keep. Return the `id` of every **extra copy** together with its cleaned email (`clean_email`). Ignore contacts whose `email` is NULL.\n\nOrder the result by `id`.",
+    "coding": {
+      "input_format": "contacts(id INTEGER PRIMARY KEY, name TEXT, email TEXT)",
+      "output_format": "id, clean_email",
+      "constraints_md": "Runs on SQLite. Window functions are allowed.",
+      "setup_sql": "CREATE TABLE contacts (id INTEGER PRIMARY KEY, name TEXT, email TEXT);\nINSERT INTO contacts VALUES (1,'Ann','ann@mail.com'),(2,'Bo','bo@mail.com'),(3,'Ann2',' ANN@mail.com'),(4,'Cid','cid@mail.com'),(5,'Bo2','Bo@mail.com'),(6,'Ann3','ann@mail.com '),(7,'Dot',NULL),(8,'Eve',NULL);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Number the rows inside each group of identical cleaned emails, starting from the smallest id.",
+      "Every row numbered 2 or higher is an extra copy. Use a subquery or CTE to filter on the row number."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "ROW_NUMBER over cleaned email",
+      "explanation_md": "First NULL emails are excluded. Then ROW_NUMBER() is computed over a partition on LOWER(TRIM(email)), ordered by id, so the earliest contact in each group gets 1. A window function cannot be filtered in the same SELECT, so the numbering happens in a subquery and the outer query keeps rows with a number above 1. Those rows are exactly the duplicates that could be deleted.",
+      "code": "SELECT id, clean_email FROM (SELECT id, LOWER(TRIM(email)) AS clean_email, ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(email)) ORDER BY id) AS rn FROM contacts WHERE email IS NOT NULL) WHERE rn > 1 ORDER BY id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "3|ann@mail.com\n5|bo@mail.com\n6|ann@mail.com", "hidden": false},
+      {"input": "INSERT INTO contacts VALUES (9,'Cid2','CID@mail.com');", "expected": "3|ann@mail.com\n5|bo@mail.com\n6|ann@mail.com\n9|cid@mail.com", "hidden": false},
+      {"input": "DELETE FROM contacts WHERE id = 1;", "expected": "5|bo@mail.com\n6|ann@mail.com", "hidden": true},
+      {"input": "UPDATE contacts SET email = NULL WHERE id >= 5;", "expected": "3|ann@mail.com", "hidden": true},
+      {"input": "INSERT INTO contacts VALUES (0,'First','ann@mail.com');", "expected": "1|ann@mail.com\n3|ann@mail.com\n5|bo@mail.com\n6|ann@mail.com", "hidden": true},
+      {"input": "INSERT INTO contacts VALUES (10,'N','new@mail.com'),(11,'M','new@mail.com');", "expected": "3|ann@mail.com\n5|bo@mail.com\n6|ann@mail.com\n11|new@mail.com", "hidden": true}
+    ],
+    "tags": ["window-functions", "duplicates", "row-number"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-find-duplicates",
+    "title": "Runs of Repeated Consecutive Sensor Readings",
+    "difficulty": "hard",
+    "estimated_minutes": 25,
+    "body_md": "A sensor system logs readings in the `readings` table. Within one sensor, readings are ordered by `id`. A **run** is a sequence of two or more readings of the **same sensor** that are consecutive (by `id`, considering only that sensor's readings) and have the **same `value`**. The same value appearing again later after a different value is a separate run.\n\nReturn one row per run: `sensor_id`, `value`, `first_id` (the smallest id in the run) and `run_length`.\n\nOrder by `sensor_id`, then `first_id`.",
+    "coding": {
+      "input_format": "readings(id INTEGER PRIMARY KEY, sensor_id INTEGER, value INTEGER NOT NULL)",
+      "output_format": "sensor_id, value, first_id, run_length",
+      "constraints_md": "Runs on SQLite. Window functions and CTEs are allowed. Ids of other sensors may be interleaved.",
+      "setup_sql": "CREATE TABLE readings (id INTEGER PRIMARY KEY, sensor_id INTEGER, value INTEGER NOT NULL);\nINSERT INTO readings VALUES (1,1,5),(2,1,5),(3,1,7),(4,1,5),(5,2,9),(6,2,9),(7,2,9),(8,1,5),(9,2,3);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Compare two row numbers per row: one counting all of a sensor's readings in id order, and one counting only readings with the same sensor and value.",
+      "Rows in the same run share the same difference between those two numbers. Group by sensor, value and that difference."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Gaps-and-islands with two row numbers",
+      "explanation_md": "For each reading we compute ROW_NUMBER over the sensor ordered by id, and ROW_NUMBER over the sensor and value ordered by id. Inside an unbroken run both counters increase together, so their difference stays constant; when a different value interrupts, the difference changes. Grouping by sensor, value and the difference isolates each run. HAVING COUNT(*) > 1 keeps real repeats, and MIN(id) gives the first id.",
+      "code": "WITH r AS (SELECT id, sensor_id, value, ROW_NUMBER() OVER (PARTITION BY sensor_id ORDER BY id) - ROW_NUMBER() OVER (PARTITION BY sensor_id, value ORDER BY id) AS grp FROM readings) SELECT sensor_id, value, MIN(id) AS first_id, COUNT(*) AS run_length FROM r GROUP BY sensor_id, value, grp HAVING COUNT(*) > 1 ORDER BY sensor_id, first_id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "1|5|1|2\n1|5|4|2\n2|9|5|3", "hidden": false},
+      {"input": "INSERT INTO readings VALUES (10,2,3);", "expected": "1|5|1|2\n1|5|4|2\n2|9|5|3\n2|3|9|2", "hidden": false},
+      {"input": "DELETE FROM readings WHERE id = 3;", "expected": "1|5|1|4\n2|9|5|3", "hidden": true},
+      {"input": "INSERT INTO readings VALUES (11,1,7),(12,1,7);", "expected": "1|5|1|2\n1|5|4|2\n1|7|11|2\n2|9|5|3", "hidden": true},
+      {"input": "UPDATE readings SET value = 1 WHERE sensor_id = 2;", "expected": "1|5|1|2\n1|5|4|2\n2|1|5|4", "hidden": true},
+      {"input": "DELETE FROM readings WHERE sensor_id = 1; INSERT INTO readings VALUES (20,3,4),(21,3,4),(22,3,5),(23,3,5),(24,3,4);", "expected": "2|9|5|3\n3|4|20|2\n3|5|22|2", "hidden": true}
+    ],
+    "tags": ["window-functions", "duplicates", "gaps-and-islands"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-postgresql-specifics",
+    "title": "Paid Amount per Customer with the FILTER Clause",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "PostgreSQL lets you restrict an aggregate to some rows with `aggregate(...) FILTER (WHERE ...)`. SQLite supports the same syntax.\n\nFrom the `orders` table, return for each `customer`:\n- `total_orders`: the number of orders of any status,\n- `paid_amount`: the sum of `amount` for orders whose `status` is `'paid'`, or 0 if there are none.\n\nOrder the result by `customer`.",
+    "coding": {
+      "input_format": "orders(id INTEGER PRIMARY KEY, customer TEXT, status TEXT, amount INTEGER)",
+      "output_format": "customer, total_orders, paid_amount",
+      "constraints_md": "Runs on SQLite, which supports the PostgreSQL-style FILTER clause on aggregates. NULL amounts are ignored by SUM.",
+      "setup_sql": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, status TEXT, amount INTEGER);\nINSERT INTO orders VALUES (1,'Asha','paid',100),(2,'Asha','pending',50),(3,'Ben','pending',70),(4,'Asha','paid',30),(5,'Chen','paid',200),(6,'Ben','cancelled',20),(7,'Chen','paid',40);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Use two aggregates in the same GROUP BY query: one over all rows and one restricted with FILTER.",
+      "SUM over zero matching rows is NULL, so wrap it to get 0."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Aggregate FILTER with COALESCE",
+      "explanation_md": "Grouping by customer gives one row per customer. COUNT(*) counts every order. The FILTER clause makes SUM consider only rows where status is 'paid', which is cleaner than a CASE inside SUM. When a customer has no paid orders, SUM returns NULL, so COALESCE replaces it with 0. The result is ordered by customer.",
+      "code": "SELECT customer, COUNT(*) AS total_orders, COALESCE(SUM(amount) FILTER (WHERE status = 'paid'), 0) AS paid_amount FROM orders GROUP BY customer ORDER BY customer",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "Asha|3|130\nBen|2|0\nChen|2|240", "hidden": false},
+      {"input": "INSERT INTO orders VALUES (8,'Dara','paid',60);", "expected": "Asha|3|130\nBen|2|0\nChen|2|240\nDara|1|60", "hidden": false},
+      {"input": "UPDATE orders SET status = 'paid' WHERE customer = 'Ben';", "expected": "Asha|3|130\nBen|2|90\nChen|2|240", "hidden": true},
+      {"input": "DELETE FROM orders WHERE status = 'paid';", "expected": "Asha|1|0\nBen|2|0", "hidden": true},
+      {"input": "INSERT INTO orders VALUES (9,'Asha','paid',NULL);", "expected": "Asha|4|130\nBen|2|0\nChen|2|240", "hidden": true},
+      {"input": "DELETE FROM orders; INSERT INTO orders VALUES (1,'Zoe','paid',10),(2,'Zoe','paid',15),(3,'Yan','void',5);", "expected": "Yan|1|0\nZoe|2|25", "hidden": true}
+    ],
+    "tags": ["postgresql", "filter", "aggregates"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-postgresql-specifics",
+    "title": "Latest Event per User (DISTINCT ON Pattern)",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "In PostgreSQL you would write `SELECT DISTINCT ON (user_name) ... ORDER BY user_name, created_at DESC` to get the latest row per user. SQLite has no `DISTINCT ON`, so reproduce it with a window function.\n\nFrom the `events` table, return each user's most recent event: `user_name`, `action`, `created_at`. If two events of a user share the same `created_at`, pick the one with the **larger `id`**.\n\nOrder the result by `user_name`.",
+    "coding": {
+      "input_format": "events(id INTEGER PRIMARY KEY, user_name TEXT, action TEXT, created_at TEXT)",
+      "output_format": "user_name, action, created_at",
+      "constraints_md": "Runs on SQLite (no DISTINCT ON available). created_at is text in the form 'YYYY-MM-DD HH:MM', which sorts correctly.",
+      "setup_sql": "CREATE TABLE events (id INTEGER PRIMARY KEY, user_name TEXT, action TEXT, created_at TEXT);\nINSERT INTO events VALUES (1,'amy','login','2024-03-01 09:00'),(2,'bob','login','2024-03-01 10:00'),(3,'amy','view','2024-03-02 08:00'),(4,'cat','login','2024-03-02 09:00'),(5,'amy','logout','2024-03-02 18:00'),(6,'bob','view','2024-03-01 10:00'),(7,'cat','logout','2024-03-01 12:00');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Rank each user's events from newest to oldest. Include a tie-breaker in the ordering so ranks are unique.",
+      "Keep only the row ranked first for each user. Window functions cannot be filtered directly, so wrap the ranking in a CTE or subquery."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "ROW_NUMBER emulating DISTINCT ON",
+      "explanation_md": "ROW_NUMBER() partitioned by user_name and ordered by created_at DESC, id DESC numbers each user's events from newest to oldest, with id breaking ties so exactly one row gets 1. The outer query keeps rn = 1, which is the same result PostgreSQL's DISTINCT ON would return. Ordering by user_name gives a deterministic output.",
+      "code": "WITH r AS (SELECT user_name, action, created_at, ROW_NUMBER() OVER (PARTITION BY user_name ORDER BY created_at DESC, id DESC) AS rn FROM events) SELECT user_name, action, created_at FROM r WHERE rn = 1 ORDER BY user_name",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "amy|logout|2024-03-02 18:00\nbob|view|2024-03-01 10:00\ncat|login|2024-03-02 09:00", "hidden": false},
+      {"input": "INSERT INTO events VALUES (8,'dan','login','2024-03-03 07:00');", "expected": "amy|logout|2024-03-02 18:00\nbob|view|2024-03-01 10:00\ncat|login|2024-03-02 09:00\ndan|login|2024-03-03 07:00", "hidden": false},
+      {"input": "INSERT INTO events VALUES (9,'amy','login','2024-03-04 08:00');", "expected": "amy|login|2024-03-04 08:00\nbob|view|2024-03-01 10:00\ncat|login|2024-03-02 09:00", "hidden": true},
+      {"input": "DELETE FROM events WHERE id IN (5,6);", "expected": "amy|view|2024-03-02 08:00\nbob|login|2024-03-01 10:00\ncat|login|2024-03-02 09:00", "hidden": true},
+      {"input": "INSERT INTO events VALUES (10,'cat','view','2024-03-02 09:00');", "expected": "amy|logout|2024-03-02 18:00\nbob|view|2024-03-01 10:00\ncat|view|2024-03-02 09:00", "hidden": true},
+      {"input": "DELETE FROM events; INSERT INTO events VALUES (1,'zed','a','2024-01-01 00:00');", "expected": "zed|a|2024-01-01 00:00", "hidden": true}
+    ],
+    "tags": ["postgresql", "distinct-on", "window-functions"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-postgresql-specifics",
+    "title": "Tag Popularity from a JSON Array Column",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "PostgreSQL often stores lists in `jsonb` or array columns and expands them with functions like `jsonb_array_elements_text`. In SQLite the equivalent is `json_each`.\n\nThe `posts` table stores each post's tags as a JSON array in the text column `tags`, for example `'[\"sql\",\"db\"]'`. Posts may have an empty array `[]` or a NULL value.\n\nReturn each tag and the number of times it appears across all posts (`post_count`). Tags are case-sensitive.\n\nOrder by `post_count` descending, then `tag` ascending.",
+    "coding": {
+      "input_format": "posts(id INTEGER PRIMARY KEY, title TEXT, tags TEXT)  -- tags holds a JSON array of strings or NULL",
+      "output_format": "tag, post_count",
+      "constraints_md": "Runs on SQLite with the JSON1 functions (json_each). Posts with no tags must not produce any row.",
+      "setup_sql": "CREATE TABLE posts (id INTEGER PRIMARY KEY, title TEXT, tags TEXT);\nINSERT INTO posts VALUES (1,'A','[\"sql\",\"db\"]'),(2,'B','[\"sql\"]'),(3,'C','[\"db\",\"perf\",\"sql\"]'),(4,'D','[]'),(5,'E',NULL),(6,'F','[\"perf\"]');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "You need one row per tag instead of one row per post. A table-valued function can expand the JSON array of each post.",
+      "Join posts to the expanded array, then group by the element value and count."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "json_each unnesting",
+      "explanation_md": "json_each turns each post's JSON array into rows, one per element, and joining it to posts with a comma makes it correlated to the current post. Empty arrays and NULL values produce no rows, so those posts simply vanish. Grouping by the element value counts how many times each tag appears. The ORDER BY sorts by count descending and then by tag for a stable order.",
+      "code": "SELECT j.value AS tag, COUNT(*) AS post_count FROM posts p, json_each(p.tags) AS j GROUP BY j.value ORDER BY post_count DESC, tag",
+      "time_complexity": "O(m log m)",
+      "space_complexity": "O(m)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "sql|3\ndb|2\nperf|2", "hidden": false},
+      {"input": "INSERT INTO posts VALUES (7,'G','[\"perf\",\"go\"]');", "expected": "perf|3\nsql|3\ndb|2\ngo|1", "hidden": false},
+      {"input": "DELETE FROM posts WHERE id = 3;", "expected": "sql|2\ndb|1\nperf|1", "hidden": true},
+      {"input": "UPDATE posts SET tags = '[\"x\"]';", "expected": "x|6", "hidden": true},
+      {"input": "INSERT INTO posts VALUES (7,'G','[\"Sql\",\"go\"]');", "expected": "sql|3\ndb|2\nperf|2\nSql|1\ngo|1", "hidden": true},
+      {"input": "INSERT INTO posts VALUES (7,'G','[\"a\",\"b\",\"c\",\"d\"]');", "expected": "sql|3\ndb|2\nperf|2\na|1\nb|1\nc|1\nd|1", "hidden": true}
+    ],
+    "tags": ["postgresql", "json", "unnest"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-postgresql-specifics",
+    "title": "Order Totals from JSON Line Items",
+    "difficulty": "hard",
+    "estimated_minutes": 25,
+    "body_md": "In PostgreSQL, order lines are often stored as a `jsonb` array of objects and read with operators like `->>` plus `jsonb_array_elements`. SQLite offers `json_each` and `json_extract` for the same job.\n\nEach row of `orders` has an `items` column holding a JSON array such as `[{\"sku\":\"A\",\"qty\":2},{\"sku\":\"B\",\"qty\":1}]`. The `products` table gives the unit `price` of each `sku`.\n\nReturn every order's `id`, `customer` and `total`, the sum of `qty * price` over its items. Items whose sku is not in `products` add nothing. Orders with an empty array, a NULL `items` value, or no priced items must show a total of 0.\n\nOrder by order `id`.",
+    "coding": {
+      "input_format": "products(id INTEGER PRIMARY KEY, sku TEXT, price INTEGER)\norders(id INTEGER PRIMARY KEY, customer TEXT, items TEXT)  -- items is a JSON array of {\"sku\":..., \"qty\":...} or NULL",
+      "output_format": "id, customer, total",
+      "constraints_md": "Runs on SQLite with the JSON1 functions (json_each, json_extract). Every order must appear exactly once.",
+      "setup_sql": "CREATE TABLE products (id INTEGER PRIMARY KEY, sku TEXT, price INTEGER);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, items TEXT);\nINSERT INTO products VALUES (1,'A',10),(2,'B',25),(3,'C',5);\nINSERT INTO orders VALUES (1,'Asha','[{\"sku\":\"A\",\"qty\":2},{\"sku\":\"B\",\"qty\":1}]'),(2,'Ben','[{\"sku\":\"C\",\"qty\":4}]'),(3,'Chen','[]'),(4,'Dara','[{\"sku\":\"Z\",\"qty\":3},{\"sku\":\"A\",\"qty\":1}]'),(5,'Eli',NULL);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Expand each order's items into one row per item, but make sure orders that expand to nothing are still kept in the result.",
+      "Read the sku and qty from each JSON element, join to products on the sku, then aggregate per order and replace a NULL sum with 0."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "LEFT JOIN json_each and aggregate",
+      "explanation_md": "A LEFT JOIN to json_each expands each order's items while keeping orders whose array is empty or NULL. json_extract reads the sku and qty from each element, and a second LEFT JOIN matches the sku to products. Unknown skus give a NULL price, so that item's product is NULL and SUM ignores it. Grouping by order and wrapping SUM in COALESCE gives 0 for orders with no priced items.",
+      "code": "SELECT o.id, o.customer, COALESCE(SUM(json_extract(j.value, '$.qty') * p.price), 0) AS total FROM orders o LEFT JOIN json_each(o.items) AS j ON 1 = 1 LEFT JOIN products p ON p.sku = json_extract(j.value, '$.sku') GROUP BY o.id, o.customer ORDER BY o.id",
+      "time_complexity": "O(m log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "1|Asha|45\n2|Ben|20\n3|Chen|0\n4|Dara|10\n5|Eli|0", "hidden": false},
+      {"input": "INSERT INTO orders VALUES (6,'Fay','[{\"sku\":\"B\",\"qty\":2},{\"sku\":\"B\",\"qty\":1}]');", "expected": "1|Asha|45\n2|Ben|20\n3|Chen|0\n4|Dara|10\n5|Eli|0\n6|Fay|75", "hidden": false},
+      {"input": "UPDATE products SET price = 100 WHERE sku = 'A';", "expected": "1|Asha|225\n2|Ben|20\n3|Chen|0\n4|Dara|100\n5|Eli|0", "hidden": true},
+      {"input": "DELETE FROM products WHERE sku = 'B';", "expected": "1|Asha|20\n2|Ben|20\n3|Chen|0\n4|Dara|10\n5|Eli|0", "hidden": true},
+      {"input": "INSERT INTO products VALUES (4,'Z',2);", "expected": "1|Asha|45\n2|Ben|20\n3|Chen|0\n4|Dara|16\n5|Eli|0", "hidden": true},
+      {"input": "DELETE FROM orders; INSERT INTO orders VALUES (1,'Solo','[{\"sku\":\"C\",\"qty\":10}]'),(2,'Duo','[{\"sku\":\"A\",\"qty\":1},{\"sku\":\"B\",\"qty\":1},{\"sku\":\"C\",\"qty\":1}]');", "expected": "1|Solo|50\n2|Duo|40", "hidden": true}
+    ],
+    "tags": ["postgresql", "json", "joins"]
+  }
+]

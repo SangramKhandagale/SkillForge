@@ -1,0 +1,434 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "sql-stored-procedures",
+    "title": "Procedure Parameter: Minimum Salary Report",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A stored procedure `get_high_earners(min_salary)` returns employees earning at least a given salary. SQLite has no stored procedures, so the parameter value is kept in the one-row table `params` (the row with `id = 1`).\n\nWrite a single `SELECT` that behaves like the procedure: return the `name` and `salary` of every employee in `employees` whose salary is **greater than or equal to** `params.min_salary`.\n\nOrder the result by `salary` descending, then by `name` ascending.",
+    "coding": {
+      "input_format": "employees(id, name, dept, salary)\nparams(id, min_salary)",
+      "output_format": "name, salary",
+      "constraints_md": "Runs on SQLite. Read the parameter from the params row with id = 1; do not hardcode the number.",
+      "setup_sql": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER);\nCREATE TABLE params (id INTEGER PRIMARY KEY, min_salary INTEGER);\nINSERT INTO employees VALUES (1,'Asha','Sales',42000),(2,'Bruno','Sales',55000),(3,'Chen','IT',61000),(4,'Divya','IT',48000),(5,'Esha','HR',39000),(6,'Farid','HR',48000),(7,'Gita','IT',72000);\nINSERT INTO params VALUES (1,48000);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "A procedure parameter is just a value you compare against. Here the value lives in another table, so you need to bring that row into your query.",
+      "Join employees to the params row with id = 1, then filter with a comparison on salary and add the required ORDER BY."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Join the parameter row",
+      "explanation_md": "The params table stands in for the procedure argument. Joining it on `p.id = 1` makes the single threshold value available to every employee row, so the `WHERE` clause can compare `salary` with `min_salary` exactly as a procedure body would compare it with its argument. The `ORDER BY` sorts by salary from highest to lowest and uses name to break ties, so the output order is fully defined. Changing the value in params changes the result without editing the query, which is the main benefit of parameterised routines.",
+      "code": "SELECT e.name, e.salary FROM employees e JOIN params p ON p.id = 1 WHERE e.salary >= p.min_salary ORDER BY e.salary DESC, e.name",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "Gita|72000\nChen|61000\nBruno|55000\nDivya|48000\nFarid|48000", "hidden": false },
+      { "input": "INSERT INTO employees VALUES (8,'Hari','Sales',50000);", "expected": "Gita|72000\nChen|61000\nBruno|55000\nHari|50000\nDivya|48000\nFarid|48000", "hidden": false },
+      { "input": "UPDATE params SET min_salary = 60000;", "expected": "Gita|72000\nChen|61000", "hidden": true },
+      { "input": "UPDATE params SET min_salary = 0;", "expected": "Gita|72000\nChen|61000\nBruno|55000\nDivya|48000\nFarid|48000\nAsha|42000\nEsha|39000", "hidden": true },
+      { "input": "UPDATE params SET min_salary = 42000; INSERT INTO employees VALUES (8,'Imran','HR',42000);", "expected": "Gita|72000\nChen|61000\nBruno|55000\nDivya|48000\nFarid|48000\nAsha|42000\nImran|42000", "hidden": true },
+      { "input": "DELETE FROM employees WHERE salary >= 60000;", "expected": "Bruno|55000\nDivya|48000\nFarid|48000", "hidden": true }
+    ],
+    "tags": ["parameters", "join", "filtering"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-stored-procedures",
+    "title": "Department Summary Routine",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A stored procedure `dept_summary(dept_name)` reports statistics for one department. In SQLite the parameter is stored in the one-row table `params` (row `id = 1`, column `dept`).\n\nWrite one `SELECT` that returns exactly one row with:\n\n- `headcount`: number of employees in that department\n- `total_salary`: sum of their salaries\n- `top_salary`: the highest salary\n\nSome salaries are `NULL` (not yet decided) and must not break the totals. If the department has no employees, the row must still be returned, with `headcount` 0 and the other two columns `NULL`.",
+    "coding": {
+      "input_format": "employees(id, name, dept, salary)\nparams(id, dept)",
+      "output_format": "headcount, total_salary, top_salary",
+      "constraints_md": "Runs on SQLite. Read the department from params where id = 1. Exactly one output row is always expected.",
+      "setup_sql": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER);\nCREATE TABLE params (id INTEGER PRIMARY KEY, dept TEXT);\nINSERT INTO employees VALUES (1,'Asha','Sales',42000),(2,'Bruno','Sales',55000),(3,'Chen','IT',61000),(4,'Divya','IT',48000),(5,'Esha','HR',39000),(6,'Farid','IT',NULL),(7,'Gita','IT',72000);\nINSERT INTO params VALUES (1,'IT');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Aggregate functions without GROUP BY always produce a single row, even when no rows match the filter.",
+      "Join employees to the params row on the department column. Remember that COUNT(*) counts rows, while SUM and MAX ignore NULL salaries."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Aggregate over the parameter match",
+      "explanation_md": "The join with params keeps only employees whose department equals the parameter. Because there is no `GROUP BY`, the aggregates collapse everything into one row. `COUNT(*)` counts every matching employee, including those with a `NULL` salary, while `SUM` and `MAX` skip `NULL` values. When no employee matches, `COUNT(*)` gives 0 and `SUM` and `MAX` give `NULL`, which is exactly the required behaviour for an unknown department.",
+      "code": "SELECT COUNT(*) AS headcount, SUM(e.salary) AS total_salary, MAX(e.salary) AS top_salary FROM employees e JOIN params p ON p.id = 1 AND e.dept = p.dept",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "4|181000|72000", "hidden": false },
+      { "input": "INSERT INTO employees VALUES (8,'Hari','IT',50000);", "expected": "5|231000|72000", "hidden": false },
+      { "input": "UPDATE params SET dept = 'Sales';", "expected": "2|97000|55000", "hidden": true },
+      { "input": "UPDATE params SET dept = 'Legal';", "expected": "0|NULL|NULL", "hidden": true },
+      { "input": "UPDATE params SET dept = 'HR'; INSERT INTO employees VALUES (8,'Imran','HR',NULL);", "expected": "2|39000|39000", "hidden": true },
+      { "input": "DELETE FROM employees WHERE dept = 'IT' AND salary > 60000;", "expected": "2|48000|48000", "hidden": true }
+    ],
+    "tags": ["aggregation", "parameters", "null"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-stored-procedures",
+    "title": "Optional Parameter: Customer Totals by Status",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A stored procedure `customer_totals(status_filter)` has an **optional** parameter: when the caller passes `NULL`, no filtering by status happens. The parameter is stored in the one-row table `params` (row `id = 1`, column `status_filter`).\n\nWrite one `SELECT` that returns, for each customer, the `total` (sum of `amount`) of the orders whose `status` equals the parameter. If the parameter is `NULL`, include orders of every status.\n\nCustomers with no matching orders must not appear. Order the result by `customer` ascending.",
+    "coding": {
+      "input_format": "orders(id, customer, amount, status)\nparams(id, status_filter)",
+      "output_format": "customer, total",
+      "constraints_md": "Runs on SQLite. The parameter value may be NULL, meaning 'all statuses'. Read it from params where id = 1.",
+      "setup_sql": "CREATE TABLE orders (id INTEGER PRIMARY KEY, customer TEXT, amount INTEGER, status TEXT);\nCREATE TABLE params (id INTEGER PRIMARY KEY, status_filter TEXT);\nINSERT INTO orders VALUES (1,'Anil',200,'paid'),(2,'Anil',150,'pending'),(3,'Bela',300,'paid'),(4,'Bela',100,'cancelled'),(5,'Cyrus',250,'pending'),(6,'Dina',400,'paid'),(7,'Dina',50,'paid');\nINSERT INTO params VALUES (1,'paid');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Comparing a column with NULL using = never succeeds, so the 'no filter' case needs its own check on the parameter itself.",
+      "Combine two conditions with OR: one that tests whether the parameter IS NULL and one that compares the status to the parameter. Then group by customer."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "NULL-aware filter then group",
+      "explanation_md": "The `WHERE` clause mirrors the default-parameter logic of a procedure: if `status_filter` is `NULL` the first condition is true for every row, otherwise only rows with the matching status pass. Grouping by customer and summing the amounts produces the totals, and customers with no surviving rows simply never form a group. The final `ORDER BY` makes the output order deterministic. Using `IS NULL` instead of `= NULL` is essential, because a comparison with `NULL` is never true.",
+      "code": "SELECT o.customer, SUM(o.amount) AS total FROM orders o JOIN params p ON p.id = 1 WHERE p.status_filter IS NULL OR o.status = p.status_filter GROUP BY o.customer ORDER BY o.customer",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(k)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "Anil|200\nBela|300\nDina|450", "hidden": false },
+      { "input": "INSERT INTO orders VALUES (8,'Cyrus',80,'paid');", "expected": "Anil|200\nBela|300\nCyrus|80\nDina|450", "hidden": false },
+      { "input": "UPDATE params SET status_filter = NULL;", "expected": "Anil|350\nBela|400\nCyrus|250\nDina|450", "hidden": true },
+      { "input": "UPDATE params SET status_filter = 'pending';", "expected": "Anil|150\nCyrus|250", "hidden": true },
+      { "input": "UPDATE params SET status_filter = 'cancelled'; INSERT INTO orders VALUES (8,'Anil',60,'cancelled');", "expected": "Anil|60\nBela|100", "hidden": true },
+      { "input": "UPDATE params SET status_filter = NULL; DELETE FROM orders WHERE status = 'cancelled';", "expected": "Anil|350\nBela|300\nCyrus|250\nDina|450", "hidden": true }
+    ],
+    "tags": ["parameters", "null", "group-by"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-stored-procedures",
+    "title": "Top N Earners per Department Routine",
+    "difficulty": "hard",
+    "estimated_minutes": 20,
+    "body_md": "A stored procedure `top_earners(n)` lists the best paid employees of every department. SQLite has no procedures, so the value of `n` is stored in the one-row table `params` (row `id = 1`, column `top_n`).\n\nWrite one `SELECT` that returns, for each department, its top `n` employees by salary. Rank inside a department by `salary` descending; when two employees have the same salary, the one with the **lower `id`** ranks first.\n\nReturn `dept`, `name`, `salary`, ordered by `dept` ascending and then by that rank (best first).",
+    "coding": {
+      "input_format": "employees(id, name, dept, salary)\nparams(id, top_n)",
+      "output_format": "dept, name, salary",
+      "constraints_md": "Runs on SQLite (window functions allowed). Read n from params where id = 1. A department with fewer than n employees returns all of its employees.",
+      "setup_sql": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept TEXT, salary INTEGER);\nCREATE TABLE params (id INTEGER PRIMARY KEY, top_n INTEGER);\nINSERT INTO employees VALUES (1,'Asha','Sales',42000),(2,'Bruno','Sales',55000),(3,'Chen','IT',61000),(4,'Divya','IT',48000),(5,'Esha','HR',39000),(6,'Farid','IT',48000),(7,'Gita','IT',72000),(8,'Hari','Sales',55000);\nINSERT INTO params VALUES (1,2);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "You need a position number inside each department. A window function that restarts for every department can give you that.",
+      "Number the rows with ROW_NUMBER() partitioned by dept, ordering by salary descending then id. Wrap that in a subquery, join the params row, and keep rows whose number is at most top_n."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "ROW_NUMBER per department",
+      "explanation_md": "The inner query assigns `ROW_NUMBER()` within each department, ordered by salary descending with `id` as a tie-breaker, so every employee gets a unique rank and ties can never produce extra rows. The outer query joins the single params row and keeps only ranks up to `top_n`, which plays the role of the procedure argument. Ordering by department and rank returns the best earners first inside each department. Departments smaller than `n` naturally return all their rows.",
+      "code": "SELECT t.dept, t.name, t.salary FROM (SELECT e.dept, e.name, e.salary, ROW_NUMBER() OVER (PARTITION BY e.dept ORDER BY e.salary DESC, e.id) AS rn FROM employees e) t JOIN params p ON p.id = 1 WHERE t.rn <= p.top_n ORDER BY t.dept, t.rn",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "HR|Esha|39000\nIT|Gita|72000\nIT|Chen|61000\nSales|Bruno|55000\nSales|Hari|55000", "hidden": false },
+      { "input": "INSERT INTO employees VALUES (9,'Ivan','HR',45000);", "expected": "HR|Ivan|45000\nHR|Esha|39000\nIT|Gita|72000\nIT|Chen|61000\nSales|Bruno|55000\nSales|Hari|55000", "hidden": false },
+      { "input": "UPDATE params SET top_n = 1;", "expected": "HR|Esha|39000\nIT|Gita|72000\nSales|Bruno|55000", "hidden": true },
+      { "input": "UPDATE params SET top_n = 3;", "expected": "HR|Esha|39000\nIT|Gita|72000\nIT|Chen|61000\nIT|Divya|48000\nSales|Bruno|55000\nSales|Hari|55000\nSales|Asha|42000", "hidden": true },
+      { "input": "UPDATE employees SET salary = 80000 WHERE id = 6;", "expected": "HR|Esha|39000\nIT|Farid|80000\nIT|Gita|72000\nSales|Bruno|55000\nSales|Hari|55000", "hidden": true },
+      { "input": "UPDATE params SET top_n = 4;", "expected": "HR|Esha|39000\nIT|Gita|72000\nIT|Chen|61000\nIT|Divya|48000\nIT|Farid|48000\nSales|Bruno|55000\nSales|Hari|55000\nSales|Asha|42000", "hidden": true }
+    ],
+    "tags": ["window-functions", "parameters", "ranking"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-delete",
+    "title": "Preview Rows Removed by a Cleanup DELETE",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A nightly cleanup runs this statement on the `products` table:\n\n```sql\nDELETE FROM products WHERE discontinued = 1 AND stock = 0;\n```\n\nBefore it runs, a careful developer previews the damage with a `SELECT`. Write that `SELECT`: return the `id` and `name` of every row that the `DELETE` above would remove.\n\nOrder the result by `id` ascending.",
+    "coding": {
+      "input_format": "products(id, name, stock, discontinued)",
+      "output_format": "id, name",
+      "constraints_md": "Runs on SQLite. Write only a SELECT; do not modify the table. discontinued is 1 or 0.",
+      "setup_sql": "CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT, stock INTEGER, discontinued INTEGER);\nINSERT INTO products VALUES (1,'Pen',0,1),(2,'Ruler',5,1),(3,'Glue',0,0),(4,'Tape',0,1),(5,'Clip',12,0),(6,'Stapler',3,1),(7,'Marker',0,1);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Previewing a DELETE means reusing its WHERE condition inside a SELECT.",
+      "Both parts of the condition must be true at the same time, so they are joined with AND."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Reuse the DELETE condition",
+      "explanation_md": "The safest way to preview a `DELETE` is to run a `SELECT` with the identical `WHERE` clause. Only rows that are both discontinued and out of stock satisfy the condition, so only those would be removed. Rows that match just one of the two parts, such as a discontinued product that still has stock, are not touched. Developers often run this preview first, and then swap `SELECT` for `DELETE` once the list looks right, which avoids accidental data loss.",
+      "code": "SELECT id, name FROM products WHERE discontinued = 1 AND stock = 0 ORDER BY id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "1|Pen\n4|Tape\n7|Marker", "hidden": false },
+      { "input": "INSERT INTO products VALUES (8,'Eraser',0,1);", "expected": "1|Pen\n4|Tape\n7|Marker\n8|Eraser", "hidden": false },
+      { "input": "UPDATE products SET stock = 0 WHERE id = 2;", "expected": "1|Pen\n2|Ruler\n4|Tape\n7|Marker", "hidden": true },
+      { "input": "UPDATE products SET discontinued = 0 WHERE id IN (1,4);", "expected": "7|Marker", "hidden": true },
+      { "input": "UPDATE products SET discontinued = 1 WHERE id IN (3,5);", "expected": "1|Pen\n3|Glue\n4|Tape\n7|Marker", "hidden": true },
+      { "input": "INSERT INTO products VALUES (8,'Eraser',0,1),(9,'Pencil',0,1); UPDATE products SET stock = 4 WHERE id = 1;", "expected": "4|Tape\n7|Marker\n8|Eraser\n9|Pencil", "hidden": true }
+    ],
+    "tags": ["delete", "where", "preview"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-delete",
+    "title": "Rows Surviving a Negated DELETE Condition",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A developer wants to keep only the error logs and runs:\n\n```sql\nDELETE FROM logs WHERE level <> 'ERROR';\n```\n\nSome log rows have a `NULL` level. Write a `SELECT` that returns the `id` and `level` of every row that would **remain** in `logs` after this `DELETE` has been executed.\n\nOrder the result by `id` ascending. Write `NULL` levels as they are.",
+    "coding": {
+      "input_format": "logs(id, level, message)",
+      "output_format": "id, level",
+      "constraints_md": "Runs on SQLite. Text comparison is case-sensitive. Do not modify the table.",
+      "setup_sql": "CREATE TABLE logs (id INTEGER PRIMARY KEY, level TEXT, message TEXT);\nINSERT INTO logs VALUES (1,'INFO','boot'),(2,'ERROR','disk'),(3,NULL,'unknown'),(4,'WARN','slow'),(5,'ERROR','net'),(6,NULL,'blank'),(7,'INFO','done');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "A DELETE only removes a row when its WHERE condition is TRUE. Think about what the condition evaluates to when level is NULL.",
+      "Rows survive when the condition is FALSE or unknown (NULL). So you need rows where level equals 'ERROR', plus rows where level IS NULL."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Keep false and unknown rows",
+      "explanation_md": "`DELETE` removes only the rows for which the condition is true. For `level <> 'ERROR'`, rows with another level give true and are deleted, rows with level `ERROR` give false and stay, and rows with a `NULL` level give unknown, so they also stay. The surviving set is therefore the rows where `level = 'ERROR'` or `level IS NULL`. This three-valued logic is a classic trap: negated conditions silently skip `NULL` rows. Case matters too, since 'error' is different from 'ERROR'.",
+      "code": "SELECT id, level FROM logs WHERE level = 'ERROR' OR level IS NULL ORDER BY id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "2|ERROR\n3|NULL\n5|ERROR\n6|NULL", "hidden": false },
+      { "input": "INSERT INTO logs VALUES (8,'DEBUG','trace'),(9,NULL,'odd');", "expected": "2|ERROR\n3|NULL\n5|ERROR\n6|NULL\n9|NULL", "hidden": false },
+      { "input": "UPDATE logs SET level = NULL WHERE id = 1;", "expected": "1|NULL\n2|ERROR\n3|NULL\n5|ERROR\n6|NULL", "hidden": true },
+      { "input": "UPDATE logs SET level = 'ERROR' WHERE id IN (4,7);", "expected": "2|ERROR\n3|NULL\n4|ERROR\n5|ERROR\n6|NULL\n7|ERROR", "hidden": true },
+      { "input": "DELETE FROM logs WHERE id IN (3,6);", "expected": "2|ERROR\n5|ERROR", "hidden": true },
+      { "input": "DELETE FROM logs WHERE level = 'ERROR'; INSERT INTO logs VALUES (8,'error','case');", "expected": "3|NULL\n6|NULL", "hidden": true }
+    ],
+    "tags": ["delete", "null", "three-valued-logic"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-delete",
+    "title": "Duplicate Subscribers a DELETE Would Remove",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The `subscribers` table accidentally contains the same email several times. A cleanup script deletes every duplicate but **keeps the row with the smallest `id`** for each email.\n\nWrite a `SELECT` that returns the `id` and `email` of every row the script would delete.\n\nOrder the result by `id` ascending. If no email is duplicated, the result is empty.",
+    "coding": {
+      "input_format": "subscribers(id, email)",
+      "output_format": "id, email",
+      "constraints_md": "Runs on SQLite. Emails are compared exactly. Do not modify the table.",
+      "setup_sql": "CREATE TABLE subscribers (id INTEGER PRIMARY KEY, email TEXT);\nINSERT INTO subscribers VALUES (1,'a@x.com'),(2,'b@x.com'),(3,'a@x.com'),(4,'c@x.com'),(5,'b@x.com'),(6,'a@x.com'),(7,'d@x.com');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "A row is a duplicate to remove if some other row has the same email and a smaller id.",
+      "For each row, find the smallest id that has the same email (a correlated subquery or a window function works) and keep rows whose own id is larger than that."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Compare with the minimum id per email",
+      "explanation_md": "For each subscriber, the correlated subquery finds the smallest `id` sharing the same email. A row whose own id is greater than that minimum is a later copy, so it is the one the cleanup would delete, while the first occurrence always survives. Unique emails have themselves as the minimum and are never selected. Ordering by id gives a stable list. Running this preview before the real `DELETE` shows exactly which rows will disappear.",
+      "code": "SELECT s.id, s.email FROM subscribers s WHERE s.id > (SELECT MIN(x.id) FROM subscribers x WHERE x.email = s.email) ORDER BY s.id",
+      "time_complexity": "O(n^2)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "3|a@x.com\n5|b@x.com\n6|a@x.com", "hidden": false },
+      { "input": "INSERT INTO subscribers VALUES (8,'d@x.com');", "expected": "3|a@x.com\n5|b@x.com\n6|a@x.com\n8|d@x.com", "hidden": false },
+      { "input": "DELETE FROM subscribers WHERE id IN (1,2);", "expected": "6|a@x.com", "hidden": true },
+      { "input": "INSERT INTO subscribers VALUES (8,'c@x.com'),(9,'c@x.com'),(10,'e@x.com');", "expected": "3|a@x.com\n5|b@x.com\n6|a@x.com\n8|c@x.com\n9|c@x.com", "hidden": true },
+      { "input": "UPDATE subscribers SET email = 'z@x.com';", "expected": "2|z@x.com\n3|z@x.com\n4|z@x.com\n5|z@x.com\n6|z@x.com\n7|z@x.com", "hidden": true },
+      { "input": "UPDATE subscribers SET email = 'd@x.com' WHERE id IN (1,2);", "expected": "2|d@x.com\n6|a@x.com\n7|d@x.com", "hidden": true }
+    ],
+    "tags": ["delete", "duplicates", "subquery"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-delete",
+    "title": "Customers Left After an Inactive-Account Purge",
+    "difficulty": "hard",
+    "estimated_minutes": 20,
+    "body_md": "A purge job deletes a customer when the customer is **inactive** (`active = 0`) **and** has **no paid order** (an order with `paid = 1`). Active customers are never deleted, and inactive customers with at least one paid order are kept.\n\nWrite a `SELECT` that returns the customers who would **remain** after the purge. For each remaining customer return `id`, `name` and `order_count`: the number of rows in `orders` for that customer (paid or not, `0` if none).\n\nOrder the result by `id` ascending. Note that `orders.customer_id` can be `NULL` for orders that were never linked to a customer.",
+    "coding": {
+      "input_format": "customers(id, name, active)\norders(id, customer_id, amount, paid)",
+      "output_format": "id, name, order_count",
+      "constraints_md": "Runs on SQLite. Do not modify the tables. Orders with a NULL customer_id belong to nobody.",
+      "setup_sql": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, active INTEGER);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER, paid INTEGER);\nINSERT INTO customers VALUES (1,'Meera',1),(2,'Nikhil',0),(3,'Omar',0),(4,'Pooja',1),(5,'Quin',0),(6,'Rhea',0);\nINSERT INTO orders VALUES (1,1,100,1),(2,2,80,0),(3,2,60,1),(4,3,90,0),(5,4,40,0),(6,6,70,1),(7,6,30,0),(8,NULL,20,1);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "A customer survives if active = 1 OR they have a paid order. Checking for the existence of a paid order is safer than NOT IN when NULLs are around.",
+      "Keep the order count independent of the paid test: LEFT JOIN all orders for counting, and use an EXISTS subquery in the WHERE clause for the paid-order test. Group by customer."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "EXISTS filter plus LEFT JOIN count",
+      "explanation_md": "The purge removes inactive customers without a paid order, so survivors satisfy `active = 1` or have a paid order, which `EXISTS` checks cleanly and without the NULL pitfalls of `NOT IN`. A `LEFT JOIN` to all orders lets `COUNT(o.id)` return 0 for customers with no orders, because it ignores NULLs from the unmatched side. Grouping by customer produces one row each, and ordering by id fixes the output. The unlinked order with a `NULL` customer never matches anyone.",
+      "code": "SELECT c.id, c.name, COUNT(o.id) AS order_count FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE c.active = 1 OR EXISTS (SELECT 1 FROM orders p WHERE p.customer_id = c.id AND p.paid = 1) GROUP BY c.id, c.name ORDER BY c.id",
+      "time_complexity": "O(n*m)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "1|Meera|1\n2|Nikhil|2\n4|Pooja|1\n6|Rhea|2", "hidden": false },
+      { "input": "INSERT INTO orders VALUES (9,3,55,1);", "expected": "1|Meera|1\n2|Nikhil|2\n3|Omar|2\n4|Pooja|1\n6|Rhea|2", "hidden": false },
+      { "input": "INSERT INTO customers VALUES (7,'Sita',1);", "expected": "1|Meera|1\n2|Nikhil|2\n4|Pooja|1\n6|Rhea|2\n7|Sita|0", "hidden": true },
+      { "input": "UPDATE orders SET paid = 0 WHERE id = 1; UPDATE customers SET active = 0 WHERE id = 1;", "expected": "2|Nikhil|2\n4|Pooja|1\n6|Rhea|2", "hidden": true },
+      { "input": "UPDATE customers SET active = 1 WHERE id = 5;", "expected": "1|Meera|1\n2|Nikhil|2\n4|Pooja|1\n5|Quin|0\n6|Rhea|2", "hidden": true },
+      { "input": "DELETE FROM orders WHERE paid = 1;", "expected": "1|Meera|0\n4|Pooja|1", "hidden": true }
+    ],
+    "tags": ["delete", "exists", "left-join"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-full-outer-join",
+    "title": "Employees and Departments, Matched or Not",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "Tables `employees` and `departments` are linked by `employees.dept_id = departments.id`. Some employees have no department (`dept_id` is `NULL` or points to a department that does not exist), and some departments have no employees.\n\nWrite one `SELECT` that behaves like a **FULL OUTER JOIN**: return every employee and every department exactly once.\n\n- Matched pairs appear as one row with both names.\n- An employee without a department appears with `NULL` as `dept_name`.\n- A department without employees appears with `NULL` as `emp_name`.\n\nOrder by `dept_name` ascending, then `emp_name` ascending (SQLite sorts `NULL` first).",
+    "coding": {
+      "input_format": "employees(id, name, dept_id)\ndepartments(id, name)",
+      "output_format": "emp_name, dept_name",
+      "constraints_md": "Runs on SQLite. Do not use RIGHT JOIN or FULL JOIN. Combine a LEFT JOIN with the unmatched departments using UNION ALL.",
+      "setup_sql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER);\nINSERT INTO departments VALUES (1,'Sales'),(2,'IT'),(3,'Legal'),(4,'Admin');\nINSERT INTO employees VALUES (1,'Asha',1),(2,'Bruno',2),(3,'Chen',2),(4,'Divya',NULL),(5,'Esha',1),(6,'Farid',9);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "A LEFT JOIN from employees already gives you all employees, matched or not. You still need the departments that nobody belongs to.",
+      "Add a second SELECT, joined with UNION ALL, that finds departments with no matching employee (an anti-join using IS NULL on the joined side). Put the ORDER BY at the very end."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "LEFT JOIN plus anti-join",
+      "explanation_md": "A full outer join equals a left join plus the unmatched rows of the right table. The first SELECT keeps every employee and attaches the department name when one exists. The second SELECT starts from departments, left joins employees and keeps only rows where no employee was found, returning `NULL` for the employee name. `UNION ALL` is correct because the two parts never overlap. The final `ORDER BY` applies to the combined result and uses the output column names.",
+      "code": "SELECT e.name AS emp_name, d.name AS dept_name FROM employees e LEFT JOIN departments d ON d.id = e.dept_id UNION ALL SELECT NULL, d.name FROM departments d LEFT JOIN employees e ON e.dept_id = d.id WHERE e.id IS NULL ORDER BY dept_name, emp_name",
+      "time_complexity": "O(n*m)",
+      "space_complexity": "O(n+m)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "Divya|NULL\nFarid|NULL\nNULL|Admin\nBruno|IT\nChen|IT\nNULL|Legal\nAsha|Sales\nEsha|Sales", "hidden": false },
+      { "input": "INSERT INTO departments VALUES (5,'Audit'); INSERT INTO employees VALUES (7,'Gita',5);", "expected": "Divya|NULL\nFarid|NULL\nNULL|Admin\nGita|Audit\nBruno|IT\nChen|IT\nNULL|Legal\nAsha|Sales\nEsha|Sales", "hidden": false },
+      { "input": "DELETE FROM employees WHERE dept_id IS NULL OR dept_id = 9;", "expected": "NULL|Admin\nBruno|IT\nChen|IT\nNULL|Legal\nAsha|Sales\nEsha|Sales", "hidden": true },
+      { "input": "DELETE FROM employees WHERE dept_id = 2;", "expected": "Divya|NULL\nFarid|NULL\nNULL|Admin\nNULL|IT\nNULL|Legal\nAsha|Sales\nEsha|Sales", "hidden": true },
+      { "input": "UPDATE employees SET dept_id = 3 WHERE id = 4; UPDATE employees SET dept_id = 4 WHERE id = 6;", "expected": "Farid|Admin\nBruno|IT\nChen|IT\nDivya|Legal\nAsha|Sales\nEsha|Sales", "hidden": true },
+      { "input": "DELETE FROM departments;", "expected": "Asha|NULL\nBruno|NULL\nChen|NULL\nDivya|NULL\nEsha|NULL\nFarid|NULL", "hidden": true }
+    ],
+    "tags": ["full-outer-join", "union", "left-join"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-full-outer-join",
+    "title": "Seasonal Units Sold, Including Missing Products",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "Two tables record units sold per product: `fall_sales` for the fall season and `spring_sales` for the spring season. A product appears at most once in each table, and some products exist in only one season. A `units` value can also be `NULL` (not reported).\n\nWrite one `SELECT` that behaves like a **FULL OUTER JOIN** on `product`: return one row for every product that appears in either table, with its `fall_units` and `spring_units`. Use `NULL` for a season in which the product has no row.\n\nOrder the result by `product` ascending.",
+    "coding": {
+      "input_format": "fall_sales(id, product, units)\nspring_sales(id, product, units)",
+      "output_format": "product, fall_units, spring_units",
+      "constraints_md": "Runs on SQLite. Do not use RIGHT JOIN or FULL JOIN. Each product appears at most once per table.",
+      "setup_sql": "CREATE TABLE fall_sales (id INTEGER PRIMARY KEY, product TEXT, units INTEGER);\nCREATE TABLE spring_sales (id INTEGER PRIMARY KEY, product TEXT, units INTEGER);\nINSERT INTO fall_sales VALUES (1,'Bag',30),(2,'Lamp',12),(3,'Desk',8),(4,'Mug',50),(5,'Fan',NULL);\nINSERT INTO spring_sales VALUES (1,'Bag',25),(2,'Desk',10),(3,'Kettle',40),(4,'Fan',15),(5,'Rug',5);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Start from fall_sales with a LEFT JOIN to spring_sales to cover every fall product, matched or not.",
+      "Then add the spring products that have no fall row using a second SELECT and UNION ALL. The id column of the other table is a reliable way to detect 'no match'."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Left join plus spring-only rows",
+      "explanation_md": "SQLite avoids `FULL JOIN` here, so the full result is built in two parts. The first part left joins fall to spring and covers products found in fall, with `NULL` spring units when they are missing. The second part lists spring products with no fall row, filling `NULL` for fall units. Testing `f.id IS NULL` detects a missing match even when the units column itself is `NULL`. `UNION ALL` is safe because the parts are disjoint, and the final `ORDER BY product` sorts everything.",
+      "code": "SELECT f.product AS product, f.units AS fall_units, s.units AS spring_units FROM fall_sales f LEFT JOIN spring_sales s ON s.product = f.product UNION ALL SELECT s.product, NULL, s.units FROM spring_sales s LEFT JOIN fall_sales f ON f.product = s.product WHERE f.id IS NULL ORDER BY product",
+      "time_complexity": "O(n*m)",
+      "space_complexity": "O(n+m)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "Bag|30|25\nDesk|8|10\nFan|NULL|15\nKettle|NULL|40\nLamp|12|NULL\nMug|50|NULL\nRug|NULL|5", "hidden": false },
+      { "input": "INSERT INTO fall_sales VALUES (6,'Rug',7); INSERT INTO spring_sales VALUES (6,'Pen',9);", "expected": "Bag|30|25\nDesk|8|10\nFan|NULL|15\nKettle|NULL|40\nLamp|12|NULL\nMug|50|NULL\nPen|NULL|9\nRug|7|5", "hidden": false },
+      { "input": "DELETE FROM spring_sales;", "expected": "Bag|30|NULL\nDesk|8|NULL\nFan|NULL|NULL\nLamp|12|NULL\nMug|50|NULL", "hidden": true },
+      { "input": "DELETE FROM fall_sales;", "expected": "Bag|NULL|25\nDesk|NULL|10\nFan|NULL|15\nKettle|NULL|40\nRug|NULL|5", "hidden": true },
+      { "input": "UPDATE spring_sales SET product = 'Lamp' WHERE id = 3; UPDATE spring_sales SET product = 'Mug' WHERE id = 5;", "expected": "Bag|30|25\nDesk|8|10\nFan|NULL|15\nLamp|12|40\nMug|50|5", "hidden": true },
+      { "input": "INSERT INTO fall_sales VALUES (6,'Zip',3); INSERT INTO spring_sales VALUES (6,'Ant',4);", "expected": "Ant|NULL|4\nBag|30|25\nDesk|8|10\nFan|NULL|15\nKettle|NULL|40\nLamp|12|NULL\nMug|50|NULL\nRug|NULL|5\nZip|3|NULL", "hidden": true }
+    ],
+    "tags": ["full-outer-join", "union-all", "null"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-full-outer-join",
+    "title": "Reconcile Order and Shipment References",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The tables `orders_log` and `shipments_log` each hold a reference code in column `ref`. A reconciliation report must show references that exist in **only one** of the two tables, which is the part of a FULL OUTER JOIN where one side is `NULL`.\n\nWrite one `SELECT` returning `ref` and `source`:\n\n- `source` is `'orders_only'` for references found in `orders_log` but not in `shipments_log`\n- `source` is `'shipments_only'` for references found in `shipments_log` but not in `orders_log`\n\nA row whose `ref` is `NULL` never matches anything, so it counts as unmatched in its own table. Order by `ref` ascending (`NULL` first).",
+    "coding": {
+      "input_format": "orders_log(id, ref)\nshipments_log(id, ref)",
+      "output_format": "ref, source",
+      "constraints_md": "Runs on SQLite. Do not use RIGHT JOIN or FULL JOIN. References are unique within each table, except that ref may be NULL.",
+      "setup_sql": "CREATE TABLE orders_log (id INTEGER PRIMARY KEY, ref TEXT);\nCREATE TABLE shipments_log (id INTEGER PRIMARY KEY, ref TEXT);\nINSERT INTO orders_log VALUES (1,'R100'),(2,'R101'),(3,'R102'),(4,'R103'),(5,'R104');\nINSERT INTO shipments_log VALUES (1,'R101'),(2,'R103'),(3,'R105'),(4,'R106'),(5,'R100');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "You only want the unmatched rows from each side, so each half of the query is an anti-join: LEFT JOIN and keep rows where the other side's id IS NULL.",
+      "Label each half with a constant string and stack the two halves with UNION ALL. Apply the ORDER BY once, at the end."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Two anti-joins combined",
+      "explanation_md": "Each half is an anti-join. The first left joins orders to shipments and keeps rows where no shipment was found, labelling them `orders_only`. The second does the reverse and labels rows `shipments_only`. Checking the other table's `id` for `NULL` detects a missing match reliably. Rows with a `NULL` reference fail the equality test in the join, so they stay unmatched and show up in their own half. `UNION ALL` is appropriate because a reference cannot be unmatched on both sides at once, and the final `ORDER BY` sorts the combined output.",
+      "code": "SELECT o.ref AS ref, 'orders_only' AS source FROM orders_log o LEFT JOIN shipments_log s ON s.ref = o.ref WHERE s.id IS NULL UNION ALL SELECT s.ref, 'shipments_only' FROM shipments_log s LEFT JOIN orders_log o ON o.ref = s.ref WHERE o.id IS NULL ORDER BY ref",
+      "time_complexity": "O(n*m)",
+      "space_complexity": "O(n+m)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "R102|orders_only\nR104|orders_only\nR105|shipments_only\nR106|shipments_only", "hidden": false },
+      { "input": "INSERT INTO orders_log VALUES (6,'R107'); INSERT INTO shipments_log VALUES (6,'R107'),(7,'R108');", "expected": "R102|orders_only\nR104|orders_only\nR105|shipments_only\nR106|shipments_only\nR108|shipments_only", "hidden": false },
+      { "input": "INSERT INTO orders_log VALUES (6,NULL);", "expected": "NULL|orders_only\nR102|orders_only\nR104|orders_only\nR105|shipments_only\nR106|shipments_only", "hidden": true },
+      { "input": "DELETE FROM shipments_log WHERE ref IN ('R105','R106');", "expected": "R102|orders_only\nR104|orders_only", "hidden": true },
+      { "input": "INSERT INTO shipments_log VALUES (6,'R102'),(7,'R104');", "expected": "R105|shipments_only\nR106|shipments_only", "hidden": true },
+      { "input": "DELETE FROM orders_log WHERE id IN (2,4); INSERT INTO shipments_log VALUES (6,NULL);", "expected": "NULL|shipments_only\nR101|shipments_only\nR102|orders_only\nR103|shipments_only\nR104|orders_only\nR105|shipments_only\nR106|shipments_only", "hidden": true }
+    ],
+    "tags": ["full-outer-join", "anti-join", "null"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-full-outer-join",
+    "title": "Net Balance per Customer from Payments and Refunds",
+    "difficulty": "hard",
+    "estimated_minutes": 20,
+    "body_md": "The `payments` table holds money received and the `refunds` table holds money returned. A customer can have many rows in each table, and some customers appear in only one of them.\n\nWrite one `SELECT` that behaves like a **FULL OUTER JOIN** of the per-customer totals. For every customer found in either table return:\n\n- `customer`\n- `paid`: total of their payments (`0` if none)\n- `refunded`: total of their refunds (`0` if none)\n- `net`: `paid - refunded`\n\nOrder by `net` descending, then by `customer` ascending.",
+    "coding": {
+      "input_format": "payments(id, customer, amount)\nrefunds(id, customer, amount)",
+      "output_format": "customer, paid, refunded, net",
+      "constraints_md": "Runs on SQLite. Do not use RIGHT JOIN or FULL JOIN. CTEs and COALESCE are allowed. Aggregate each table before combining to avoid double counting.",
+      "setup_sql": "CREATE TABLE payments (id INTEGER PRIMARY KEY, customer TEXT, amount INTEGER);\nCREATE TABLE refunds (id INTEGER PRIMARY KEY, customer TEXT, amount INTEGER);\nINSERT INTO payments VALUES (1,'Anil',500),(2,'Bela',300),(3,'Anil',200),(4,'Cyrus',150),(5,'Dina',400),(6,'Bela',100);\nINSERT INTO refunds VALUES (1,'Anil',100),(2,'Eli',80),(3,'Bela',400),(4,'Dina',50),(5,'Anil',50);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Joining the raw tables would multiply rows when a customer has several payments and several refunds. Summarise each table per customer first.",
+      "Build the full list of customers with UNION of the two customer columns, then LEFT JOIN both summaries to it and use COALESCE to turn missing totals into 0."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Aggregate first, then join to all names",
+      "explanation_md": "Summing each table per customer first avoids the row multiplication that a direct join of many payments with many refunds would cause. A `UNION` of the two customer columns creates the complete customer list, which plays the role of the full outer join key set. Left joining both summaries to that list keeps customers that exist on only one side, and `COALESCE` converts the resulting `NULL` totals to 0 so the net calculation works. The final `ORDER BY` sorts by net balance, with customer name breaking ties.",
+      "code": "WITH p AS (SELECT customer, SUM(amount) AS paid FROM payments GROUP BY customer), r AS (SELECT customer, SUM(amount) AS refunded FROM refunds GROUP BY customer), names AS (SELECT customer FROM p UNION SELECT customer FROM r) SELECT n.customer AS customer, COALESCE(p.paid, 0) AS paid, COALESCE(r.refunded, 0) AS refunded, COALESCE(p.paid, 0) - COALESCE(r.refunded, 0) AS net FROM names n LEFT JOIN p ON p.customer = n.customer LEFT JOIN r ON r.customer = n.customer ORDER BY net DESC, n.customer",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      { "input": "", "expected": "Anil|700|150|550\nDina|400|50|350\nCyrus|150|0|150\nBela|400|400|0\nEli|0|80|-80", "hidden": false },
+      { "input": "INSERT INTO payments VALUES (7,'Fay',350); INSERT INTO refunds VALUES (6,'Cyrus',150);", "expected": "Anil|700|150|550\nDina|400|50|350\nFay|350|0|350\nBela|400|400|0\nCyrus|150|150|0\nEli|0|80|-80", "hidden": false },
+      { "input": "DELETE FROM refunds;", "expected": "Anil|700|0|700\nBela|400|0|400\nDina|400|0|400\nCyrus|150|0|150", "hidden": true },
+      { "input": "DELETE FROM payments;", "expected": "Dina|0|50|-50\nEli|0|80|-80\nAnil|0|150|-150\nBela|0|400|-400", "hidden": true },
+      { "input": "INSERT INTO payments VALUES (7,'Eli',80);", "expected": "Anil|700|150|550\nDina|400|50|350\nCyrus|150|0|150\nBela|400|400|0\nEli|80|80|0", "hidden": true },
+      { "input": "DELETE FROM payments WHERE id IN (1,3); INSERT INTO refunds VALUES (6,'Gus',20);", "expected": "Dina|400|50|350\nCyrus|150|0|150\nBela|400|400|0\nGus|0|20|-20\nEli|0|80|-80\nAnil|0|150|-150", "hidden": true }
+    ],
+    "tags": ["full-outer-join", "aggregation", "cte"]
+  }
+]

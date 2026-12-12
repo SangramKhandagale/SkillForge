@@ -1,0 +1,434 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "sql-left-right-join",
+    "title": "Every Customer With Their Order IDs",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "The `customers` table lists shoppers and the `orders` table lists the orders they placed.\n\nWrite a query that returns every customer's `name` together with the `id` of each order they placed. Customers who have never placed an order must still appear, with NULL as the order id.\n\nOrder the result by `name`, then by order id.",
+    "coding": {
+      "input_format": "customers(id, name, city)\norders(id, customer_id, amount)",
+      "output_format": "name, order_id",
+      "constraints_md": "Runs on SQLite. A customer with several orders appears once per order.",
+      "setup_sql": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER);\nINSERT INTO customers VALUES (1,'Asha','Pune'),(2,'Bilal','Mumbai'),(3,'Chitra','Pune'),(4,'Dev','Nashik'),(5,'Esha','Mumbai'),(6,'Farid','Thane');\nINSERT INTO orders VALUES (101,1,250),(102,1,400),(103,3,150),(104,5,300),(105,5,100),(106,2,500);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Think about which table must keep all of its rows, and put it on the left side of the join.",
+      "A join type that keeps unmatched left rows fills the right-side columns with NULL for you."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "LEFT JOIN from customers",
+      "explanation_md": "Start from `customers` so every customer is kept. A LEFT JOIN to `orders` on `o.customer_id = c.id` attaches each matching order. When a customer has no orders, no right-side row matches, so `o.id` becomes NULL instead of the customer disappearing. A customer with several orders produces one output row per order. Finally the rows are sorted by name and then by order id, so the output is fully deterministic.",
+      "code": "SELECT c.name, o.id AS order_id FROM customers c LEFT JOIN orders o ON o.customer_id = c.id ORDER BY c.name, o.id",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Asha|101\nAsha|102\nBilal|106\nChitra|103\nDev|NULL\nEsha|104\nEsha|105\nFarid|NULL", "hidden": false},
+      {"input": "INSERT INTO orders VALUES (201,4,75);", "expected": "Asha|101\nAsha|102\nBilal|106\nChitra|103\nDev|201\nEsha|104\nEsha|105\nFarid|NULL", "hidden": false},
+      {"input": "INSERT INTO customers VALUES (10,'Gita','Delhi');", "expected": "Asha|101\nAsha|102\nBilal|106\nChitra|103\nDev|NULL\nEsha|104\nEsha|105\nFarid|NULL\nGita|NULL", "hidden": true},
+      {"input": "DELETE FROM orders;", "expected": "Asha|NULL\nBilal|NULL\nChitra|NULL\nDev|NULL\nEsha|NULL\nFarid|NULL", "hidden": true},
+      {"input": "DELETE FROM customers WHERE id IN (1,2,3);", "expected": "Dev|NULL\nEsha|104\nEsha|105\nFarid|NULL", "hidden": true},
+      {"input": "INSERT INTO orders VALUES (210,6,60),(211,6,20),(212,4,10);", "expected": "Asha|101\nAsha|102\nBilal|106\nChitra|103\nDev|212\nEsha|104\nEsha|105\nFarid|210\nFarid|211", "hidden": true}
+    ],
+    "tags": ["left-join", "null"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-left-right-join",
+    "title": "Department Headcount Including Empty Departments",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The `departments` table lists departments and the `employees` table lists staff. Some employees have no department (`dept_id` is NULL), and some departments have no employees.\n\nReturn every department's `name` and the number of employees in it as `emp_count`. Departments with no employees must show 0.\n\nOrder the result by department name.",
+    "coding": {
+      "input_format": "departments(id, name)\nemployees(id, name, dept_id)",
+      "output_format": "name, emp_count",
+      "constraints_md": "Runs on SQLite. Employees without a department are not counted anywhere.",
+      "setup_sql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER);\nINSERT INTO departments VALUES (1,'Sales'),(2,'Support'),(3,'Finance'),(4,'Legal'),(5,'Design');\nINSERT INTO employees VALUES (1,'Ravi',1),(2,'Sana',1),(3,'Tara',2),(4,'Umar',1),(5,'Vik',NULL),(6,'Wren',2),(7,'Xena',5);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Keep all departments by choosing the right table to start from, then join employees to it.",
+      "COUNT(*) would count the NULL-filled row as 1. Count a column that comes from the employees side instead."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "LEFT JOIN with COUNT of right column",
+      "explanation_md": "Begin with `departments` and LEFT JOIN `employees` on `e.dept_id = d.id` so empty departments survive with NULL employee columns. Group by the department and use `COUNT(e.id)`. COUNT on a column ignores NULLs, so departments without employees give 0, whereas COUNT(*) would wrongly give 1. Employees whose `dept_id` is NULL never match a department, so they are simply left out. Sort by department name for a fixed order.",
+      "code": "SELECT d.name, COUNT(e.id) AS emp_count FROM departments d LEFT JOIN employees e ON e.dept_id = d.id GROUP BY d.id, d.name ORDER BY d.name",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Design|1\nFinance|0\nLegal|0\nSales|3\nSupport|2", "hidden": false},
+      {"input": "INSERT INTO employees VALUES (101,'Yan',3);", "expected": "Design|1\nFinance|1\nLegal|0\nSales|3\nSupport|2", "hidden": false},
+      {"input": "DELETE FROM employees;", "expected": "Design|0\nFinance|0\nLegal|0\nSales|0\nSupport|0", "hidden": true},
+      {"input": "INSERT INTO departments VALUES (10,'Admin');", "expected": "Admin|0\nDesign|1\nFinance|0\nLegal|0\nSales|3\nSupport|2", "hidden": true},
+      {"input": "UPDATE employees SET dept_id = 4 WHERE dept_id = 1;", "expected": "Design|1\nFinance|0\nLegal|3\nSales|0\nSupport|2", "hidden": true},
+      {"input": "INSERT INTO employees VALUES (110,'Zed',NULL),(111,'Ola',5);", "expected": "Design|2\nFinance|0\nLegal|0\nSales|3\nSupport|2", "hidden": true}
+    ],
+    "tags": ["left-join", "count"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-left-right-join",
+    "title": "Big Order Totals Per Customer With Zero Fallback",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The `customers` table lists shoppers and `orders` lists their orders with an `amount`.\n\nReturn every customer's `name` and `big_total`: the sum of that customer's orders whose amount is **at least 200**. Customers with no such orders must still appear with a `big_total` of 0.\n\nOrder the result by `name`.",
+    "coding": {
+      "input_format": "customers(id, name, city)\norders(id, customer_id, amount)",
+      "output_format": "name, big_total",
+      "constraints_md": "Runs on SQLite. Every customer must appear exactly once.",
+      "setup_sql": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, amount INTEGER);\nINSERT INTO customers VALUES (1,'Asha','Pune'),(2,'Bilal','Mumbai'),(3,'Chitra','Pune'),(4,'Dev','Nashik'),(5,'Esha','Mumbai'),(6,'Farid','Thane');\nINSERT INTO orders VALUES (101,1,250),(102,1,400),(103,3,150),(104,5,300),(105,5,100),(106,2,500);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "If you filter on the amount in WHERE, customers without big orders vanish. Think about where the condition should live instead.",
+      "SUM over no rows gives NULL. Replace that NULL with a default value."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Filter inside the ON clause",
+      "explanation_md": "The amount filter is placed in the ON clause of the LEFT JOIN, so it decides which orders match, rather than which customers survive. Customers with only small orders, or none at all, still produce one row with NULL order columns. After grouping by customer, SUM returns NULL for those rows, so COALESCE converts it to 0. Putting the filter in WHERE would turn the LEFT JOIN into an inner join and drop those customers.",
+      "code": "SELECT c.name, COALESCE(SUM(o.amount), 0) AS big_total FROM customers c LEFT JOIN orders o ON o.customer_id = c.id AND o.amount >= 200 GROUP BY c.id, c.name ORDER BY c.name",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Asha|650\nBilal|500\nChitra|0\nDev|0\nEsha|300\nFarid|0", "hidden": false},
+      {"input": "INSERT INTO orders VALUES (201,3,200);", "expected": "Asha|650\nBilal|500\nChitra|200\nDev|0\nEsha|300\nFarid|0", "hidden": false},
+      {"input": "DELETE FROM orders;", "expected": "Asha|0\nBilal|0\nChitra|0\nDev|0\nEsha|0\nFarid|0", "hidden": true},
+      {"input": "INSERT INTO orders VALUES (210,4,1000),(211,6,199),(212,6,201);", "expected": "Asha|650\nBilal|500\nChitra|0\nDev|1000\nEsha|300\nFarid|201", "hidden": true},
+      {"input": "UPDATE orders SET amount = amount * 2;", "expected": "Asha|1300\nBilal|1000\nChitra|300\nDev|0\nEsha|800\nFarid|0", "hidden": true},
+      {"input": "INSERT INTO customers VALUES (10,'Gita','Delhi'); INSERT INTO orders VALUES (220,10,200),(221,10,50);", "expected": "Asha|650\nBilal|500\nChitra|0\nDev|0\nEsha|300\nFarid|0\nGita|200", "hidden": true}
+    ],
+    "tags": ["left-join", "coalesce", "aggregation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-left-right-join",
+    "title": "Employee, Manager and Direct Report Count",
+    "difficulty": "hard",
+    "estimated_minutes": 20,
+    "body_md": "The `employees` table stores each person's `manager_id`, which points to another row in the same table. Top-level people have a NULL `manager_id`.\n\nFor every employee return:\n\n- `name`\n- `manager`: the name of their manager, or NULL if they have none\n- `reports`: the number of employees who report directly to them (0 if nobody does)\n\nOrder the result by `name`.",
+    "coding": {
+      "input_format": "employees(id, name, manager_id)",
+      "output_format": "name, manager, reports",
+      "constraints_md": "Runs on SQLite. Names are unique. One row per employee.",
+      "setup_sql": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, manager_id INTEGER);\nINSERT INTO employees VALUES (1,'Anil',NULL),(2,'Bina',1),(3,'Chet',1),(4,'Dina',2),(5,'Eli',2),(6,'Fay',3),(7,'Gus',2),(8,'Hana',NULL);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "You need the same table three times under different aliases: the person, their manager and their reports.",
+      "Both extra joins must keep rows that have no match, and the report count should come from a column of the reports alias."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Two self LEFT JOINs",
+      "explanation_md": "Alias the table three times. `e` is the employee, `m` is joined on `m.id = e.manager_id` to fetch the manager name, and `r` is joined on `r.manager_id = e.id` to find direct reports. Both are LEFT JOINs so top-level employees and employees with no reports are kept. Each report adds one row, so grouping by the employee and counting `r.id` gives the number of reports, and NULLs count as 0. Grouping also by `m.name` keeps the manager column valid.",
+      "code": "SELECT e.name, m.name AS manager, COUNT(r.id) AS reports FROM employees e LEFT JOIN employees m ON m.id = e.manager_id LEFT JOIN employees r ON r.manager_id = e.id GROUP BY e.id, e.name, m.name ORDER BY e.name",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Anil|NULL|2\nBina|Anil|3\nChet|Anil|1\nDina|Bina|0\nEli|Bina|0\nFay|Chet|0\nGus|Bina|0\nHana|NULL|0", "hidden": false},
+      {"input": "INSERT INTO employees VALUES (101,'Ivan',8);", "expected": "Anil|NULL|2\nBina|Anil|3\nChet|Anil|1\nDina|Bina|0\nEli|Bina|0\nFay|Chet|0\nGus|Bina|0\nHana|NULL|1\nIvan|Hana|0", "hidden": false},
+      {"input": "DELETE FROM employees WHERE id IN (4,5,7);", "expected": "Anil|NULL|2\nBina|Anil|0\nChet|Anil|1\nFay|Chet|0\nHana|NULL|0", "hidden": true},
+      {"input": "UPDATE employees SET manager_id = NULL;", "expected": "Anil|NULL|0\nBina|NULL|0\nChet|NULL|0\nDina|NULL|0\nEli|NULL|0\nFay|NULL|0\nGus|NULL|0\nHana|NULL|0", "hidden": true},
+      {"input": "INSERT INTO employees VALUES (110,'Jo',6),(111,'Kai',6);", "expected": "Anil|NULL|2\nBina|Anil|3\nChet|Anil|1\nDina|Bina|0\nEli|Bina|0\nFay|Chet|2\nGus|Bina|0\nHana|NULL|0\nJo|Fay|0\nKai|Fay|0", "hidden": true},
+      {"input": "UPDATE employees SET manager_id = 8 WHERE id = 1;", "expected": "Anil|Hana|2\nBina|Anil|3\nChet|Anil|1\nDina|Bina|0\nEli|Bina|0\nFay|Chet|0\nGus|Bina|0\nHana|NULL|1", "hidden": true}
+    ],
+    "tags": ["left-join", "self-join", "group-by"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-numeric-functions",
+    "title": "Stock Count Differences",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "The `stock_checks` table records the expected and the actual quantity counted for each item.\n\nReturn each `item` and the absolute difference between `actual_qty` and `expected_qty` as `diff`, no matter whether stock is short or in excess.\n\nOrder the result by `diff` from largest to smallest, then by `item`.",
+    "coding": {
+      "input_format": "stock_checks(id, item, expected_qty, actual_qty)",
+      "output_format": "item, diff",
+      "constraints_md": "Runs on SQLite. All quantities are integers.",
+      "setup_sql": "CREATE TABLE stock_checks (id INTEGER PRIMARY KEY, item TEXT, expected_qty INTEGER, actual_qty INTEGER);\nINSERT INTO stock_checks VALUES (1,'Bolt',100,92),(2,'Nut',80,85),(3,'Screw',50,50),(4,'Washer',200,170),(5,'Nail',60,64),(6,'Rivet',30,41);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Subtracting gives a negative number when stock is short. Look for a function that removes the sign.",
+      "Apply that function to the difference of the two quantity columns, and sort by the alias you create."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "ABS of the difference",
+      "explanation_md": "Subtract `expected_qty` from `actual_qty` and wrap the result in ABS so that shortages and surpluses are both reported as positive distances. The expression is given the alias `diff`, which can be reused in ORDER BY. Sorting by `diff` descending shows the biggest mismatches first, and the item name breaks ties so the order is always the same. No grouping is required because every row of the table is one stock check.",
+      "code": "SELECT item, ABS(actual_qty - expected_qty) AS diff FROM stock_checks ORDER BY diff DESC, item",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Washer|30\nRivet|11\nBolt|8\nNut|5\nNail|4\nScrew|0", "hidden": false},
+      {"input": "INSERT INTO stock_checks VALUES (101,'Pin',10,25);", "expected": "Washer|30\nPin|15\nRivet|11\nBolt|8\nNut|5\nNail|4\nScrew|0", "hidden": false},
+      {"input": "DELETE FROM stock_checks WHERE id > 3;", "expected": "Bolt|8\nNut|5\nScrew|0", "hidden": true},
+      {"input": "INSERT INTO stock_checks VALUES (110,'Clip',20,15),(111,'Axle',9,14);", "expected": "Washer|30\nRivet|11\nBolt|8\nAxle|5\nClip|5\nNut|5\nNail|4\nScrew|0", "hidden": true},
+      {"input": "UPDATE stock_checks SET actual_qty = expected_qty;", "expected": "Bolt|0\nNail|0\nNut|0\nRivet|0\nScrew|0\nWasher|0", "hidden": true},
+      {"input": "INSERT INTO stock_checks VALUES (120,'Gear',5,0),(121,'Cog',0,7);", "expected": "Washer|30\nRivet|11\nBolt|8\nCog|7\nGear|5\nNut|5\nNail|4\nScrew|0", "hidden": true}
+    ],
+    "tags": ["abs", "order-by"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-numeric-functions",
+    "title": "Final Price After Percentage Discount",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The `items` table stores a whole-number `price` and a whole-number `discount_pct` (0 to 100) for each product.\n\nReturn the product `name` and `final_price`, which is the price after the discount is applied, rounded to 2 decimal places.\n\nOrder the result by `name`.",
+    "coding": {
+      "input_format": "items(id, name, price, discount_pct)",
+      "output_format": "name, final_price",
+      "constraints_md": "Runs on SQLite. Use ROUND(value, 2). Remember that dividing two integers in SQLite gives an integer, so make sure the division produces decimals.",
+      "setup_sql": "CREATE TABLE items (id INTEGER PRIMARY KEY, name TEXT, price INTEGER, discount_pct INTEGER);\nINSERT INTO items VALUES (1,'Lamp',1250,10),(2,'Desk',8999,15),(3,'Chair',2499,20),(4,'Shelf',1799,0),(5,'Mat',399,25),(6,'Fan',2150,12);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "The remaining share of the price is (100 minus the discount) out of 100.",
+      "Integer division throws away decimals. Make one operand a decimal such as 100.0, then round the whole expression."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "ROUND with decimal division",
+      "explanation_md": "The customer pays (100 - discount_pct) percent of the price. Multiply the price by that number and divide by 100.0; using a decimal divisor forces SQLite to avoid integer division and keep the fractional part. ROUND with 2 as the second argument then limits the result to two decimal places. Items with a zero discount keep their original price, and a 100 percent discount gives 0. The final ORDER BY sorts by product name.",
+      "code": "SELECT name, ROUND(price * (100 - discount_pct) / 100.0, 2) AS final_price FROM items ORDER BY name",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Chair|1999.2\nDesk|7649.15\nFan|1892\nLamp|1125\nMat|299.25\nShelf|1799", "hidden": false},
+      {"input": "INSERT INTO items VALUES (101,'Cup',150,50);", "expected": "Chair|1999.2\nCup|75\nDesk|7649.15\nFan|1892\nLamp|1125\nMat|299.25\nShelf|1799", "hidden": false},
+      {"input": "UPDATE items SET discount_pct = 0;", "expected": "Chair|2499\nDesk|8999\nFan|2150\nLamp|1250\nMat|399\nShelf|1799", "hidden": true},
+      {"input": "DELETE FROM items WHERE id NOT IN (2,5);", "expected": "Desk|7649.15\nMat|299.25", "hidden": true},
+      {"input": "INSERT INTO items VALUES (110,'Pen',333,33),(111,'Ink',1000,5);", "expected": "Chair|1999.2\nDesk|7649.15\nFan|1892\nInk|950\nLamp|1125\nMat|299.25\nPen|223.11\nShelf|1799", "hidden": true},
+      {"input": "INSERT INTO items VALUES (120,'Gem',1,50),(121,'Bag',999,100);", "expected": "Bag|0\nChair|1999.2\nDesk|7649.15\nFan|1892\nGem|0.5\nLamp|1125\nMat|299.25\nShelf|1799", "hidden": true}
+    ],
+    "tags": ["round", "arithmetic"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-numeric-functions",
+    "title": "Packing Items Into Boxes of Twelve",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A warehouse packs items into boxes that hold exactly 12 units. The `inventory` table stores the whole-number quantity `qty` of each item.\n\nFor each `item` return:\n\n- `full_boxes`: how many completely full boxes can be packed\n- `leftover`: how many units remain after the full boxes\n- `boxes_needed`: the total number of boxes needed to pack everything, where a partly filled box also counts\n\nOrder the result by `item`.",
+    "coding": {
+      "input_format": "inventory(id, item, qty)",
+      "output_format": "item, full_boxes, leftover, boxes_needed",
+      "constraints_md": "Runs on SQLite. Integer division truncates and the remainder operator is %. Do not rely on CEIL, FLOOR or MOD functions; they may be unavailable.",
+      "setup_sql": "CREATE TABLE inventory (id INTEGER PRIMARY KEY, item TEXT, qty INTEGER);\nINSERT INTO inventory VALUES (1,'Pencil',100),(2,'Eraser',36),(3,'Ruler',7),(4,'Marker',145),(5,'Sharpener',0),(6,'Glue',24);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Dividing two integers already throws away the fraction, and % gives the remainder.",
+      "To round a division up using only integers, add a suitable number to the numerator before dividing."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Integer division and modulo",
+      "explanation_md": "Because both operands are integers, `qty / 12` truncates and gives the number of full boxes, while `qty % 12` gives the leftover units. A ceiling division can be built without any special function: adding 11 before dividing by 12 pushes any partial box over the next whole number, so `(qty + 11) / 12` equals the rounded-up box count. An item with quantity 0 needs 0 boxes, and an exact multiple of 12 needs no extra box.",
+      "code": "SELECT item, qty / 12 AS full_boxes, qty % 12 AS leftover, (qty + 11) / 12 AS boxes_needed FROM inventory ORDER BY item",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Eraser|3|0|3\nGlue|2|0|2\nMarker|12|1|13\nPencil|8|4|9\nRuler|0|7|1\nSharpener|0|0|0", "hidden": false},
+      {"input": "INSERT INTO inventory VALUES (101,'Tape',13);", "expected": "Eraser|3|0|3\nGlue|2|0|2\nMarker|12|1|13\nPencil|8|4|9\nRuler|0|7|1\nSharpener|0|0|0\nTape|1|1|2", "hidden": false},
+      {"input": "UPDATE inventory SET qty = qty + 1;", "expected": "Eraser|3|1|4\nGlue|2|1|3\nMarker|12|2|13\nPencil|8|5|9\nRuler|0|8|1\nSharpener|0|1|1", "hidden": true},
+      {"input": "DELETE FROM inventory WHERE id NOT IN (1,4);", "expected": "Marker|12|1|13\nPencil|8|4|9", "hidden": true},
+      {"input": "UPDATE inventory SET qty = 12;", "expected": "Eraser|1|0|1\nGlue|1|0|1\nMarker|1|0|1\nPencil|1|0|1\nRuler|1|0|1\nSharpener|1|0|1", "hidden": true},
+      {"input": "INSERT INTO inventory VALUES (120,'Brush',11),(121,'Paint',1200);", "expected": "Brush|0|11|1\nEraser|3|0|3\nGlue|2|0|2\nMarker|12|1|13\nPaint|100|0|100\nPencil|8|4|9\nRuler|0|7|1\nSharpener|0|0|0", "hidden": true}
+    ],
+    "tags": ["modulo", "integer-division"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-numeric-functions",
+    "title": "Round-Robin Team Workload Share",
+    "difficulty": "hard",
+    "estimated_minutes": 20,
+    "body_md": "Tasks are handed out to three teams in round-robin fashion: the team number of a task is the remainder of its `id` divided by 3 (so team 0, 1 or 2).\n\nThe `tasks` table stores each task's `id` and its `hours`.\n\nReturn one row per team that has at least one task:\n\n- `team`: the team number\n- `task_count`: how many tasks it received\n- `total_hours`: the sum of their hours\n- `share_pct`: that team's percentage of the hours of all tasks, rounded to the nearest whole number\n\nOrder the result by `total_hours` from largest to smallest, then by `team`.",
+    "coding": {
+      "input_format": "tasks(id, hours)",
+      "output_format": "team, task_count, total_hours, share_pct",
+      "constraints_md": "Runs on SQLite. Use % for the remainder and ROUND(value, 0) for rounding. Do not rely on MOD, CEIL or FLOOR functions.",
+      "setup_sql": "CREATE TABLE tasks (id INTEGER PRIMARY KEY, hours INTEGER);\nINSERT INTO tasks VALUES (1,4),(2,6),(3,2),(4,8),(5,5),(6,3),(7,7),(8,9),(9,6);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "You can GROUP BY an expression, not only a column. The team number is the remainder of the id.",
+      "The overall total hours is needed on every group row. A scalar subquery can supply it, and multiply by 100.0 before dividing to keep decimals."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Group by remainder with ROUND share",
+      "explanation_md": "Grouping by `id % 3` splits the tasks into the three round-robin teams. COUNT and SUM give each team's tasks and hours. For the share, a scalar subquery computes the total hours of all tasks; multiplying the team sum by 100.0 first avoids integer division, and ROUND with 0 digits returns the nearest whole percentage. Ordering by total hours descending, then by team, gives a fixed order even when two teams tie.",
+      "code": "SELECT id % 3 AS team, COUNT(*) AS task_count, SUM(hours) AS total_hours, ROUND(100.0 * SUM(hours) / (SELECT SUM(hours) FROM tasks), 0) AS share_pct FROM tasks GROUP BY id % 3 ORDER BY total_hours DESC, team",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "2|3|20|40\n1|3|19|38\n0|3|11|22", "hidden": false},
+      {"input": "INSERT INTO tasks VALUES (10,5);", "expected": "1|4|24|44\n2|3|20|36\n0|3|11|20", "hidden": false},
+      {"input": "DELETE FROM tasks WHERE id > 6;", "expected": "1|2|12|43\n2|2|11|39\n0|2|5|18", "hidden": true},
+      {"input": "DELETE FROM tasks WHERE id % 3 = 0;", "expected": "2|3|20|51\n1|3|19|49", "hidden": true},
+      {"input": "UPDATE tasks SET hours = 10;", "expected": "0|3|30|33\n1|3|30|33\n2|3|30|33", "hidden": true},
+      {"input": "INSERT INTO tasks VALUES (11,1),(12,1),(13,100);", "expected": "1|4|119|78\n2|4|21|14\n0|4|12|8", "hidden": true}
+    ],
+    "tags": ["round", "modulo", "group-by"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-alter-table",
+    "title": "Active Staff After Adding a Status Column",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "The `employees` table was created with `id`, `name` and `salary`. Afterwards it was changed with `ALTER TABLE employees ADD COLUMN status TEXT DEFAULT 'active'`, and some employees were then marked as `'left'`. These statements have already been run for you.\n\nReturn the `name` of every employee whose `status` is `'active'`, ordered by `name`.",
+    "coding": {
+      "input_format": "employees(id, name, salary, status)  -- status was added later with a default of 'active'",
+      "output_format": "name",
+      "constraints_md": "Runs on SQLite. Rows that existed before the column was added received the default value.",
+      "setup_sql": "CREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, salary INTEGER);\nINSERT INTO employees VALUES (1,'Anita',50000),(2,'Bhaskar',42000),(3,'Charu',61000),(4,'Deepak',38000),(5,'Ela',45000),(6,'Faisal',55000);\nALTER TABLE employees ADD COLUMN status TEXT DEFAULT 'active';\nUPDATE employees SET status = 'left' WHERE id IN (2,5);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "The new column behaves like any other column once it exists, so you can filter on it.",
+      "Compare status with the text value 'active' in a WHERE clause and sort by name."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Filter on the added column",
+      "explanation_md": "After ALTER TABLE ADD COLUMN with a DEFAULT, every existing row reports that default, and new rows inserted without the column also get it. The altered table can therefore be queried normally. A WHERE clause keeps only rows whose `status` equals 'active', which leaves out the two employees explicitly updated to 'left'. Sorting the names alphabetically gives a fixed order.",
+      "code": "SELECT name FROM employees WHERE status = 'active' ORDER BY name",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Anita\nCharu\nDeepak\nFaisal", "hidden": false},
+      {"input": "INSERT INTO employees (id, name, salary) VALUES (101,'Gauri',47000);", "expected": "Anita\nCharu\nDeepak\nFaisal\nGauri", "hidden": false},
+      {"input": "UPDATE employees SET status = 'active' WHERE id = 2;", "expected": "Anita\nBhaskar\nCharu\nDeepak\nFaisal", "hidden": true},
+      {"input": "INSERT INTO employees VALUES (110,'Hari',30000,'left');", "expected": "Anita\nCharu\nDeepak\nFaisal", "hidden": true},
+      {"input": "UPDATE employees SET status = 'left' WHERE id IN (1,3,4);", "expected": "Faisal", "hidden": true},
+      {"input": "INSERT INTO employees (id, name, salary, status) VALUES (120,'Isha',70000,'active'),(121,'Jai',20000,'left'),(122,'Kiran',25000,NULL);", "expected": "Anita\nCharu\nDeepak\nFaisal\nIsha", "hidden": true}
+    ],
+    "tags": ["alter-table", "default"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-alter-table",
+    "title": "Best Contact After Adding a Phone Column",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The `customers` table originally had `id`, `name` and `email` (email can be NULL). Later `ALTER TABLE customers ADD COLUMN phone TEXT` was run, so the new column is NULL for old rows, and a few phone numbers were filled in with UPDATE. These statements have already been run for you.\n\nReturn each customer's `name` and `contact`, chosen like this: the phone if it exists, otherwise the email if it exists, otherwise the text `'none'`.\n\nOrder the result by `name`.",
+    "coding": {
+      "input_format": "customers(id, name, email, phone)  -- phone was added later and has no default",
+      "output_format": "name, contact",
+      "constraints_md": "Runs on SQLite. A column added without a DEFAULT is NULL for existing rows.",
+      "setup_sql": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, email TEXT);\nINSERT INTO customers VALUES (1,'Aarav','aarav@mail.com'),(2,'Bela',NULL),(3,'Chirag','chirag@mail.com'),(4,'Divya',NULL),(5,'Eknath','eknath@mail.com'),(6,'Fiza',NULL);\nALTER TABLE customers ADD COLUMN phone TEXT;\nUPDATE customers SET phone = '9000000001' WHERE id = 1;\nUPDATE customers SET phone = '9000000002' WHERE id = 2;",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "You need the first non-NULL value out of a list of candidates in priority order.",
+      "Put phone first, email second and the literal 'none' last inside the function that returns the first non-NULL argument."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "COALESCE over the new column",
+      "explanation_md": "A column added by ALTER TABLE without a default is NULL for all pre-existing rows, so the phone value only appears where it was updated or inserted later. COALESCE returns its first non-NULL argument, so listing `phone`, then `email`, then the text 'none' implements the required priority in a single expression. Every customer produces exactly one row, and ordering by name makes the output deterministic.",
+      "code": "SELECT name, COALESCE(phone, email, 'none') AS contact FROM customers ORDER BY name",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Aarav|9000000001\nBela|9000000002\nChirag|chirag@mail.com\nDivya|none\nEknath|eknath@mail.com\nFiza|none", "hidden": false},
+      {"input": "INSERT INTO customers (id, name, email) VALUES (101,'Gita',NULL);", "expected": "Aarav|9000000001\nBela|9000000002\nChirag|chirag@mail.com\nDivya|none\nEknath|eknath@mail.com\nFiza|none\nGita|none", "hidden": false},
+      {"input": "UPDATE customers SET phone = '9111111111' WHERE id = 4;", "expected": "Aarav|9000000001\nBela|9000000002\nChirag|chirag@mail.com\nDivya|9111111111\nEknath|eknath@mail.com\nFiza|none", "hidden": true},
+      {"input": "UPDATE customers SET phone = NULL;", "expected": "Aarav|aarav@mail.com\nBela|none\nChirag|chirag@mail.com\nDivya|none\nEknath|eknath@mail.com\nFiza|none", "hidden": true},
+      {"input": "UPDATE customers SET email = 'x@mail.com' WHERE id = 6;", "expected": "Aarav|9000000001\nBela|9000000002\nChirag|chirag@mail.com\nDivya|none\nEknath|eknath@mail.com\nFiza|x@mail.com", "hidden": true},
+      {"input": "INSERT INTO customers (id, name, email, phone) VALUES (110,'Hema','hema@mail.com','9222222222'),(111,'Ishan',NULL,'9333333333');", "expected": "Aarav|9000000001\nBela|9000000002\nChirag|chirag@mail.com\nDivya|none\nEknath|eknath@mail.com\nFiza|none\nHema|9222222222\nIshan|9333333333", "hidden": true}
+    ],
+    "tags": ["alter-table", "coalesce", "null"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-alter-table",
+    "title": "Potential Revenue After Renaming and Adding Columns",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The `courses` table was created with the columns `id`, `title` and `fee`. Afterwards two changes were applied:\n\n- `ALTER TABLE courses RENAME COLUMN fee TO price`\n- `ALTER TABLE courses ADD COLUMN seats INTEGER NOT NULL DEFAULT 30`\n\nSome courses were then given a different number of seats. These statements have already been run for you.\n\nReturn each course's `title` and `potential_revenue`, which is its price multiplied by its number of seats.\n\nOrder the result by `potential_revenue` from largest to smallest, then by `title`.",
+    "coding": {
+      "input_format": "courses(id, title, price, seats)  -- fee was renamed to price; seats was added later with default 30",
+      "output_format": "title, potential_revenue",
+      "constraints_md": "Runs on SQLite. Use the new column names; the old name fee no longer exists.",
+      "setup_sql": "CREATE TABLE courses (id INTEGER PRIMARY KEY, title TEXT, fee INTEGER);\nINSERT INTO courses VALUES (1,'Python Basics',2000),(2,'SQL Mastery',3000),(3,'Web Design',2500),(4,'Data Viz',1500),(5,'Excel Pro',1000),(6,'Git Intro',500);\nALTER TABLE courses RENAME COLUMN fee TO price;\nALTER TABLE courses ADD COLUMN seats INTEGER NOT NULL DEFAULT 30;\nUPDATE courses SET seats = 20 WHERE id IN (2,4);\nUPDATE courses SET seats = 50 WHERE id = 6;",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "After a rename, only the new column name can be used in a query.",
+      "Multiply the two numeric columns, give the product an alias, and sort by that alias descending with the title as a tie-breaker."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Multiply altered columns",
+      "explanation_md": "Once ALTER TABLE has renamed `fee` to `price` and added `seats`, the table is queried using the new names. Existing rows that were never updated carry the default of 30 seats, so the multiplication works for every row. The product `price * seats` is aliased as `potential_revenue`, then used in ORDER BY descending. Several courses can share the same revenue, so the title is added as a second sort key to keep the order unique.",
+      "code": "SELECT title, price * seats AS potential_revenue FROM courses ORDER BY potential_revenue DESC, title",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "Web Design|75000\nPython Basics|60000\nSQL Mastery|60000\nData Viz|30000\nExcel Pro|30000\nGit Intro|25000", "hidden": false},
+      {"input": "INSERT INTO courses (id, title, price) VALUES (101,'AI Intro',4000);", "expected": "AI Intro|120000\nWeb Design|75000\nPython Basics|60000\nSQL Mastery|60000\nData Viz|30000\nExcel Pro|30000\nGit Intro|25000", "hidden": false},
+      {"input": "UPDATE courses SET seats = 10;", "expected": "SQL Mastery|30000\nWeb Design|25000\nPython Basics|20000\nData Viz|15000\nExcel Pro|10000\nGit Intro|5000", "hidden": true},
+      {"input": "UPDATE courses SET price = price + 500 WHERE id IN (5,6);", "expected": "Web Design|75000\nPython Basics|60000\nSQL Mastery|60000\nGit Intro|50000\nExcel Pro|45000\nData Viz|30000", "hidden": true},
+      {"input": "DELETE FROM courses WHERE seats = 30;", "expected": "SQL Mastery|60000\nData Viz|30000\nGit Intro|25000", "hidden": true},
+      {"input": "INSERT INTO courses (id, title, price, seats) VALUES (110,'Cloud Intro',2000,40),(111,'Linux Lab',800,25);", "expected": "Cloud Intro|80000\nWeb Design|75000\nPython Basics|60000\nSQL Mastery|60000\nData Viz|30000\nExcel Pro|30000\nGit Intro|25000\nLinux Lab|20000", "hidden": true}
+    ],
+    "tags": ["alter-table", "rename-column"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-alter-table",
+    "title": "Unmanaged Staff Per Department After Adding manager_id",
+    "difficulty": "hard",
+    "estimated_minutes": 20,
+    "body_md": "The `employees` table originally had `id`, `name` and `dept_id`. Later `ALTER TABLE employees ADD COLUMN manager_id INTEGER` was run, so `manager_id` is NULL for anyone who was not assigned a manager afterwards. These statements have already been run for you.\n\nFor every department, including departments with no employees, return:\n\n- `name`: the department name\n- `headcount`: the number of employees in it\n- `unmanaged`: how many of those employees have no manager (`manager_id` is NULL)\n\nEmployees whose `dept_id` is NULL are ignored. Order the result by department `name`.",
+    "coding": {
+      "input_format": "departments(id, name)\nemployees(id, name, dept_id, manager_id)  -- manager_id was added later with no default",
+      "output_format": "name, headcount, unmanaged",
+      "constraints_md": "Runs on SQLite. Departments with no employees must show 0 for both counts.",
+      "setup_sql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER);\nINSERT INTO departments VALUES (1,'Ops'),(2,'Tech'),(3,'HR'),(4,'Legal');\nINSERT INTO employees VALUES (1,'Ravi',2),(2,'Sita',2),(3,'Tim',1),(4,'Uma',1),(5,'Vera',2),(6,'Will',3),(7,'Xavi',1);\nALTER TABLE employees ADD COLUMN manager_id INTEGER;\nUPDATE employees SET manager_id = 1 WHERE id IN (2,5);\nUPDATE employees SET manager_id = 3 WHERE id = 4;",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Start from the departments so empty ones survive, and join employees with an outer join.",
+      "COUNT on a column ignores NULLs. Compare the count of an employee column with the count of manager_id to find who lacks a manager."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "LEFT JOIN with two COUNTs",
+      "explanation_md": "Starting from `departments` and LEFT JOINing `employees` keeps empty departments, whose employee columns are NULL. `COUNT(e.id)` counts real employees only, giving the headcount. `COUNT(e.manager_id)` counts only employees that have a manager, because COUNT skips NULLs. Subtracting the second from the first gives the number of employees without a manager. For an empty department both counts are 0, so the result is 0. Grouping by the department and ordering by name completes the query.",
+      "code": "SELECT d.name, COUNT(e.id) AS headcount, COUNT(e.id) - COUNT(e.manager_id) AS unmanaged FROM departments d LEFT JOIN employees e ON e.dept_id = d.id GROUP BY d.id, d.name ORDER BY d.name",
+      "time_complexity": "",
+      "space_complexity": ""
+    },
+    "test_cases": [
+      {"input": "", "expected": "HR|1|1\nLegal|0|0\nOps|3|2\nTech|3|1", "hidden": false},
+      {"input": "INSERT INTO employees (id, name, dept_id) VALUES (101,'Yara',4);", "expected": "HR|1|1\nLegal|1|1\nOps|3|2\nTech|3|1", "hidden": false},
+      {"input": "UPDATE employees SET manager_id = 1;", "expected": "HR|1|0\nLegal|0|0\nOps|3|0\nTech|3|0", "hidden": true},
+      {"input": "UPDATE employees SET manager_id = NULL;", "expected": "HR|1|1\nLegal|0|0\nOps|3|3\nTech|3|3", "hidden": true},
+      {"input": "INSERT INTO departments VALUES (10,'Admin'); INSERT INTO employees (id, name, dept_id, manager_id) VALUES (110,'Zoe',10,6),(111,'Aki',10,NULL),(112,'Bo',NULL,NULL);", "expected": "Admin|2|1\nHR|1|1\nLegal|0|0\nOps|3|2\nTech|3|1", "hidden": true},
+      {"input": "DELETE FROM employees WHERE dept_id = 1;", "expected": "HR|1|1\nLegal|0|0\nOps|0|0\nTech|3|1", "hidden": true}
+    ],
+    "tags": ["alter-table", "left-join", "null"]
+  }
+]

@@ -1,0 +1,434 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "sql-commit-rollback-savepoint",
+    "title": "Which Transactions Were Committed?",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A database audit table `txn_log` records every statement issued inside transactions. Each row has a `txn_id` and an `action` such as `BEGIN`, `INSERT`, `UPDATE`, `COMMIT` or `ROLLBACK`.\n\nA transaction is **committed** if it has at least one `COMMIT` row. Return the `txn_id` of every committed transaction, each listed once, sorted by `txn_id` ascending.",
+    "coding": {
+      "input_format": "txn_log(id INTEGER PRIMARY KEY, txn_id INTEGER, action TEXT)",
+      "output_format": "txn_id",
+      "constraints_md": "Runs on SQLite. The log table simulates what transaction control statements did; you only need to write one SELECT.",
+      "setup_sql": "CREATE TABLE txn_log (id INTEGER PRIMARY KEY, txn_id INTEGER, action TEXT);\nINSERT INTO txn_log VALUES (1,1,'BEGIN'),(2,1,'INSERT'),(3,1,'COMMIT'),(4,2,'BEGIN'),(5,2,'UPDATE'),(6,2,'ROLLBACK'),(7,3,'BEGIN'),(8,3,'INSERT'),(9,3,'INSERT'),(10,3,'COMMIT'),(11,4,'BEGIN'),(12,4,'INSERT'),(13,5,'BEGIN'),(14,5,'ROLLBACK');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Only rows whose action is a commit matter here.",
+      "A transaction can have many rows, so think about how to list each txn_id only once."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Filter COMMIT rows and deduplicate",
+      "explanation_md": "A transaction is permanent only when a COMMIT statement was issued for it. We keep just the rows whose action is COMMIT and then apply DISTINCT so that a transaction with more than one COMMIT row would still appear once. Transactions that were rolled back or never finished have no COMMIT row, so they are filtered out. Finally we sort by txn_id so the output order is predictable.",
+      "code": "SELECT DISTINCT txn_id FROM txn_log WHERE action = 'COMMIT' ORDER BY txn_id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "1\n3", "hidden": false},
+      {"input": "INSERT INTO txn_log VALUES (15,4,'COMMIT');", "expected": "1\n3\n4", "hidden": false},
+      {"input": "DELETE FROM txn_log WHERE id = 3;", "expected": "3", "hidden": true},
+      {"input": "INSERT INTO txn_log VALUES (15,6,'BEGIN'),(16,6,'COMMIT'),(17,7,'BEGIN'),(18,7,'COMMIT');", "expected": "1\n3\n6\n7", "hidden": true},
+      {"input": "UPDATE txn_log SET action = 'ROLLBACK' WHERE id = 10;", "expected": "1", "hidden": true},
+      {"input": "INSERT INTO txn_log VALUES (15,2,'COMMIT');", "expected": "1\n2\n3", "hidden": true}
+    ],
+    "tags": ["transactions", "commit", "distinct"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-commit-rollback-savepoint",
+    "title": "Open Transactions and Their Pending Changes",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The table `txn_log` records each statement of every transaction (`BEGIN`, `INSERT`, `UPDATE`, `DELETE`, `COMMIT`, `ROLLBACK`).\n\nA transaction is **open** if it has neither a `COMMIT` nor a `ROLLBACK` row. Its data-changing statements (`INSERT`, `UPDATE`, `DELETE`) are still pending.\n\nFor every open transaction return its `txn_id` and the number of pending data-changing statements as `pending_changes` (0 if there are none). Sort by `txn_id` ascending.",
+    "coding": {
+      "input_format": "txn_log(id INTEGER PRIMARY KEY, txn_id INTEGER, action TEXT)",
+      "output_format": "txn_id, pending_changes",
+      "constraints_md": "Runs on SQLite. Every transaction has a BEGIN row.",
+      "setup_sql": "CREATE TABLE txn_log (id INTEGER PRIMARY KEY, txn_id INTEGER, action TEXT);\nINSERT INTO txn_log VALUES (1,1,'BEGIN'),(2,1,'INSERT'),(3,1,'COMMIT'),(4,2,'BEGIN'),(5,2,'UPDATE'),(6,2,'DELETE'),(7,3,'BEGIN'),(8,3,'INSERT'),(9,3,'ROLLBACK'),(10,4,'BEGIN'),(11,5,'BEGIN'),(12,5,'INSERT'),(13,5,'INSERT'),(14,5,'UPDATE'),(15,6,'BEGIN'),(16,6,'DELETE'),(17,6,'COMMIT');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Group the rows by transaction, then decide which groups to keep after grouping.",
+      "Inside the group, one conditional count finds closing statements and another counts the data changes."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "GROUP BY with conditional aggregates",
+      "explanation_md": "Group the log by txn_id. For each group, SUM over a CASE expression counts the INSERT, UPDATE and DELETE rows, which gives the pending changes (0 when a transaction only has BEGIN). The HAVING clause keeps a group only when the count of COMMIT or ROLLBACK rows is zero, meaning the transaction was never closed. Because the condition depends on the whole group, it belongs in HAVING and not in WHERE. Sorting by txn_id gives the required order.",
+      "code": "SELECT txn_id, SUM(CASE WHEN action IN ('INSERT','UPDATE','DELETE') THEN 1 ELSE 0 END) AS pending_changes FROM txn_log GROUP BY txn_id HAVING SUM(CASE WHEN action IN ('COMMIT','ROLLBACK') THEN 1 ELSE 0 END) = 0 ORDER BY txn_id",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(k)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "2|2\n4|0\n5|3", "hidden": false},
+      {"input": "INSERT INTO txn_log VALUES (18,4,'INSERT');", "expected": "2|2\n4|1\n5|3", "hidden": false},
+      {"input": "INSERT INTO txn_log VALUES (18,5,'ROLLBACK');", "expected": "2|2\n4|0", "hidden": true},
+      {"input": "INSERT INTO txn_log VALUES (18,7,'BEGIN'),(19,7,'DELETE');", "expected": "2|2\n4|0\n5|3\n7|1", "hidden": true},
+      {"input": "DELETE FROM txn_log WHERE txn_id = 5;", "expected": "2|2\n4|0", "hidden": true},
+      {"input": "INSERT INTO txn_log VALUES (18,2,'COMMIT'),(19,4,'ROLLBACK');", "expected": "5|3", "hidden": true}
+    ],
+    "tags": ["transactions", "group-by", "having"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-commit-rollback-savepoint",
+    "title": "Rows Undone by ROLLBACK TO SAVEPOINT",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The table `tx_steps` logs the steps of transactions in the order of `id`. The `action` is one of `INSERT`, `SAVEPOINT`, `ROLLBACK TO` or `COMMIT`. For `INSERT` rows, `rows_affected` is the number of rows inserted (other actions store 0).\n\nEach transaction has at most one `SAVEPOINT` and at most one `ROLLBACK TO` (which goes back to that savepoint). Everything inserted **between** the savepoint step and the `ROLLBACK TO` step (by `id`) is undone.\n\nFor every transaction that has both a `SAVEPOINT` and a `ROLLBACK TO`, return `txn_id` and `undone_rows`, the total rows inserted that were undone (0 if nothing was inserted in between). Sort by `txn_id`.",
+    "coding": {
+      "input_format": "tx_steps(id INTEGER PRIMARY KEY, txn_id INTEGER, action TEXT, rows_affected INTEGER)",
+      "output_format": "txn_id, undone_rows",
+      "constraints_md": "Runs on SQLite. Ids increase in the order the steps happened.",
+      "setup_sql": "CREATE TABLE tx_steps (id INTEGER PRIMARY KEY, txn_id INTEGER, action TEXT, rows_affected INTEGER);\nINSERT INTO tx_steps VALUES (1,1,'INSERT',5),(2,1,'SAVEPOINT',0),(3,1,'INSERT',3),(4,1,'INSERT',2),(5,1,'ROLLBACK TO',0),(6,1,'COMMIT',0),(7,2,'INSERT',4),(8,2,'SAVEPOINT',0),(9,2,'INSERT',6),(10,2,'COMMIT',0),(11,3,'SAVEPOINT',0),(12,3,'ROLLBACK TO',0),(13,3,'INSERT',7),(14,3,'COMMIT',0),(15,4,'INSERT',1),(16,4,'SAVEPOINT',0),(17,4,'INSERT',8),(18,4,'ROLLBACK TO',0),(19,4,'INSERT',2),(20,4,'COMMIT',0);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Join the log with itself to bring the SAVEPOINT row and the ROLLBACK TO row of the same transaction side by side.",
+      "A third copy of the table, joined with a range condition on id, finds the steps in between. Use a join type that keeps savepoints with nothing inside them."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Self joins with an id range",
+      "explanation_md": "Alias the table three times: sp for the SAVEPOINT row, rb for the ROLLBACK TO row of the same transaction, and d for the steps between them (d.id greater than sp.id and less than rb.id). A LEFT JOIN on d keeps savepoints that had nothing inside. SUM of a CASE that counts only INSERT rows gives the undone rows, and it returns 0 when d has no match. Transactions without a ROLLBACK TO disappear because of the inner join with rb. Group by txn_id and sort.",
+      "code": "SELECT sp.txn_id, SUM(CASE WHEN d.action = 'INSERT' THEN d.rows_affected ELSE 0 END) AS undone_rows FROM tx_steps sp JOIN tx_steps rb ON rb.txn_id = sp.txn_id AND rb.action = 'ROLLBACK TO' LEFT JOIN tx_steps d ON d.txn_id = sp.txn_id AND d.id > sp.id AND d.id < rb.id WHERE sp.action = 'SAVEPOINT' GROUP BY sp.txn_id ORDER BY sp.txn_id",
+      "time_complexity": "O(n^2)",
+      "space_complexity": "O(k)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "1|5\n3|0\n4|8", "hidden": false},
+      {"input": "INSERT INTO tx_steps VALUES (21,5,'SAVEPOINT',0),(22,5,'INSERT',9),(23,5,'ROLLBACK TO',0);", "expected": "1|5\n3|0\n4|8\n5|9", "hidden": false},
+      {"input": "DELETE FROM tx_steps WHERE id = 4;", "expected": "1|3\n3|0\n4|8", "hidden": true},
+      {"input": "INSERT INTO tx_steps VALUES (21,2,'ROLLBACK TO',0);", "expected": "1|5\n2|6\n3|0\n4|8", "hidden": true},
+      {"input": "UPDATE tx_steps SET rows_affected = 10 WHERE id = 17;", "expected": "1|5\n3|0\n4|10", "hidden": true},
+      {"input": "DELETE FROM tx_steps WHERE txn_id = 1;", "expected": "3|0\n4|8", "hidden": true}
+    ],
+    "tags": ["savepoint", "self-join", "left-join"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-commit-rollback-savepoint",
+    "title": "Rows That Survive Commit After a Partial Rollback",
+    "difficulty": "hard",
+    "estimated_minutes": 25,
+    "body_md": "The table `tx_steps` logs the steps of transactions in the order of `id`. The `action` is one of `INSERT`, `SAVEPOINT`, `ROLLBACK TO`, `COMMIT` or `ROLLBACK`. For `INSERT` rows, `rows_affected` is the number of rows inserted.\n\nA transaction has at most one `SAVEPOINT` and at most one `ROLLBACK TO`. Inserts with an `id` strictly between the savepoint step and the `ROLLBACK TO` step are undone. If a transaction has a savepoint but no `ROLLBACK TO`, nothing is undone.\n\nOnly transactions with a `COMMIT` row make their changes permanent. For every committed transaction, return `txn_id` and `persisted_rows`, the total rows inserted that were **not** undone (0 if none survived). Sort by `txn_id`.",
+    "coding": {
+      "input_format": "tx_steps(id INTEGER PRIMARY KEY, txn_id INTEGER, action TEXT, rows_affected INTEGER)",
+      "output_format": "txn_id, persisted_rows",
+      "constraints_md": "Runs on SQLite. A transaction ended with ROLLBACK or never finished is not committed. Committed transactions with no surviving inserts must still appear with 0.",
+      "setup_sql": "CREATE TABLE tx_steps (id INTEGER PRIMARY KEY, txn_id INTEGER, action TEXT, rows_affected INTEGER);\nINSERT INTO tx_steps VALUES (1,1,'INSERT',4),(2,1,'SAVEPOINT',0),(3,1,'INSERT',6),(4,1,'ROLLBACK TO',0),(5,1,'INSERT',1),(6,1,'COMMIT',0),(7,2,'INSERT',3),(8,2,'INSERT',2),(9,2,'COMMIT',0),(10,3,'INSERT',9),(11,3,'ROLLBACK',0),(12,4,'SAVEPOINT',0),(13,4,'INSERT',5),(14,4,'ROLLBACK TO',0),(15,4,'COMMIT',0),(16,5,'INSERT',2),(17,5,'SAVEPOINT',0),(18,6,'INSERT',7),(19,6,'SAVEPOINT',0),(20,6,'INSERT',1),(21,6,'COMMIT',0);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Start from the list of committed transactions so that a committed transaction with no surviving rows is not lost.",
+      "An insert survives when no savepoint/rollback pair of its own transaction encloses its id. NOT EXISTS expresses that well."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Committed base + NOT EXISTS filter",
+      "explanation_md": "First build the set of committed transactions with a subquery on COMMIT rows. LEFT JOIN it to the INSERT rows of the same transaction, keeping only inserts for which NOT EXISTS finds a savepoint and a ROLLBACK TO in that transaction that enclose the insert id. Surviving inserts are summed; COALESCE turns the NULL sum of a fully undone transaction into 0. The LEFT JOIN is what keeps such transactions in the result. Group by txn_id and sort.",
+      "code": "SELECT c.txn_id, COALESCE(SUM(t.rows_affected), 0) AS persisted_rows FROM (SELECT DISTINCT txn_id FROM tx_steps WHERE action = 'COMMIT') c LEFT JOIN tx_steps t ON t.txn_id = c.txn_id AND t.action = 'INSERT' AND NOT EXISTS (SELECT 1 FROM tx_steps sp JOIN tx_steps rb ON rb.txn_id = sp.txn_id AND rb.action = 'ROLLBACK TO' WHERE sp.txn_id = t.txn_id AND sp.action = 'SAVEPOINT' AND t.id > sp.id AND t.id < rb.id) GROUP BY c.txn_id ORDER BY c.txn_id",
+      "time_complexity": "O(n^2)",
+      "space_complexity": "O(k)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "1|5\n2|5\n4|0\n6|8", "hidden": false},
+      {"input": "INSERT INTO tx_steps VALUES (22,5,'COMMIT',0);", "expected": "1|5\n2|5\n4|0\n5|2\n6|8", "hidden": false},
+      {"input": "INSERT INTO tx_steps VALUES (22,3,'COMMIT',0);", "expected": "1|5\n2|5\n3|9\n4|0\n6|8", "hidden": true},
+      {"input": "INSERT INTO tx_steps VALUES (22,6,'ROLLBACK TO',0);", "expected": "1|5\n2|5\n4|0\n6|7", "hidden": true},
+      {"input": "DELETE FROM tx_steps WHERE id = 9;", "expected": "1|5\n4|0\n6|8", "hidden": true},
+      {"input": "UPDATE tx_steps SET rows_affected = 10 WHERE id = 1;", "expected": "1|11\n2|5\n4|0\n6|8", "hidden": true}
+    ],
+    "tags": ["savepoint", "not-exists", "left-join"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-distinct",
+    "title": "Distinct Cities of Students",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "The table `students` lists students with the `city` they live in (the city can be NULL when unknown).\n\nReturn each distinct `city` value once. NULL counts as its own value and must appear once if present. Sort by `city` ascending (SQLite places NULL first).",
+    "coding": {
+      "input_format": "students(id INTEGER PRIMARY KEY, name TEXT, city TEXT, course TEXT)",
+      "output_format": "city",
+      "constraints_md": "Runs on SQLite. Comparison of text is case-sensitive.",
+      "setup_sql": "CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, city TEXT, course TEXT);\nINSERT INTO students VALUES (1,'Asha','Pune','SQL'),(2,'Bala','Mumbai','Java'),(3,'Chitra','Pune','Java'),(4,'Dev',NULL,'SQL'),(5,'Esha','Nashik','SQL'),(6,'Farhan',NULL,'Python'),(7,'Gita','Mumbai','SQL');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "There is a keyword that removes duplicate rows from a result.",
+      "Apply it to the single column you select, then sort."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "SELECT DISTINCT",
+      "explanation_md": "SELECT DISTINCT removes duplicate rows from the result set. Since only the city column is selected, each different city is returned once. DISTINCT treats all NULLs as equal to each other, so the NULL cities collapse into a single NULL row. ORDER BY city sorts the result ascending, and SQLite puts NULL before text values.",
+      "code": "SELECT DISTINCT city FROM students ORDER BY city",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "NULL\nMumbai\nNashik\nPune", "hidden": false},
+      {"input": "INSERT INTO students VALUES (8,'Hari','Thane','Java'),(9,'Isha','Pune','Python');", "expected": "NULL\nMumbai\nNashik\nPune\nThane", "hidden": false},
+      {"input": "DELETE FROM students WHERE city IS NULL;", "expected": "Mumbai\nNashik\nPune", "hidden": true},
+      {"input": "INSERT INTO students VALUES (8,'Hari','pune','SQL');", "expected": "NULL\nMumbai\nNashik\nPune\npune", "hidden": true},
+      {"input": "DELETE FROM students WHERE course = 'SQL';", "expected": "NULL\nMumbai\nPune", "hidden": true},
+      {"input": "UPDATE students SET city = 'Pune';", "expected": "Pune", "hidden": true}
+    ],
+    "tags": ["distinct", "null"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-distinct",
+    "title": "Distinct Page and Device Combinations",
+    "difficulty": "medium",
+    "estimated_minutes": 12,
+    "body_md": "The table `visits` records website visits with the `page` viewed and the `device` used (the device may be NULL when unknown).\n\nReturn every distinct combination of `page` and `device`, ignoring visits where the device is NULL. Sort by `page`, then `device`, both ascending.",
+    "coding": {
+      "input_format": "visits(id INTEGER PRIMARY KEY, visitor TEXT, page TEXT, device TEXT)",
+      "output_format": "page, device",
+      "constraints_md": "Runs on SQLite.",
+      "setup_sql": "CREATE TABLE visits (id INTEGER PRIMARY KEY, visitor TEXT, page TEXT, device TEXT);\nINSERT INTO visits VALUES (1,'u1','home','mobile'),(2,'u2','home','desktop'),(3,'u1','home','mobile'),(4,'u3','pricing','mobile'),(5,'u2','pricing',NULL),(6,'u3','home','desktop'),(7,'u4','pricing','mobile'),(8,'u1','blog','tablet');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "DISTINCT works on the whole selected row, not on a single column.",
+      "Filter out the unknown devices before or while removing duplicates, then order by both columns."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "DISTINCT over two columns",
+      "explanation_md": "When DISTINCT is applied to several columns, a row is considered a duplicate only if every selected column matches. So home with mobile and home with desktop are both kept, while repeated home with mobile rows collapse into one. The WHERE clause removes visits with an unknown device first. ORDER BY page, device then gives the combinations in the requested order.",
+      "code": "SELECT DISTINCT page, device FROM visits WHERE device IS NOT NULL ORDER BY page, device",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "blog|tablet\nhome|desktop\nhome|mobile\npricing|mobile", "hidden": false},
+      {"input": "INSERT INTO visits VALUES (9,'u5','blog','mobile'),(10,'u1','home','mobile');", "expected": "blog|mobile\nblog|tablet\nhome|desktop\nhome|mobile\npricing|mobile", "hidden": false},
+      {"input": "DELETE FROM visits WHERE page = 'home';", "expected": "blog|tablet\npricing|mobile", "hidden": true},
+      {"input": "UPDATE visits SET device = 'mobile';", "expected": "blog|mobile\nhome|mobile\npricing|mobile", "hidden": true},
+      {"input": "INSERT INTO visits VALUES (9,'u9','pricing','desktop'),(10,'u9','pricing','tablet');", "expected": "blog|tablet\nhome|desktop\nhome|mobile\npricing|desktop\npricing|mobile\npricing|tablet", "hidden": true},
+      {"input": "DELETE FROM visits WHERE device = 'mobile';", "expected": "blog|tablet\nhome|desktop", "hidden": true}
+    ],
+    "tags": ["distinct", "multiple-columns"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-distinct",
+    "title": "Pages With Several Unique Visitors",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "The table `visits` has one row per page view, so the same visitor can appear many times for a page.\n\nFor every page, count the **different** visitors who viewed it as `unique_visitors`. Return only pages with at least 2 unique visitors. Sort by `unique_visitors` descending, then by `page` ascending.",
+    "coding": {
+      "input_format": "visits(id INTEGER PRIMARY KEY, visitor TEXT, page TEXT)",
+      "output_format": "page, unique_visitors",
+      "constraints_md": "Runs on SQLite.",
+      "setup_sql": "CREATE TABLE visits (id INTEGER PRIMARY KEY, visitor TEXT, page TEXT);\nINSERT INTO visits VALUES (1,'u1','home'),(2,'u1','home'),(3,'u2','home'),(4,'u3','pricing'),(5,'u3','pricing'),(6,'u4','blog'),(7,'u2','blog'),(8,'u5','blog'),(9,'u1','contact'),(10,'u1','blog');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "A plain COUNT counts rows; there is a way to count each value only once.",
+      "The filter on the unique count must run after grouping."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "COUNT(DISTINCT) with HAVING",
+      "explanation_md": "Group the visits by page. COUNT(DISTINCT visitor) counts each visitor once per page no matter how many times they viewed it, unlike COUNT(*), which counts every row. Because the filter depends on this aggregate, it is placed in HAVING. The final ORDER BY sorts by the count in descending order and breaks ties with the page name so the result is deterministic.",
+      "code": "SELECT page, COUNT(DISTINCT visitor) AS unique_visitors FROM visits GROUP BY page HAVING COUNT(DISTINCT visitor) >= 2 ORDER BY unique_visitors DESC, page",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "blog|4\nhome|2", "hidden": false},
+      {"input": "INSERT INTO visits VALUES (11,'u4','pricing');", "expected": "blog|4\nhome|2\npricing|2", "hidden": false},
+      {"input": "DELETE FROM visits WHERE page = 'blog';", "expected": "home|2", "hidden": true},
+      {"input": "INSERT INTO visits VALUES (11,'u9','home'),(12,'u8','home'),(13,'u9','home');", "expected": "blog|4\nhome|4", "hidden": true},
+      {"input": "DELETE FROM visits WHERE visitor = 'u1';", "expected": "blog|3", "hidden": true},
+      {"input": "UPDATE visits SET visitor = 'u1' WHERE page = 'home';", "expected": "blog|4", "hidden": true}
+    ],
+    "tags": ["distinct", "count", "having"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-distinct",
+    "title": "Cities With Buyers Across Several Categories",
+    "difficulty": "hard",
+    "estimated_minutes": 25,
+    "body_md": "Tables `customers` (with a nullable `city`) and `orders` (each order has a `category`) are given.\n\nFor each city, count the distinct customers who placed at least one order as `buyers`, and the distinct order categories bought by customers of that city as `categories`. Ignore customers whose city is NULL and customers with no orders. Return only cities where `categories` is at least 2. Sort by `city` ascending.",
+    "coding": {
+      "input_format": "customers(id INTEGER PRIMARY KEY, name TEXT, city TEXT)\norders(id INTEGER PRIMARY KEY, customer_id INTEGER, category TEXT)",
+      "output_format": "city, buyers, categories",
+      "constraints_md": "Runs on SQLite. A join repeats customers once per order, so plain COUNT would be wrong.",
+      "setup_sql": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT, city TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, category TEXT);\nINSERT INTO customers VALUES (1,'Anil','Pune'),(2,'Bina','Pune'),(3,'Chetan','Mumbai'),(4,'Divya','Mumbai'),(5,'Eshan','Nashik'),(6,'Fiza',NULL),(7,'Gopal','Pune');\nINSERT INTO orders VALUES (1,1,'Books'),(2,1,'Books'),(3,2,'Toys'),(4,3,'Books'),(5,3,'Books'),(6,4,'Books'),(7,5,'Toys'),(8,5,'Games'),(9,6,'Games'),(10,6,'Toys'),(11,2,'Books');",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Join the tables so each order carries its customer's city; an inner join already drops customers without orders.",
+      "After joining, rows repeat. Use DISTINCT inside both counts, and filter the category count after grouping."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Join then two COUNT(DISTINCT)",
+      "explanation_md": "An inner join between customers and orders leaves only customers who ordered, one row per order. Rows with a NULL city are removed in WHERE. After grouping by city, COUNT(DISTINCT c.id) gives the number of different buyers even though a customer appears once per order, and COUNT(DISTINCT o.category) gives the different categories. HAVING keeps cities with at least two categories, and ORDER BY sorts by city.",
+      "code": "SELECT c.city, COUNT(DISTINCT c.id) AS buyers, COUNT(DISTINCT o.category) AS categories FROM customers c JOIN orders o ON o.customer_id = c.id WHERE c.city IS NOT NULL GROUP BY c.city HAVING COUNT(DISTINCT o.category) >= 2 ORDER BY c.city",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "Nashik|1|2\nPune|2|2", "hidden": false},
+      {"input": "INSERT INTO orders VALUES (12,4,'Toys');", "expected": "Mumbai|2|2\nNashik|1|2\nPune|2|2", "hidden": false},
+      {"input": "INSERT INTO orders VALUES (12,7,'Games');", "expected": "Nashik|1|2\nPune|3|3", "hidden": true},
+      {"input": "DELETE FROM orders WHERE id = 3;", "expected": "Nashik|1|2", "hidden": true},
+      {"input": "UPDATE customers SET city = 'Pune' WHERE id = 5;", "expected": "Pune|3|3", "hidden": true},
+      {"input": "INSERT INTO customers VALUES (8,'Hema','Thane');\nINSERT INTO orders VALUES (12,8,'Books'),(13,8,'Toys'),(14,8,'Toys');", "expected": "Nashik|1|2\nPune|2|2\nThane|1|2", "hidden": true}
+    ],
+    "tags": ["distinct", "join", "group-by"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-multi-row-subquery",
+    "title": "Employees in Pune Departments",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "Tables `departments` (with a `location`) and `employees` (with a `dept_id`) are given.\n\nUse a subquery that returns several department ids to list the `name` of every employee who works in a department located in `'Pune'`. Employees with a NULL `dept_id` are not included. Sort by `name` ascending.",
+    "coding": {
+      "input_format": "departments(id INTEGER PRIMARY KEY, name TEXT, location TEXT)\nemployees(id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER, salary INTEGER)",
+      "output_format": "name",
+      "constraints_md": "Runs on SQLite.",
+      "setup_sql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT, location TEXT);\nCREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER, salary INTEGER);\nINSERT INTO departments VALUES (1,'Sales','Pune'),(2,'IT','Mumbai'),(3,'HR','Pune'),(4,'Finance','Delhi');\nINSERT INTO employees VALUES (1,'Ravi',1,50000),(2,'Sita',2,70000),(3,'Tara',3,45000),(4,'Uma',2,60000),(5,'Vikram',4,80000),(6,'Wasim',NULL,40000),(7,'Xena',1,55000);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "First think of the query that returns the ids of the Pune departments.",
+      "Test whether an employee's dept_id is a member of that list."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "IN with a subquery",
+      "explanation_md": "The inner query returns every department id whose location is Pune, which can be several rows. The outer query keeps employees whose dept_id is IN that list. An employee with a NULL dept_id never matches, so they are excluded automatically. Finally the names are sorted ascending.",
+      "code": "SELECT name FROM employees WHERE dept_id IN (SELECT id FROM departments WHERE location = 'Pune') ORDER BY name",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "Ravi\nTara\nXena", "hidden": false},
+      {"input": "INSERT INTO departments VALUES (5,'Legal','Pune');\nINSERT INTO employees VALUES (8,'Yash',5,48000);", "expected": "Ravi\nTara\nXena\nYash", "hidden": false},
+      {"input": "UPDATE departments SET location = 'Delhi' WHERE id = 1;", "expected": "Tara", "hidden": true},
+      {"input": "INSERT INTO employees VALUES (8,'Zoya',3,42000),(9,'Aman',99,10000);", "expected": "Ravi\nTara\nXena\nZoya", "hidden": true},
+      {"input": "UPDATE employees SET dept_id = 3 WHERE id = 6;", "expected": "Ravi\nTara\nWasim\nXena", "hidden": true},
+      {"input": "UPDATE departments SET location = 'Pune' WHERE id = 2;", "expected": "Ravi\nSita\nTara\nUma\nXena", "hidden": true}
+    ],
+    "tags": ["subquery", "in"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-multi-row-subquery",
+    "title": "Earning More Than Every Sales Employee",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "Tables `departments` and `employees` are given. In standard SQL, `salary > ALL (subquery)` means the salary is greater than **every** value the subquery returns. SQLite does not support `ALL`, so you must express the same logic another way.\n\nReturn the `name` and `salary` of every employee whose salary is strictly greater than the salary of every employee in the department named `'Sales'`. Sort by `salary` descending.",
+    "coding": {
+      "input_format": "departments(id INTEGER PRIMARY KEY, name TEXT, location TEXT)\nemployees(id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER, salary INTEGER)",
+      "output_format": "name, salary",
+      "constraints_md": "Runs on SQLite, which has no ALL or ANY operator. The Sales department always has at least one employee in the tests.",
+      "setup_sql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT, location TEXT);\nCREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER, salary INTEGER);\nINSERT INTO departments VALUES (1,'Sales','Pune'),(2,'IT','Mumbai'),(3,'HR','Pune'),(4,'Finance','Delhi');\nINSERT INTO employees VALUES (1,'Ravi',1,50000),(2,'Sita',2,70000),(3,'Tara',3,45000),(4,'Uma',2,60000),(5,'Vikram',4,80000),(6,'Wasim',NULL,40000),(7,'Xena',1,55000);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Being greater than every value in a list is the same as being greater than one particular value of that list.",
+      "Find the Sales employees by joining employees to departments inside the subquery."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "Greater than ALL via MAX",
+      "explanation_md": "Greater than every Sales salary is equivalent to greater than the highest Sales salary. The subquery joins employees to departments, filters to Sales and returns MAX(salary) as one value. The outer query keeps employees whose salary is strictly above it, which also excludes all Sales staff themselves. Results are sorted by salary in descending order.",
+      "code": "SELECT name, salary FROM employees WHERE salary > (SELECT MAX(e.salary) FROM employees e JOIN departments d ON d.id = e.dept_id WHERE d.name = 'Sales') ORDER BY salary DESC",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "Vikram|80000\nSita|70000\nUma|60000", "hidden": false},
+      {"input": "INSERT INTO employees VALUES (8,'Yash',1,75000);", "expected": "Vikram|80000", "hidden": false},
+      {"input": "UPDATE employees SET salary = 65000 WHERE id = 7;", "expected": "Vikram|80000\nSita|70000", "hidden": true},
+      {"input": "INSERT INTO employees VALUES (8,'Zed',3,65000);", "expected": "Vikram|80000\nSita|70000\nZed|65000\nUma|60000", "hidden": true},
+      {"input": "DELETE FROM employees WHERE id IN (5,2);", "expected": "Uma|60000", "hidden": true},
+      {"input": "INSERT INTO employees VALUES (8,'Yash',1,60000);", "expected": "Vikram|80000\nSita|70000", "hidden": true}
+    ],
+    "tags": ["subquery", "all", "max"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-multi-row-subquery",
+    "title": "Customers Who Never Ordered",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "Tables `customers` and `orders` are given. Some orders are anonymous, so `orders.customer_id` can be NULL.\n\nReturn the `name` of every customer who has not placed any order, using a multi-row subquery. Be careful: a list containing NULL behaves badly with `NOT IN`. Sort by `name` ascending.",
+    "coding": {
+      "input_format": "customers(id INTEGER PRIMARY KEY, name TEXT)\norders(id INTEGER PRIMARY KEY, customer_id INTEGER, total INTEGER)",
+      "output_format": "name",
+      "constraints_md": "Runs on SQLite. orders.customer_id may be NULL.",
+      "setup_sql": "CREATE TABLE customers (id INTEGER PRIMARY KEY, name TEXT);\nCREATE TABLE orders (id INTEGER PRIMARY KEY, customer_id INTEGER, total INTEGER);\nINSERT INTO customers VALUES (1,'Arun'),(2,'Bhavna'),(3,'Chirag'),(4,'Disha'),(5,'Eknath'),(6,'Farah');\nINSERT INTO orders VALUES (1,1,500),(2,1,300),(3,3,200),(4,NULL,150),(5,5,900),(6,NULL,60);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "NOT IN with a list that contains NULL never evaluates to true for any value.",
+      "Remove the NULL entries from the subquery result."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "NOT IN with NULLs removed",
+      "explanation_md": "The subquery returns all customer ids found in orders. If that list contains NULL, then id NOT IN (...) becomes unknown for every customer without a match, and the query returns nothing. Adding WHERE customer_id IS NOT NULL inside the subquery removes the NULLs, so NOT IN works as intended and keeps only customers whose id never appears. The names are then sorted ascending.",
+      "code": "SELECT name FROM customers WHERE id NOT IN (SELECT customer_id FROM orders WHERE customer_id IS NOT NULL) ORDER BY name",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "Bhavna\nDisha\nFarah", "hidden": false},
+      {"input": "INSERT INTO orders VALUES (7,2,100);", "expected": "Disha\nFarah", "hidden": false},
+      {"input": "DELETE FROM orders WHERE id = 3;", "expected": "Bhavna\nChirag\nDisha\nFarah", "hidden": true},
+      {"input": "INSERT INTO customers VALUES (7,'Gauri'),(8,'Hemant');", "expected": "Bhavna\nDisha\nFarah\nGauri\nHemant", "hidden": true},
+      {"input": "DELETE FROM orders WHERE customer_id IS NULL;\nINSERT INTO orders VALUES (7,6,10);", "expected": "Bhavna\nDisha", "hidden": true},
+      {"input": "UPDATE orders SET customer_id = 4 WHERE id = 4;", "expected": "Bhavna\nFarah", "hidden": true}
+    ],
+    "tags": ["subquery", "not-in", "null"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "sql-multi-row-subquery",
+    "title": "Above the Lowest HR Salary in Shared Locations",
+    "difficulty": "hard",
+    "estimated_minutes": 25,
+    "body_md": "Tables `departments` and `employees` are given. In standard SQL, `salary > ANY (subquery)` means greater than **at least one** returned value. SQLite has no `ANY`, so express it differently.\n\nReturn the `name` of every employee who satisfies **both** conditions:\n1. Their salary is greater than at least one salary in the department named `'HR'`.\n2. Their department is located in a location shared by at least two departments.\n\nEmployees with a NULL `dept_id` do not qualify. Sort by `name` ascending.",
+    "coding": {
+      "input_format": "departments(id INTEGER PRIMARY KEY, name TEXT, location TEXT)\nemployees(id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER, salary INTEGER)",
+      "output_format": "name",
+      "constraints_md": "Runs on SQLite, which has no ANY or ALL. HR always has at least one employee in the tests.",
+      "setup_sql": "CREATE TABLE departments (id INTEGER PRIMARY KEY, name TEXT, location TEXT);\nCREATE TABLE employees (id INTEGER PRIMARY KEY, name TEXT, dept_id INTEGER, salary INTEGER);\nINSERT INTO departments VALUES (1,'Sales','Pune'),(2,'IT','Mumbai'),(3,'HR','Pune'),(4,'Finance','Delhi'),(5,'Ops','Mumbai');\nINSERT INTO employees VALUES (1,'Ravi',1,50000),(2,'Sita',2,70000),(3,'Tara',3,45000),(4,'Uma',5,60000),(5,'Vikram',4,80000),(6,'Wasim',3,52000),(7,'Xena',1,40000),(8,'Yash',2,44000);",
+      "languages": ["sql"]
+    },
+    "hints": [
+      "Greater than at least one value of a list is the same as greater than the smallest value of that list.",
+      "For the second condition, first find the locations that appear more than once in departments, then turn them into department ids with an IN subquery."
+    ],
+    "solution": {
+      "language": "sql",
+      "approach_title": "ANY via MIN plus nested IN",
+      "explanation_md": "Greater than ANY HR salary equals greater than the minimum HR salary, which one scalar subquery computes through a join to departments. For the location rule, the innermost query groups departments by location and keeps those with more than one department. The middle query turns those locations into department ids, and the outer query tests dept_id IN that list. Both conditions are combined with AND and the names are sorted.",
+      "code": "SELECT name FROM employees WHERE salary > (SELECT MIN(e.salary) FROM employees e JOIN departments d ON d.id = e.dept_id WHERE d.name = 'HR') AND dept_id IN (SELECT id FROM departments WHERE location IN (SELECT location FROM departments GROUP BY location HAVING COUNT(*) > 1)) ORDER BY name",
+      "time_complexity": "O(n log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "", "expected": "Ravi\nSita\nUma\nWasim", "hidden": false},
+      {"input": "INSERT INTO employees VALUES (9,'Zara',4,90000),(10,'Anya',3,46000);", "expected": "Anya\nRavi\nSita\nUma\nWasim", "hidden": false},
+      {"input": "DELETE FROM employees WHERE id = 3;", "expected": "Sita\nUma", "hidden": true},
+      {"input": "UPDATE departments SET location = 'Delhi' WHERE id = 5;", "expected": "Ravi\nUma\nVikram\nWasim", "hidden": true},
+      {"input": "UPDATE employees SET salary = 51000 WHERE id = 3;", "expected": "Sita\nUma\nWasim", "hidden": true},
+      {"input": "INSERT INTO departments VALUES (6,'Legal','Delhi');", "expected": "Ravi\nSita\nUma\nVikram\nWasim", "hidden": true}
+    ],
+    "tags": ["subquery", "any", "in"]
+  }
+]
