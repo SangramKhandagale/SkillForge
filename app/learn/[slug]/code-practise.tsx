@@ -5,7 +5,7 @@ import Md from "./md";
 import { runPython, runSql } from "@/lib/run/browser";
 import { outputsMatch } from "@/lib/run/compare";
 import type { CodeResult, TestView } from "@/lib/run/types";
-import { askMentor,evaluateWithAi,getSubmitPack,submitBrowserRun } from "@/lib/learn/code-actions";
+import { askMentor,evaluateWithAi,getSubmitPack,submitBrowserRun } from "@/app/learn/code-actions";
 
 export type CodeQuestion = {
   id: string;

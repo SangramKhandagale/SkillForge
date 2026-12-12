@@ -6,6 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { buildPlan, type Candidate, type Emphasis, type Level, type Prereq } from "@/lib/plan/planner";
 import { writeDayTitles } from "@/lib/plan/titles";
 import { SUBJECT_SET } from "@/lib/query/subjects";
+import { allow, BUSY_MESSAGE } from "@/lib/extra/rate-limit";
 
 export type PlanState = { error?: string };
 
@@ -20,7 +21,7 @@ export async function buildMyPlan(
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
-
+if (!(await allow(user.id, "plan", 10, 3600))) return { error: BUSY_MESSAGE };
   const queryId = String(formData.get("query_id") ?? "");
   if (!/^[0-9a-f-]{36}$/i.test(queryId)) return { error: "Invalid request." };
 

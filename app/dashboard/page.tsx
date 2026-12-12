@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { logout } from "../login/actions";
 import PlanView, { type PlanDayView } from "./plan-view";
 import ReplanButton from "./replan-button";
+import { todayStr as getToday } from "@/lib/extra/time";
 
 export default function DashboardPage() {
   return (
@@ -96,7 +97,7 @@ async function DashboardContent() {
   const subjectName = new Map((subjectRows ?? []).map((s) => [s.slug as string, s.name as string]));
 
   // "today" uses the UTC date, the same clock the database used when it planned the days
-  const todayStr = new Date().toISOString().slice(0, 10);
+const todayStr = getToday();
   const nowMs = Date.now();
   const todayDay = days.find((d) => d.plan_date === todayStr) ?? null;
   const behind = days

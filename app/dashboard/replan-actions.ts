@@ -6,6 +6,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { buildPlan, type Candidate, type Emphasis, type Level, type Prereq } from "@/lib/plan/planner";
 import { writeDayTitles } from "@/lib/plan/titles";
 import { SUBJECT_SET } from "@/lib/query/subjects";
+import { todayStr } from "@/lib/extra/time";
+import { allow, BUSY_MESSAGE } from "@/lib/extra/rate-limit";
 
 export type ReplanState = { error?: string };
 
@@ -34,6 +36,7 @@ export async function replanMyPlan(
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
+  if (!(await allow(user.id, "replan", 10, 3600))) return { error: BUSY_MESSAGE };
 
   const admin = createAdminClient();
 
@@ -50,7 +53,7 @@ export async function replanMyPlan(
     : { data: null };
   if (!goal?.target_date) return { error: "This plan has no target date. Please make a new plan." };
 
-  const today = new Date().toISOString().slice(0, 10);
+ const today = todayStr();
   const daysLeft = Math.round((Date.parse(goal.target_date) - Date.parse(today)) / 86400000);
   if (daysLeft < 1) {
     return { error: "Your target date is here or has passed. Start a new plan with more days." };

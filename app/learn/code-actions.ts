@@ -5,6 +5,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { aiEvaluate, mentorHint } from "@/lib/run/ai-eval";
 import { outputsMatch } from "@/lib/run/compare";
 import type { CodeResponse, TestView } from "@/lib/run/types";
+import { allow, BUSY_MESSAGE } from "@/lib/extra/rate-limit";
 
 const UUID = /^[0-9a-f-]{36}$/i;
 const LANGS = new Set(["python", "java", "c", "cpp", "sql"]);
@@ -140,7 +141,7 @@ export async function evaluateWithAi(input: {
   if (!uid) return { ok: false, error: "Please log in again." };
   const r = await load(input.questionId, input.language, input.code);
   if (r.error) return { ok: false, error: r.error };
-
+if (!(await allow(uid, "ai_judge", 40, 3600))) return { ok: false, error: BUSY_MESSAGE };
   const used = input.mode === "submit" ? r.tests : r.tests.filter((t) => !t.is_hidden);
   let ai;
   try {
@@ -216,7 +217,7 @@ export async function askMentor(input: {
   const uid = await userId();
   if (!uid) return { ok: false, error: "Please log in again." };
   if (!UUID.test(input.questionId) || !LANGS.has(input.language)) return { ok: false, error: "Invalid request." };
-
+if (!(await allow(uid, "mentor", 30, 3600))) return { ok: false, error: BUSY_MESSAGE };
   const admin = createAdminClient();
   const { data: q } = await admin
     .from("questions")

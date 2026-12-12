@@ -7,6 +7,7 @@ import { cleanQueryText } from "@/lib/query/clean";
 import { extractWithGroq, type Extracted } from "@/lib/query/extract";
 import { extractPdfText } from "@/lib/pdf/extract";
 import { COMPANY_TYPES, TYPE_EMPHASIS } from "@/lib/query/company-type";
+import { allow, BUSY_MESSAGE } from "@/lib/extra/rate-limit";
 
 export type MatchedTopic = {
   topic_slug: string;
@@ -58,6 +59,8 @@ async function currentUserId(): Promise<string | null> {
 export async function analyzeQuery(formData: FormData): Promise<AnalyzeResult> {
   const uid = await currentUserId();
   if (!uid) redirect("/login");
+  
+  if (!(await allow(uid, "analyze", 12, 3600))) return { error: BUSY_MESSAGE };
 
   const typed = String(formData.get("query") ?? "");
   const file = formData.get("pdf");
