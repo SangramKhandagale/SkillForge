@@ -16,7 +16,8 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-markdown": "^10.1.0",
-    "sql.js": "^1.17.0"
+    "sql.js": "^1.17.0",
+    "unpdf": "^3.0.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

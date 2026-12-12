@@ -1,0 +1,470 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-top-k-elements",
+    "title": "Sum of the K Highest Scores",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A quiz has `n` scores. The prize pool is the sum of the `k` highest scores (each score counts separately, even if values repeat). Compute the prize pool.\n\n**Example**\n\nInput:\n```\n5 2\n10 40 20 30 5\n```\nOutput:\n```\n70\n```\nThe two highest scores are 40 and 30, so the sum is 70.",
+    "coding": {
+      "input_format": "Line 1: two integers n and k.\nLine 2: n space-separated integers, the scores.",
+      "output_format": "A single integer: the sum of the k largest scores.",
+      "constraints_md": "1 <= k <= n <= 1000\n-10^9 <= score <= 10^9\nThe sum can exceed 32 bits, so 64-bit integers are needed in C, C++ and Java.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "You only care about the k biggest values, not the order of the rest.",
+      "Sorting works, but think about keeping a small collection of size k that always holds the best values seen so far.",
+      "A min-heap of size k lets you discard the smallest of the kept values whenever a better score arrives."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Min-heap of size k",
+      "explanation_md": "Keep a min-heap holding the best k scores seen so far. When a new score arrives and the heap already has k items, replace the smallest if the new score is larger. After one pass the heap contains exactly the k largest scores, and their sum is the answer. This costs O(n log k) instead of sorting everything. The reference code calls heapq.nlargest, which uses this idea internally. In C, C++ and Java use a 64-bit type for the sum because it can exceed 32 bits.",
+      "code": "import heapq\nn,k=map(int,input().split())\na=list(map(int,input().split()))\nprint(sum(heapq.nlargest(k,a)))",
+      "time_complexity": "O(n log k)",
+      "space_complexity": "O(k)"
+    },
+    "test_cases": [
+      {"input": "5 2\n10 40 20 30 5", "expected": "70", "hidden": false},
+      {"input": "4 1\n7 3 9 1", "expected": "9", "hidden": false},
+      {"input": "6 3\n-5 -1 -8 -2 -9 -3", "expected": "-6", "hidden": false},
+      {"input": "1 1\n42", "expected": "42", "hidden": true},
+      {"input": "4 4\n3 3 3 3", "expected": "12", "hidden": true},
+      {"input": "3 2\n2000000000 2000000000 5", "expected": "4000000000", "hidden": true},
+      {"input": "5 3\n5 5 1 5 2", "expected": "15", "hidden": true},
+      {"input": "5 2\n-10 0 -3 7 -7", "expected": "7", "hidden": true}
+    ],
+    "tags": ["heap", "top-k"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-top-k-elements",
+    "title": "Most Frequent Words with Alphabetical Tie-break",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "Given a list of `n` lowercase words, print the `k` most frequent distinct words. Order them by frequency from highest to lowest. Words with equal frequency are ordered alphabetically (a before b).\n\n**Example**\n\nInput:\n```\n5 2\ndog cat dog cat emu\n```\nOutput:\n```\ncat dog\n```\n`dog` and `cat` both appear twice, so they tie and are ordered alphabetically. `emu` appears once.",
+    "coding": {
+      "input_format": "Line 1: two integers n and k.\nLine 2: n space-separated lowercase words.",
+      "output_format": "One line with exactly k words separated by single spaces.",
+      "constraints_md": "1 <= n <= 1000\n1 <= k <= number of distinct words\nEach word has 1 to 10 lowercase letters.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "First count how many times each distinct word occurs.",
+      "Define a ranking: higher count first, then the smaller word alphabetically.",
+      "A heap or a sort over the distinct words using that ranking, then taking the first k, gives the answer."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Count then rank",
+      "explanation_md": "Count each word with a dictionary. Then rank the distinct words with the key (negative count, word), so higher frequency comes first and ties fall back to alphabetical order. heapq.nsmallest with this key returns the k best-ranked words already in the required order. The ranking key makes the result unique, because two different words never compare equal. Counting is O(n) and ranking the d distinct words costs O(d log k).",
+      "code": "import heapq\nn,k=map(int,input().split())\nw=input().split()\nc={}\nfor x in w:\n    c[x]=c.get(x,0)+1\nbest=heapq.nsmallest(k,c.items(),key=lambda p:(-p[1],p[0]))\nprint(' '.join(p[0] for p in best))",
+      "time_complexity": "O(n + d log k)",
+      "space_complexity": "O(d)"
+    },
+    "test_cases": [
+      {"input": "6 2\napple bat apple cat bat apple", "expected": "apple bat", "hidden": false},
+      {"input": "5 2\ndog cat dog cat emu", "expected": "cat dog", "hidden": false},
+      {"input": "7 3\nx y z x y x w", "expected": "x y w", "hidden": false},
+      {"input": "1 1\nhello", "expected": "hello", "hidden": true},
+      {"input": "4 4\nd c b a", "expected": "a b c d", "hidden": true},
+      {"input": "3 1\nzed zed zed", "expected": "zed", "hidden": true},
+      {"input": "8 3\nb b a a c c d d", "expected": "a b c", "hidden": true},
+      {"input": "6 2\nkiwi fig kiwi fig plum plum", "expected": "fig kiwi", "hidden": true}
+    ],
+    "tags": ["heap", "hashmap", "top-k"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-top-k-elements",
+    "title": "K Numbers Closest to a Target Value",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "Given `n` integers and a target `x`, pick the `k` numbers whose absolute difference from `x` is smallest. If two numbers are equally close, the **smaller value** is preferred. Print the chosen numbers in **ascending order**.\n\n**Example**\n\nInput:\n```\n4 2 5\n3 7 4 6\n```\nOutput:\n```\n4 6\n```\nDistances from 5 are 2, 2, 1, 1, so 4 and 6 are the closest.",
+    "coding": {
+      "input_format": "Line 1: three integers n, k and x.\nLine 2: n space-separated integers.",
+      "output_format": "One line with k integers in ascending order, separated by single spaces.",
+      "constraints_md": "1 <= k <= n <= 1000\n-10^9 <= values, x <= 10^9\nDuplicate values are allowed and each copy counts separately.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Each number has a distance to x. You want the k numbers with the smallest distance.",
+      "When distances tie, the smaller number must win. Use a pair (distance, value) as the ranking.",
+      "Pick the k best by that pair, then sort the chosen values ascending before printing."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Rank by (distance, value)",
+      "explanation_md": "Give every number the key (abs(v - x), v). Smaller keys are better, and the second component resolves ties in favour of the smaller value. heapq.nsmallest picks the k best keys in O(n log k). Because the key fully orders the numbers, the chosen multiset is unique. The selected values come out ordered by closeness, so sort them ascending before printing, as the output format demands.",
+      "code": "import heapq\nn,k,x=map(int,input().split())\na=list(map(int,input().split()))\nbest=heapq.nsmallest(k,a,key=lambda v:(abs(v-x),v))\nprint(' '.join(map(str,sorted(best))))",
+      "time_complexity": "O(n log k + k log k)",
+      "space_complexity": "O(k)"
+    },
+    "test_cases": [
+      {"input": "5 2 6\n1 4 7 9 12", "expected": "4 7", "hidden": false},
+      {"input": "4 2 5\n3 7 4 6", "expected": "4 6", "hidden": false},
+      {"input": "5 3 0\n-4 -2 1 3 5", "expected": "-2 1 3", "hidden": false},
+      {"input": "1 1 100\n5", "expected": "5", "hidden": true},
+      {"input": "4 2 3\n3 3 3 3", "expected": "3 3", "hidden": true},
+      {"input": "4 2 10\n8 12 9 15", "expected": "8 9", "hidden": true},
+      {"input": "5 5 2\n9 1 7 3 5", "expected": "1 3 5 7 9", "hidden": true},
+      {"input": "6 3 -1\n-5 -3 -1 0 2 4", "expected": "-3 -1 0", "hidden": true}
+    ],
+    "tags": ["heap", "sorting", "top-k"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-top-k-elements",
+    "title": "K-th Largest in Every Window",
+    "difficulty": "hard",
+    "estimated_minutes": 30,
+    "body_md": "A sensor produces `n` readings. For every window of `w` consecutive readings, report the **k-th largest** value in that window (k = 1 means the maximum, k = w means the minimum). Duplicates count separately, so in the window `5 5 2` the 2nd largest is `5`.\n\nPrint one answer per window, from the leftmost window to the rightmost.\n\n**Example**\n\nInput:\n```\n5 3 3\n5 1 4 2 6\n```\nOutput:\n```\n1 1 2\n```\nWindows are `[5 1 4]`, `[1 4 2]`, `[4 2 6]`. The 3rd largest (the minimum) of each is 1, 1, 2.",
+    "coding": {
+      "input_format": "Line 1: three integers n, w and k.\nLine 2: n space-separated integers.",
+      "output_format": "One line with n - w + 1 integers separated by single spaces.",
+      "constraints_md": "1 <= k <= w <= n <= 1000\n-10^9 <= value <= 10^9",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Recomputing everything for each window works but repeats a lot of work. Think about what changes when the window slides by one.",
+      "Exactly one value leaves and one value enters. If you keep the window values in sorted order, you can remove and insert in place.",
+      "In a sorted window of size w, the k-th largest sits at a fixed index counted from the end."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Sorted window with binary search",
+      "explanation_md": "Keep the current window in a sorted list. For the first window, sort its w values. The k-th largest of an ascending list of size w is at index w - k. To slide, binary search for one copy of the outgoing value and delete it, then insert the incoming value at its sorted position using insort. Each slide costs O(w) because of list shifting, giving O(n * w) overall, which is fine for the given limits. Duplicates are handled because only one copy is removed.",
+      "code": "import bisect\nn,w,k=map(int,input().split())\na=list(map(int,input().split()))\nwin=sorted(a[:w])\nres=[win[w-k]]\nfor i in range(w,n):\n    win.pop(bisect.bisect_left(win,a[i-w]))\n    bisect.insort(win,a[i])\n    res.append(win[w-k])\nprint(' '.join(map(str,res)))",
+      "time_complexity": "O(n * w)",
+      "space_complexity": "O(w)"
+    },
+    "test_cases": [
+      {"input": "6 3 2\n1 3 -1 -3 5 3", "expected": "1 -1 -1 3", "hidden": false},
+      {"input": "5 2 1\n4 2 12 3 8", "expected": "4 12 12 8", "hidden": false},
+      {"input": "5 3 3\n5 1 4 2 6", "expected": "1 1 2", "hidden": false},
+      {"input": "1 1 1\n7", "expected": "7", "hidden": true},
+      {"input": "4 2 2\n5 5 5 5", "expected": "5 5 5", "hidden": true},
+      {"input": "4 4 2\n10 20 30 40", "expected": "30", "hidden": true},
+      {"input": "6 3 1\n2000000000 1 2 3 4 2000000000", "expected": "2000000000 3 4 2000000000", "hidden": true},
+      {"input": "7 4 2\n3 3 1 2 2 9 -1", "expected": "3 2 2 2", "hidden": true}
+    ],
+    "tags": ["sliding-window", "sorting", "top-k"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-dfs",
+    "title": "Size of a Node's Connected Group",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A network has `n` computers numbered `1..n` and `m` undirected cables. Given a starting computer `s`, count how many computers can receive a message sent from `s`, including `s` itself (messages travel along cables, possibly through other computers).\n\n**Example**\n\nInput:\n```\n5 3\n1 2\n2 3\n4 5\n1\n```\nOutput:\n```\n3\n```\nComputers 1, 2 and 3 are connected to each other. 4 and 5 are in a different group.",
+    "coding": {
+      "input_format": "Line 1: two integers n and m.\nNext m lines: two integers u and v, a cable between u and v.\nLast line: one integer s.",
+      "output_format": "A single integer: the number of computers reachable from s, including s.",
+      "constraints_md": "1 <= n <= 1000\n0 <= m <= 2000\n1 <= u, v, s <= n\nThere are no self-loops.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Store the cables as an adjacency list, adding each edge in both directions.",
+      "Start at s, and keep going deeper into unvisited neighbours. Mark nodes so you never count one twice.",
+      "The answer is the number of nodes marked visited when the search finishes."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "DFS with a visited array",
+      "explanation_md": "Build an adjacency list with both directions for every cable. Run a depth-first search from s using an explicit stack. Mark s visited, then repeatedly pop a node, count it, and push every unvisited neighbour after marking it visited. Marking on push guarantees each node is counted exactly once. When the stack empties, the counter equals the size of s's connected component. The work is proportional to nodes plus edges.",
+      "code": "n,m=map(int,input().split())\nadj=[[] for _ in range(n+1)]\nfor _ in range(m):\n    u,v=map(int,input().split())\n    adj[u].append(v)\n    adj[v].append(u)\ns=int(input())\nseen=[False]*(n+1)\nseen[s]=True\nstack=[s]\ncnt=0\nwhile stack:\n    u=stack.pop()\n    cnt+=1\n    for v in adj[u]:\n        if not seen[v]:\n            seen[v]=True\n            stack.append(v)\nprint(cnt)",
+      "time_complexity": "O(n + m)",
+      "space_complexity": "O(n + m)"
+    },
+    "test_cases": [
+      {"input": "5 3\n1 2\n2 3\n4 5\n1", "expected": "3", "hidden": false},
+      {"input": "4 2\n1 2\n3 4\n3", "expected": "2", "hidden": false},
+      {"input": "6 5\n1 2\n1 3\n2 4\n3 4\n4 5\n4", "expected": "5", "hidden": false},
+      {"input": "1 0\n1", "expected": "1", "hidden": true},
+      {"input": "3 0\n2", "expected": "1", "hidden": true},
+      {"input": "4 3\n1 2\n2 3\n3 4\n4", "expected": "4", "hidden": true},
+      {"input": "5 4\n1 2\n1 3\n1 4\n1 5\n5", "expected": "5", "hidden": true},
+      {"input": "6 3\n1 2\n3 4\n5 6\n6", "expected": "2", "hidden": true}
+    ],
+    "tags": ["dfs", "graph", "connected-component"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-dfs",
+    "title": "Largest Open Room in a Floor Plan",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "A floor plan is a grid where `.` is an open tile and `#` is a wall. Two open tiles belong to the same room if they share a side (up, down, left or right; diagonals do **not** connect). Print the number of tiles in the largest room, or `0` if there are no open tiles.\n\n**Example**\n\nInput:\n```\n3 4\n..#.\n..#.\n#.#.\n```\nOutput:\n```\n5\n```\nThe left room has 5 tiles and the right room has 3 tiles.",
+    "coding": {
+      "input_format": "Line 1: two integers r and c.\nNext r lines: a string of exactly c characters, each '.' or '#'.",
+      "output_format": "A single integer: the size of the largest room (0 if none).",
+      "constraints_md": "1 <= r, c <= 30",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Scan the grid. Each time you meet an open tile you have not visited, you have found a new room.",
+      "From that tile, explore all four neighbours that are open and unvisited, counting tiles as you go.",
+      "Keep the maximum count over all rooms. Remember that an all-wall grid gives 0."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "DFS flood fill over the grid",
+      "explanation_md": "Scan every cell. When an open cell is unvisited, start a depth-first search from it using a stack. Mark cells when they are pushed, pop one at a time, add one to the room size, and push its four open, unvisited neighbours. After the stack empties the room is fully counted, so update the best size. Each cell is pushed at most once, so the running time is linear in the number of cells.",
+      "code": "r,c=map(int,input().split())\ng=[input() for _ in range(r)]\nseen=[[False]*c for _ in range(r)]\nbest=0\nfor i in range(r):\n    for j in range(c):\n        if g[i][j]=='.' and not seen[i][j]:\n            seen[i][j]=True\n            st=[(i,j)]\n            size=0\n            while st:\n                x,y=st.pop()\n                size+=1\n                for dx,dy in ((1,0),(-1,0),(0,1),(0,-1)):\n                    nx=x+dx\n                    ny=y+dy\n                    if 0<=nx<r and 0<=ny<c and g[nx][ny]=='.' and not seen[nx][ny]:\n                        seen[nx][ny]=True\n                        st.append((nx,ny))\n            if size>best:\n                best=size\nprint(best)",
+      "time_complexity": "O(r * c)",
+      "space_complexity": "O(r * c)"
+    },
+    "test_cases": [
+      {"input": "3 4\n..#.\n..#.\n#.#.", "expected": "5", "hidden": false},
+      {"input": "2 2\n#.\n.#", "expected": "1", "hidden": false},
+      {"input": "3 3\n...\n.#.\n...", "expected": "8", "hidden": false},
+      {"input": "1 1\n.", "expected": "1", "hidden": true},
+      {"input": "1 1\n#", "expected": "0", "hidden": true},
+      {"input": "2 3\n###\n###", "expected": "0", "hidden": true},
+      {"input": "2 3\n...\n...", "expected": "6", "hidden": true},
+      {"input": "3 5\n.#...\n.#.#.\n...#.", "expected": "11", "hidden": true}
+    ],
+    "tags": ["dfs", "grid", "flood-fill"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-dfs",
+    "title": "Circular Dependency Check",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "A build system has `n` tasks numbered `1..n`. Each of the `m` lines `u v` means task `u` must run before task `v` (a directed edge `u -> v`). The tasks can all be scheduled only if there is no circular dependency. Print `YES` if the dependencies contain a directed cycle, otherwise print `NO`. A task that depends on itself (`u u`) is a cycle.\n\n**Example**\n\nInput:\n```\n3 3\n1 2\n2 3\n3 1\n```\nOutput:\n```\nYES\n```\nTasks 1, 2 and 3 wait on each other in a loop.",
+    "coding": {
+      "input_format": "Line 1: two integers n and m.\nNext m lines: two integers u and v describing the directed edge u -> v.",
+      "output_format": "YES if the graph has a directed cycle, otherwise NO.",
+      "constraints_md": "1 <= n <= 500\n0 <= m <= 2000\n1 <= u, v <= n\nSelf-loops and repeated edges may appear.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A plain visited flag is not enough: reaching an already visited node does not always mean a cycle (think of a diamond shape).",
+      "Give each node one of three states: not started, currently on the DFS path, and finished.",
+      "A cycle exists exactly when the search reaches a node that is currently on the path."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "DFS with three visit states",
+      "explanation_md": "Use states 0 (unvisited), 1 (on the current DFS path) and 2 (completely explored). When exploring a node, mark it 1. For each outgoing edge, if the target has state 1 we have found a back edge, which means a cycle. If the target is unvisited, recurse. After all neighbours are processed, mark the node 2. Starting a search from every unvisited node covers disconnected graphs. Nodes with state 2 are safe and never revisited, so the run time is linear.",
+      "code": "n,m=map(int,input().split())\nadj=[[] for _ in range(n+1)]\nfor _ in range(m):\n    u,v=map(int,input().split())\n    adj[u].append(v)\nstate=[0]*(n+1)\ndef dfs(u):\n    state[u]=1\n    for v in adj[u]:\n        if state[v]==1:\n            return True\n        if state[v]==0 and dfs(v):\n            return True\n    state[u]=2\n    return False\nfound=False\nfor s in range(1,n+1):\n    if state[s]==0 and dfs(s):\n        found=True\n        break\nprint('YES' if found else 'NO')",
+      "time_complexity": "O(n + m)",
+      "space_complexity": "O(n + m)"
+    },
+    "test_cases": [
+      {"input": "3 3\n1 2\n2 3\n3 1", "expected": "YES", "hidden": false},
+      {"input": "4 4\n1 2\n1 3\n2 4\n3 4", "expected": "NO", "hidden": false},
+      {"input": "3 2\n1 2\n3 2", "expected": "NO", "hidden": false},
+      {"input": "1 1\n1 1", "expected": "YES", "hidden": true},
+      {"input": "1 0", "expected": "NO", "hidden": true},
+      {"input": "5 4\n1 2\n2 3\n4 5\n5 4", "expected": "YES", "hidden": true},
+      {"input": "4 3\n1 2\n2 3\n3 4", "expected": "NO", "hidden": true},
+      {"input": "4 4\n1 2\n2 3\n3 2\n3 4", "expected": "YES", "hidden": true}
+    ],
+    "tags": ["dfs", "directed-graph", "cycle-detection"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-dfs",
+    "title": "Count the Critical Cables",
+    "difficulty": "hard",
+    "estimated_minutes": 30,
+    "body_md": "A network has `n` computers (numbered `1..n`) and `m` undirected cables. A cable is **critical** if removing just that cable increases the number of connected groups of computers. Print how many critical cables the network has. The network may already be split into several groups.\n\n**Example**\n\nInput:\n```\n6 7\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n6 4\n```\nOutput:\n```\n1\n```\nOnly the cable `3 4` links the two triangles; every other cable lies on a loop.",
+    "coding": {
+      "input_format": "Line 1: two integers n and m.\nNext m lines: two integers u and v, an undirected cable.",
+      "output_format": "A single integer: the number of critical cables.",
+      "constraints_md": "1 <= n <= 200\n0 <= m <= 1000\n1 <= u, v <= n\nNo self-loops and no repeated cables.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A critical cable is one that does not lie on any cycle. Think about what a DFS tree edge looks like when the subtree below it has no other way back up.",
+      "Record the discovery time of each node. For each node also track the earliest discovery time reachable from its subtree using at most one non-tree edge.",
+      "A tree edge from u to v is critical when the earliest time reachable from v's subtree is later than the discovery time of u. Skip the edge back to the parent."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "DFS discovery times and low-link values",
+      "explanation_md": "Run DFS and give each node a discovery time tin. Maintain low[u], the smallest discovery time reachable from u's subtree using tree edges downward and at most one back edge. For a neighbour already visited (other than the parent), update low[u] with its tin. After returning from a child v, update low[u] with low[v]. If low[v] is greater than tin[u], nothing in v's subtree can reach u or above except through this edge, so it is critical. Start DFS from every unvisited node.",
+      "code": "n,m=map(int,input().split())\nadj=[[] for _ in range(n+1)]\nfor _ in range(m):\n    u,v=map(int,input().split())\n    adj[u].append(v)\n    adj[v].append(u)\ntin=[0]*(n+1)\nlow=[0]*(n+1)\ntimer=[0]\nbridges=[0]\ndef dfs(u,p):\n    timer[0]+=1\n    tin[u]=timer[0]\n    low[u]=timer[0]\n    for v in adj[u]:\n        if v==p:\n            continue\n        if tin[v]:\n            low[u]=min(low[u],tin[v])\n        else:\n            dfs(v,u)\n            low[u]=min(low[u],low[v])\n            if low[v]>tin[u]:\n                bridges[0]+=1\nfor s in range(1,n+1):\n    if not tin[s]:\n        dfs(s,0)\nprint(bridges[0])",
+      "time_complexity": "O(n + m)",
+      "space_complexity": "O(n + m)"
+    },
+    "test_cases": [
+      {"input": "4 3\n1 2\n2 3\n3 4", "expected": "3", "hidden": false},
+      {"input": "3 3\n1 2\n2 3\n3 1", "expected": "0", "hidden": false},
+      {"input": "6 7\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n6 4", "expected": "1", "hidden": false},
+      {"input": "1 0", "expected": "0", "hidden": true},
+      {"input": "2 1\n1 2", "expected": "1", "hidden": true},
+      {"input": "5 2\n1 2\n4 5", "expected": "2", "hidden": true},
+      {"input": "5 4\n1 2\n1 3\n1 4\n1 5", "expected": "4", "hidden": true},
+      {"input": "7 8\n1 2\n2 3\n3 1\n3 4\n4 5\n5 6\n6 4\n6 7", "expected": "2", "hidden": true}
+    ],
+    "tags": ["dfs", "graph", "bridges"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-level-order-traversal",
+    "title": "Sum of Each Tree Level",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A binary tree is given in level-order as space-separated tokens. Each token is an integer, or `N` for a missing child. The first token is the root. The children of a missing node (`N`) are not listed. Print the sum of the node values on each level, from the root level downward.\n\n**Example**\n\nInput:\n```\n1 2 3 4 5 N 6\n```\nOutput:\n```\n1 5 15\n```\nLevel 1 is `1`, level 2 is `2 3`, level 3 is `4 5 6` (the left child of 3 is missing).",
+    "coding": {
+      "input_format": "A single line of space-separated tokens: integers or N, in level-order. The first token is never N. Trailing N tokens may be present or omitted.",
+      "output_format": "One line with the level sums separated by single spaces, top level first.",
+      "constraints_md": "1 <= number of real nodes <= 1000\n-10^9 <= value <= 10^9\nA level sum can exceed 32 bits, so 64-bit integers are needed in C, C++ and Java.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "First rebuild the tree: process tokens in pairs, giving each real node in order a left token and a right token.",
+      "Traverse with a queue, but handle one whole level at a time.",
+      "Before processing a level, note how many nodes are in it, add their values, and collect their children for the next level."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Breadth-first search by levels",
+      "explanation_md": "First build the tree from the token list: keep a queue of created nodes, and for each node taken from it read the next two tokens as its left and right child, creating nodes only for non-N tokens. Then traverse level by level: keep a list for the current level, add up its values, and collect the children of every node into the next level list. Repeat until a level is empty. Each node is visited once, so the cost is linear.",
+      "code": "t=input().split()\nval=[int(t[0])]\nleft=[-1]\nright=[-1]\nq=[0]\nh=0\ni=1\nwhile h<len(q) and i<len(t):\n    u=q[h]\n    h+=1\n    for side in (0,1):\n        if i<len(t):\n            if t[i]!='N':\n                val.append(int(t[i]))\n                left.append(-1)\n                right.append(-1)\n                idx=len(val)-1\n                if side==0:\n                    left[u]=idx\n                else:\n                    right[u]=idx\n                q.append(idx)\n            i+=1\nlevel=[0]\nres=[]\nwhile level:\n    res.append(sum(val[x] for x in level))\n    nxt=[]\n    for x in level:\n        if left[x]!=-1:\n            nxt.append(left[x])\n        if right[x]!=-1:\n            nxt.append(right[x])\n    level=nxt\nprint(' '.join(map(str,res)))",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "1 2 3 4 5 N 6", "expected": "1 5 15", "hidden": false},
+      {"input": "10", "expected": "10", "hidden": false},
+      {"input": "5 -3 N 4 N", "expected": "5 -3 4", "hidden": false},
+      {"input": "7 N 8 N 9", "expected": "7 8 9", "hidden": true},
+      {"input": "0 0 0 0 0 0 0", "expected": "0 0 0", "hidden": true},
+      {"input": "2000000000 2000000000 2000000000", "expected": "2000000000 4000000000", "hidden": true},
+      {"input": "-1 -2 -3 -4 -5 -6 -7", "expected": "-1 -5 -22", "hidden": true},
+      {"input": "1 2 3 N 4 5 N N N 6 7", "expected": "1 5 9 13", "hidden": true}
+    ],
+    "tags": ["bfs", "binary-tree", "level-order"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-level-order-traversal",
+    "title": "Zigzag Level Printout",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "A binary tree is given in level-order as space-separated tokens, where `N` marks a missing child (the children of a missing node are not listed). Print the tree level by level, one level per line. The root level is printed left to right, the next level right to left, the next left to right again, and so on.\n\n**Example**\n\nInput:\n```\n1 2 3 4 5 N 6\n```\nOutput:\n```\n1\n3 2\n4 5 6\n```",
+    "coding": {
+      "input_format": "A single line of space-separated tokens: integers or N, in level-order. The first token is never N. Trailing N tokens may be present or omitted.",
+      "output_format": "One line per level, values separated by single spaces. Level 1 is left to right, level 2 right to left, alternating.",
+      "constraints_md": "1 <= number of real nodes <= 1000\n-10^9 <= value <= 10^9",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A normal level-order traversal gives each level left to right. Do that first.",
+      "You do not need a special data structure. Just decide per level whether to print its values as collected or reversed.",
+      "Track the level number and reverse the values of every odd-numbered level (counting the root as level 0)."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Level-order BFS with alternating reversal",
+      "explanation_md": "Rebuild the tree from the token list using a queue of created nodes. Then run a level-by-level traversal that always collects each level left to right. Keep a depth counter starting at zero; when the depth is odd, reverse the collected values before printing that line. The children of the level are gathered in normal left-to-right order for the next round, so reversing only affects output, never the traversal. Every node is handled once, giving linear time.",
+      "code": "t=input().split()\nval=[int(t[0])]\nleft=[-1]\nright=[-1]\nq=[0]\nh=0\ni=1\nwhile h<len(q) and i<len(t):\n    u=q[h]\n    h+=1\n    for side in (0,1):\n        if i<len(t):\n            if t[i]!='N':\n                val.append(int(t[i]))\n                left.append(-1)\n                right.append(-1)\n                idx=len(val)-1\n                if side==0:\n                    left[u]=idx\n                else:\n                    right[u]=idx\n                q.append(idx)\n            i+=1\nlevel=[0]\nd=0\nout=[]\nwhile level:\n    vals=[val[x] for x in level]\n    if d%2==1:\n        vals.reverse()\n    out.append(' '.join(map(str,vals)))\n    nxt=[]\n    for x in level:\n        if left[x]!=-1:\n            nxt.append(left[x])\n        if right[x]!=-1:\n            nxt.append(right[x])\n    level=nxt\n    d+=1\nprint('\\n'.join(out))",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "1 2 3 4 5 N 6", "expected": "1\n3 2\n4 5 6", "hidden": false},
+      {"input": "8", "expected": "8", "hidden": false},
+      {"input": "4 2 6 1 3 5 7", "expected": "4\n6 2\n1 3 5 7", "hidden": false},
+      {"input": "1 N 2 N 3 N 4", "expected": "1\n2\n3\n4", "hidden": true},
+      {"input": "1 2 3 4 5 6 7 8 9 10 11 12 13 14 15", "expected": "1\n3 2\n4 5 6 7\n15 14 13 12 11 10 9 8", "hidden": true},
+      {"input": "-1 -2 -3", "expected": "-1\n-3 -2", "hidden": true},
+      {"input": "5 3 N 2 N 1", "expected": "5\n3\n2\n1", "hidden": true},
+      {"input": "1 2 3 N N 4 5", "expected": "1\n3 2\n4 5", "hidden": true}
+    ],
+    "tags": ["bfs", "binary-tree", "zigzag"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-level-order-traversal",
+    "title": "Spread of Values on Each Level",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "A binary tree is given in level-order as space-separated tokens, where `N` marks a missing child (the children of a missing node are not listed). For every level, compute its **spread**: the largest value on that level minus the smallest value on that level. A level with a single node has spread `0`. Print the spreads from the root level downward.\n\n**Example**\n\nInput:\n```\n1 2 3 4 5 N 6\n```\nOutput:\n```\n0 1 2\n```\nLevel 2 holds 2 and 3 (spread 1). Level 3 holds 4, 5, 6 (spread 2).",
+    "coding": {
+      "input_format": "A single line of space-separated tokens: integers or N, in level-order. The first token is never N. Trailing N tokens may be present or omitted.",
+      "output_format": "One line with the spread of each level separated by single spaces, top level first.",
+      "constraints_md": "1 <= number of real nodes <= 1000\n-10^9 <= value <= 10^9\nA spread can reach 2 * 10^9, so 64-bit integers are needed in C, C++ and Java.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Rebuild the tree from the tokens, then traverse it one level at a time with a queue.",
+      "For each level, gather all of its values into a group before deciding anything.",
+      "The spread is the maximum minus the minimum of that group. Use a 64-bit type for the difference."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Level-by-level BFS with max and min",
+      "explanation_md": "Rebuild the tree using a queue: each created node consumes the next two tokens as its children, ignoring N. Then walk level by level. For the current level, collect the values, compute max minus min, and append it to the answer. Gather all children of the level as the next level. A level of one node naturally gives zero because its maximum equals its minimum. Every node is processed once, so the overall time is linear in the number of tokens.",
+      "code": "t=input().split()\nval=[int(t[0])]\nleft=[-1]\nright=[-1]\nq=[0]\nh=0\ni=1\nwhile h<len(q) and i<len(t):\n    u=q[h]\n    h+=1\n    for side in (0,1):\n        if i<len(t):\n            if t[i]!='N':\n                val.append(int(t[i]))\n                left.append(-1)\n                right.append(-1)\n                idx=len(val)-1\n                if side==0:\n                    left[u]=idx\n                else:\n                    right[u]=idx\n                q.append(idx)\n            i+=1\nlevel=[0]\nres=[]\nwhile level:\n    vals=[val[x] for x in level]\n    res.append(max(vals)-min(vals))\n    nxt=[]\n    for x in level:\n        if left[x]!=-1:\n            nxt.append(left[x])\n        if right[x]!=-1:\n            nxt.append(right[x])\n    level=nxt\nprint(' '.join(map(str,res)))",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "1 2 3 4 5 N 6", "expected": "0 1 2", "hidden": false},
+      {"input": "9", "expected": "0", "hidden": false},
+      {"input": "10 -5 20 N N 7 N", "expected": "0 25 0", "hidden": false},
+      {"input": "3 3 3 3 3 3 3", "expected": "0 0 0", "hidden": true},
+      {"input": "1000000000 -1000000000 1000000000", "expected": "0 2000000000", "hidden": true},
+      {"input": "5 1 N 9 N", "expected": "0 0 0", "hidden": true},
+      {"input": "0 -4 6 -9 N N 8", "expected": "0 10 17", "hidden": true},
+      {"input": "2 8 1 4 6 3 7 9", "expected": "0 7 4 0", "hidden": true}
+    ],
+    "tags": ["bfs", "binary-tree", "level-order"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-level-order-traversal",
+    "title": "Level Order from Preorder and Inorder",
+    "difficulty": "hard",
+    "estimated_minutes": 30,
+    "body_md": "A binary tree with `n` **distinct** integer values is described by its preorder traversal (root, left, right) and its inorder traversal (left, root, right). Reconstruct the tree and print its level-order traversal (level by level, each level left to right).\n\n**Example**\n\nInput:\n```\n5\n1 2 4 5 3\n4 2 5 1 3\n```\nOutput:\n```\n1 2 3 4 5\n```\nThe root is 1. Inorder shows 4 2 5 on its left and 3 on its right. Node 2 has children 4 and 5.",
+    "coding": {
+      "input_format": "Line 1: integer n.\nLine 2: n distinct integers, the preorder traversal.\nLine 3: the same n integers, the inorder traversal.",
+      "output_format": "One line with the n values in level-order, separated by single spaces.",
+      "constraints_md": "1 <= n <= 500\n-10^9 <= value <= 10^9\nAll values are distinct and the two traversals describe one valid tree.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "The first value of a preorder range is always the root of that subtree.",
+      "Find the root inside the inorder list: everything to its left is the left subtree and everything to its right is the right subtree. A map from value to inorder position avoids repeated searching.",
+      "Build recursively, consuming the preorder list from left to right (build the left subtree before the right). Then traverse the finished tree with a queue."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Rebuild recursively, then BFS",
+      "explanation_md": "Store each value's position in the inorder list in a dictionary. Build recursively over an inorder range: the next unused preorder value is the root; its inorder position splits the range into left and right parts. Build the left part first, then the right, because preorder lists the left subtree before the right. Finally run a standard queue-based BFS from the root, appending values as nodes are dequeued, which yields the level-order sequence. The dictionary makes the whole process linear.",
+      "code": "n=int(input())\npre=list(map(int,input().split()))\nino=list(map(int,input().split()))\npos={v:i for i,v in enumerate(ino)}\nidx=[0]\ndef build(lo,hi):\n    if lo>hi:\n        return None\n    v=pre[idx[0]]\n    idx[0]+=1\n    m=pos[v]\n    l=build(lo,m-1)\n    r=build(m+1,hi)\n    return (v,l,r)\nroot=build(0,n-1)\nq=[root]\nres=[]\nh=0\nwhile h<len(q):\n    v,l,r=q[h]\n    h+=1\n    res.append(v)\n    if l:\n        q.append(l)\n    if r:\n        q.append(r)\nprint(' '.join(map(str,res)))",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "5\n1 2 4 5 3\n4 2 5 1 3", "expected": "1 2 3 4 5", "hidden": false},
+      {"input": "6\n10 5 3 8 20 30\n3 5 8 10 20 30", "expected": "10 5 20 3 8 30", "hidden": false},
+      {"input": "3\n3 2 1\n1 2 3", "expected": "3 2 1", "hidden": false},
+      {"input": "1\n7\n7", "expected": "7", "hidden": true},
+      {"input": "3\n1 2 3\n1 2 3", "expected": "1 2 3", "hidden": true},
+      {"input": "4\n-1 -2 -3 -4\n-2 -1 -4 -3", "expected": "-1 -2 -3 -4", "hidden": true},
+      {"input": "5\n9 4 6 8 2\n4 6 9 2 8", "expected": "9 4 8 6 2", "hidden": true},
+      {"input": "5\n1 2 3 4 5\n2 4 3 1 5", "expected": "1 2 5 3 4", "hidden": true}
+    ],
+    "tags": ["bfs", "binary-tree", "tree-construction"]
+  }
+]

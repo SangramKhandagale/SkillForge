@@ -53,7 +53,13 @@ export async function buildMyPlan(
       if (SUBJECT_SET.has(k) && (v === "low" || v === "high")) emphasis[k] = v;
     }
   }
-
+  // company-type weights only apply to subjects already in the plan (they never add subjects)
+  const typeEmphasis: Record<string, Emphasis> = {};
+  if (ex.type_emphasis && typeof ex.type_emphasis === "object" && !Array.isArray(ex.type_emphasis)) {
+    for (const [k, v] of Object.entries(ex.type_emphasis as Record<string, unknown>)) {
+      if (SUBJECT_SET.has(k) && (v === "low" || v === "high")) typeEmphasis[k] = v;
+    }
+  }
   if (terms.length === 0 || !Number.isInteger(daysLeft) || !Number.isInteger(dailyMinutes)) {
     return { error: "Your query is missing details. Please run it again." };
   }
@@ -81,7 +87,7 @@ export async function buildMyPlan(
     daysLeft,
     dailyMinutes,
     level,
-    emphasis,
+       emphasis: { ...typeEmphasis, ...emphasis },
   });
   if (plan.days.length === 0) {
     return { error: "Your time is too short to fit any topic. Try more days or more hours." };

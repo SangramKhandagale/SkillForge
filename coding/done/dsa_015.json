@@ -1,0 +1,470 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-quick-sort",
+    "title": "Single Lomuto Partition Step",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "Quick Sort is built on a **partition** step. Implement one pass of the Lomuto partition scheme on the whole array.\n\nRules:\n- The pivot is the **last** element.\n- Keep an index `i` (starting at -1). Scan `j` from the first element to the second last. If `a[j] <= pivot`, increase `i` by 1 and swap `a[i]` with `a[j]`.\n- After the scan, swap `a[i+1]` with the pivot (the last element). The pivot now sits at index `i+1`.\n\nPrint the array after this single partition, then the final index (0-based) of the pivot.\n\n**Example**\n\nInput:\n```\n6\n3 8 2 5 1 4\n```\nOutput:\n```\n3 2 1 4 8 5\n3\n```\nThe pivot 4 ends at index 3; the values 3, 2, 1 are on its left and 8, 5 on its right.",
+    "coding": {
+      "input_format": "Line 1: integer n, the number of elements.\nLine 2: n space-separated integers.",
+      "output_format": "Line 1: the n integers after one partition, separated by single spaces.\nLine 2: the 0-based index of the pivot after partitioning.",
+      "constraints_md": "- 1 <= n <= 1000\n- -10^9 <= a[i] <= 10^9\n- Elements equal to the pivot go to the left side (condition is `<=`).",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Follow the rules literally and simulate them on the example first; there is no recursion in this problem.",
+      "The index i marks the end of the region that holds values <= pivot. Each time you find such a value, it is swapped into that region.",
+      "Do not forget the final swap that moves the pivot from the last position to i+1."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "One Lomuto pass",
+      "explanation_md": "Take the last element as the pivot and keep a boundary index `i` that marks the end of the region of values less than or equal to the pivot. Scan every element before the pivot. Whenever a value is `<=` the pivot, advance the boundary and swap that value into the region. After the scan, swap the pivot with the element just after the boundary, which puts it in its final sorted position. The pivot index is `i+1`. One pass visits each element once, so the work is linear and no extra array is needed.",
+      "code": "n = int(input())\na = list(map(int, input().split()))\np = a[n - 1]\ni = -1\nfor j in range(n - 1):\n    if a[j] <= p:\n        i += 1\n        a[i], a[j] = a[j], a[i]\na[i + 1], a[n - 1] = a[n - 1], a[i + 1]\nprint(*a)\nprint(i + 1)\n",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "6\n3 8 2 5 1 4", "expected": "3 2 1 4 8 5\n3", "hidden": false},
+      {"input": "1\n7", "expected": "7\n0", "hidden": false},
+      {"input": "4\n5 5 5 5", "expected": "5 5 5 5\n3", "hidden": false},
+      {"input": "5\n1 2 3 4 5", "expected": "1 2 3 4 5\n4", "hidden": true},
+      {"input": "5\n5 4 3 2 1", "expected": "1 4 3 2 5\n0", "hidden": true},
+      {"input": "5\n-3 4 -3 0 -1", "expected": "-3 -3 -1 0 4\n2", "hidden": true},
+      {"input": "2\n9 2", "expected": "2 9\n0", "hidden": true},
+      {"input": "4\n2 9 1 2", "expected": "2 1 2 9\n2", "hidden": true}
+    ],
+    "tags": ["quick-sort", "partition", "arrays"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-quick-sort",
+    "title": "Kth Smallest by Partitioning",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "Given an array and an integer `k`, print the **k-th smallest** element (1-based) of the array when it is sorted in ascending order. Duplicates count separately.\n\nThe intended technique is **quickselect**: partition around a pivot, and then continue only in the side that contains position `k`, instead of sorting everything.\n\n**Example**\n\nInput:\n```\n5 2\n7 1 5 3 9\n```\nSorted array is `1 3 5 7 9`, so the 2nd smallest is:\n```\n3\n```",
+    "coding": {
+      "input_format": "Line 1: two integers n and k.\nLine 2: n space-separated integers.",
+      "output_format": "A single integer: the k-th smallest element.",
+      "constraints_md": "- 1 <= k <= n <= 2000\n- -10^12 <= a[i] <= 10^12 (use 64-bit integers)\n- The array may contain duplicates and may already be sorted.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "After one partition, the pivot is at its final sorted position m. Compare m with k-1 (0-based target).",
+      "If m equals the target you are done; otherwise only one side of the pivot can still contain the answer, so narrow the range to that side.",
+      "Use `<=` when comparing with the pivot so arrays with many equal values still make progress."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Quickselect",
+      "explanation_md": "Work on a range `[lo, hi]` and partition it with the last element as pivot. After partitioning, the pivot sits at its final sorted index `m`. If `m` equals `k-1`, that value is the answer. If `m` is smaller, the answer lies to the right, so set `lo = m+1`; otherwise set `hi = m-1`. Only one side is explored each round, so the average cost is linear, although a sorted input with this pivot choice degrades to quadratic, which is fine for the given limits.",
+      "code": "n, k = map(int, input().split())\na = list(map(int, input().split()))\nlo, hi = 0, n - 1\nt = k - 1\nwhile True:\n    p = a[hi]\n    i = lo - 1\n    for j in range(lo, hi):\n        if a[j] <= p:\n            i += 1\n            a[i], a[j] = a[j], a[i]\n    a[i + 1], a[hi] = a[hi], a[i + 1]\n    m = i + 1\n    if m == t:\n        print(a[m])\n        break\n    elif m < t:\n        lo = m + 1\n    else:\n        hi = m - 1\n",
+      "time_complexity": "O(n) average, O(n^2) worst case",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "5 2\n7 1 5 3 9", "expected": "3", "hidden": false},
+      {"input": "1 1\n42", "expected": "42", "hidden": false},
+      {"input": "5 3\n2 2 2 2 2", "expected": "2", "hidden": false},
+      {"input": "6 6\n10 -5 3 8 -5 0", "expected": "10", "hidden": true},
+      {"input": "6 1\n10 -5 3 8 -5 0", "expected": "-5", "hidden": true},
+      {"input": "7 4\n1 2 3 4 5 6 7", "expected": "4", "hidden": true},
+      {"input": "7 4\n7 6 5 4 3 2 1", "expected": "4", "hidden": true},
+      {"input": "5 4\n3000000000 -3000000000 0 3000000000 1", "expected": "3000000000", "hidden": true}
+    ],
+    "tags": ["quick-sort", "quickselect", "partition"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-quick-sort",
+    "title": "Counting Comparisons in Quick Sort",
+    "difficulty": "medium",
+    "estimated_minutes": 25,
+    "body_md": "Consider this Quick Sort on an array `a`:\n\n- `sort(lo, hi)`: if `lo >= hi`, return.\n- Pivot is `a[hi]`. Let `i = lo - 1`. For `j` from `lo` to `hi - 1`: **compare** `a[j]` with the pivot (this counts as one comparison); if `a[j] <= pivot`, increase `i` and swap `a[i]`, `a[j]`.\n- Swap `a[i+1]` with `a[hi]`; let `m = i + 1`.\n- Call `sort(lo, m-1)` and then `sort(m+1, hi)`.\n\nPrint the total number of comparisons made while sorting the whole array.\n\n**Example**\n\nInput:\n```\n3\n3 1 2\n```\nThe first partition makes 2 comparisons and places the pivot 2 at index 1. Both sides have one element, so no more comparisons.\n\nOutput:\n```\n2\n```",
+    "coding": {
+      "input_format": "Line 1: integer n.\nLine 2: n space-separated integers.",
+      "output_format": "A single integer: the total number of comparisons.",
+      "constraints_md": "- 1 <= n <= 2000\n- -10^9 <= a[i] <= 10^9\n- The answer is at most n*(n-1)/2, which fits in 64 bits.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A partition on a range of size s always makes exactly s-1 comparisons, no matter what the values are.",
+      "So you must still actually run the partitions, because the values decide where the pivot lands and how the range splits.",
+      "Use an explicit stack of (lo, hi) ranges to avoid deep recursion on sorted input."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Simulate with an explicit stack",
+      "explanation_md": "Simulate the algorithm exactly as described, but replace recursion by a stack of `(lo, hi)` ranges so that sorted input of size 2000 cannot overflow the call stack. For each range with at least two elements, run the Lomuto partition, add `hi - lo` to the comparison counter, and push the two sub-ranges on either side of the pivot's final index. The counter after the stack empties is the answer. The worst case is a sorted array, giving n(n-1)/2 comparisons.",
+      "code": "n = int(input())\na = list(map(int, input().split()))\ncount = 0\nstack = [(0, n - 1)]\nwhile stack:\n    lo, hi = stack.pop()\n    if lo >= hi:\n        continue\n    p = a[hi]\n    i = lo - 1\n    for j in range(lo, hi):\n        count += 1\n        if a[j] <= p:\n            i += 1\n            a[i], a[j] = a[j], a[i]\n    a[i + 1], a[hi] = a[hi], a[i + 1]\n    m = i + 1\n    stack.append((lo, m - 1))\n    stack.append((m + 1, hi))\nprint(count)\n",
+      "time_complexity": "O(n^2) worst case, O(n log n) average",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "3\n3 1 2", "expected": "2", "hidden": false},
+      {"input": "1\n5", "expected": "0", "hidden": false},
+      {"input": "5\n1 2 3 4 5", "expected": "10", "hidden": false},
+      {"input": "5\n5 4 3 2 1", "expected": "10", "hidden": true},
+      {"input": "4\n7 7 7 7", "expected": "6", "hidden": true},
+      {"input": "2\n2 1", "expected": "1", "hidden": true},
+      {"input": "7\n4 2 6 1 3 5 7", "expected": "15", "hidden": true},
+      {"input": "5\n2 2 1 1 3", "expected": "8", "hidden": true}
+    ],
+    "tags": ["quick-sort", "worst-case", "simulation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-quick-sort",
+    "title": "Recursion Depth of Quick Sort",
+    "difficulty": "hard",
+    "estimated_minutes": 35,
+    "body_md": "Take the Quick Sort below, which uses the last element as pivot with the Lomuto partition:\n\n- `sort(lo, hi)`: if `lo > hi` (empty range), return.\n- Partition `a[lo..hi]` with pivot `a[hi]`: `i = lo - 1`; for `j` in `lo..hi-1`, if `a[j] <= pivot` then `i += 1` and swap `a[i]`, `a[j]`; finally swap `a[i+1]` and `a[hi]`, and let `m = i + 1`.\n- Call `sort(lo, m-1)` and `sort(m+1, hi)`.\n\nThe **depth** of a call is 1 for the first call on the whole array, and a call made from a call of depth `d` has depth `d + 1`. Only calls on **non-empty** ranges count. Print the maximum depth reached.\n\nThis is the number of stack frames Quick Sort needs, which is why a bad pivot choice is dangerous.\n\n**Example**\n\nInput:\n```\n5\n1 2 3 4 5\n```\nEach partition removes just the pivot (the largest value) and leaves the rest as one range, so the depths are 1, 2, 3, 4, 5.\n\nOutput:\n```\n5\n```",
+    "coding": {
+      "input_format": "Line 1: integer n.\nLine 2: n space-separated integers.",
+      "output_format": "A single integer: the maximum recursion depth.",
+      "constraints_md": "- 1 <= n <= 2000\n- -10^9 <= a[i] <= 10^9\n- Duplicates are possible; values equal to the pivot go to the left side.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "You must actually perform the partitions, since the depth depends on where each pivot lands.",
+      "Keep a stack whose entries are (lo, hi, depth). When you split a range, both children get depth + 1.",
+      "Skip empty ranges before updating the maximum, and remember that a single-element range still counts as depth."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Stack simulation tracking depth",
+      "explanation_md": "Simulate Quick Sort with an explicit stack so that deep recursion on sorted input is not a problem. Each stack entry stores a range and its depth. Pop an entry; if the range is empty skip it, otherwise update the best depth, run the Lomuto partition and push the left and right sub-ranges with depth plus one. The maximum depth seen is printed. A sorted or all-equal array of size n gives depth n, while a well balanced split gives about log n, which shows the difference between worst and typical behaviour.",
+      "code": "n = int(input())\na = list(map(int, input().split()))\nbest = 0\nstack = [(0, n - 1, 1)]\nwhile stack:\n    lo, hi, d = stack.pop()\n    if lo > hi:\n        continue\n    if d > best:\n        best = d\n    p = a[hi]\n    i = lo - 1\n    for j in range(lo, hi):\n        if a[j] <= p:\n            i += 1\n            a[i], a[j] = a[j], a[i]\n    a[i + 1], a[hi] = a[hi], a[i + 1]\n    m = i + 1\n    stack.append((lo, m - 1, d + 1))\n    stack.append((m + 1, hi, d + 1))\nprint(best)\n",
+      "time_complexity": "O(n^2) worst case, O(n log n) average",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "5\n1 2 3 4 5", "expected": "5", "hidden": false},
+      {"input": "1\n9", "expected": "1", "hidden": false},
+      {"input": "3\n3 1 2", "expected": "2", "hidden": false},
+      {"input": "4\n6 6 6 6", "expected": "4", "hidden": true},
+      {"input": "7\n4 2 6 1 3 5 7", "expected": "5", "hidden": true},
+      {"input": "5\n2 2 1 1 3", "expected": "4", "hidden": true},
+      {"input": "5\n5 4 3 2 1", "expected": "5", "hidden": true},
+      {"input": "7\n4 1 3 2 6 7 5", "expected": "4", "hidden": true}
+    ],
+    "tags": ["quick-sort", "recursion", "worst-case"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-xor-problems",
+    "title": "Find the Unpaired Value",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "An array has an odd number of elements. Every value appears **exactly twice**, except one value that appears exactly once. Find the value that appears once.\n\nUse the fact that `x ^ x = 0` and `x ^ 0 = x`, so equal values cancel when combined with XOR.\n\n**Example**\n\nInput:\n```\n5\n4 1 2 1 2\n```\nOutput:\n```\n4\n```",
+    "coding": {
+      "input_format": "Line 1: odd integer n.\nLine 2: n space-separated integers.",
+      "output_format": "A single integer: the value that appears once.",
+      "constraints_md": "- 1 <= n <= 100001, n is odd\n- -10^12 <= a[i] <= 10^12 (use 64-bit integers)\n- Exactly one value appears once; all others appear exactly twice.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "What is the result of XOR-ing a number with itself?",
+      "XOR is commutative and associative, so the order of the elements does not matter.",
+      "XOR all elements together; the pairs vanish."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "XOR cancellation",
+      "explanation_md": "XOR has two useful properties: a value XOR itself is zero, and a value XOR zero is the value. It is also commutative and associative, so the elements can be combined in any order. Start with an accumulator of 0 and XOR every element into it. Each value that appears twice cancels itself, and only the single unpaired value remains. This needs one pass and no extra memory, unlike a counting dictionary or sorting.",
+      "code": "n = int(input())\na = list(map(int, input().split()))\nr = 0\nfor v in a:\n    r ^= v\nprint(r)\n",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "5\n4 1 2 1 2", "expected": "4", "hidden": false},
+      {"input": "1\n9", "expected": "9", "hidden": false},
+      {"input": "3\n7 -3 7", "expected": "-3", "hidden": false},
+      {"input": "5\n0 5 5 8 8", "expected": "0", "hidden": true},
+      {"input": "7\n10 20 30 10 20 30 99", "expected": "99", "hidden": true},
+      {"input": "3\n4000000000 4000000000 6", "expected": "6", "hidden": true},
+      {"input": "5\n-1 -1 -2 -2 -5", "expected": "-5", "hidden": true},
+      {"input": "7\n8 6 8 7 6 7 -100000000000", "expected": "-100000000000", "hidden": true}
+    ],
+    "tags": ["xor", "bit-manipulation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-xor-problems",
+    "title": "Two Unpaired Values",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "In an array, every value appears exactly twice except for **two different values**, each of which appears exactly once. Find these two values and print them in ascending order.\n\nHint on the idea: if you XOR everything you get `x ^ y` of the two unpaired values `x` and `y`. They differ in at least one bit; use that bit to split the array into two groups.\n\n**Example**\n\nInput:\n```\n6\n1 2 1 3 2 5\n```\nOutput:\n```\n3 5\n```",
+    "coding": {
+      "input_format": "Line 1: even integer n.\nLine 2: n space-separated integers.",
+      "output_format": "The two unpaired values in ascending order, separated by one space.",
+      "constraints_md": "- 2 <= n <= 100000, n is even\n- -10^12 <= a[i] <= 10^12 (use 64-bit integers)\n- Exactly two distinct values appear once; every other value appears exactly twice.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "XOR of the whole array equals x ^ y, where x and y are the two answers. It is not zero because x != y.",
+      "Pick any bit that is set in x ^ y. One answer has this bit set and the other does not.",
+      "Split the array by this bit. Each group then contains one unpaired value and complete pairs, which you can solve with plain XOR."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "XOR and split by a differing bit",
+      "explanation_md": "XOR of all elements gives `x ^ y` for the two unpaired values. Since x and y differ, this value is nonzero, so it has at least one set bit; take the lowest one with `t & -t`. Every element either has this bit or not. Equal values always land in the same group, so pairs stay together and cancel, while x and y fall into different groups. XOR-ing each group separately yields x and y. Finally print them in ascending order.",
+      "code": "n = int(input())\na = list(map(int, input().split()))\nt = 0\nfor v in a:\n    t ^= v\nbit = t & -t\nx = 0\ny = 0\nfor v in a:\n    if v & bit:\n        x ^= v\n    else:\n        y ^= v\nif x > y:\n    x, y = y, x\nprint(x, y)\n",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "6\n1 2 1 3 2 5", "expected": "3 5", "hidden": false},
+      {"input": "2\n8 3", "expected": "3 8", "hidden": false},
+      {"input": "4\n-1 4 6 4", "expected": "-1 6", "hidden": false},
+      {"input": "6\n10 20 10 30 20 40", "expected": "30 40", "hidden": true},
+      {"input": "8\n1 1 2 2 3 3 4 5", "expected": "4 5", "hidden": true},
+      {"input": "4\n0 7 7 9", "expected": "0 9", "hidden": true},
+      {"input": "6\n-4 -4 -7 -8 9 9", "expected": "-8 -7", "hidden": true},
+      {"input": "6\n5000000000 7 7 -5000000000 9 9", "expected": "-5000000000 5000000000", "hidden": true}
+    ],
+    "tags": ["xor", "bit-manipulation", "arrays"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-xor-problems",
+    "title": "Count Subarrays With Target XOR",
+    "difficulty": "medium",
+    "estimated_minutes": 25,
+    "body_md": "Given an array of non-negative integers and a target `k`, count the contiguous subarrays whose XOR of all elements equals exactly `k`.\n\nHint on the idea: define the prefix XOR `P[i]` as the XOR of the first `i` elements. The XOR of the subarray from index `i` to `j-1` equals `P[i] ^ P[j]`.\n\n**Example**\n\nInput:\n```\n4 6\n4 2 2 6\n```\nThe subarrays with XOR 6 are `[4,2]`, `[2,2,6]` and `[6]`.\n\nOutput:\n```\n3\n```",
+    "coding": {
+      "input_format": "Line 1: two integers n and k.\nLine 2: n space-separated non-negative integers.",
+      "output_format": "A single integer: the number of subarrays with XOR equal to k.",
+      "constraints_md": "- 1 <= n <= 100000\n- 0 <= a[i], k < 2^40 (use 64-bit integers)\n- Subarrays must be non-empty and contiguous.\n- The answer can be as large as n*(n+1)/2, which needs 64 bits.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "If P[i] ^ P[j] = k, then P[i] = P[j] ^ k, because XOR can be undone by XOR-ing again.",
+      "Scan from left to right, keeping the prefix XOR so far and a count of how many times each earlier prefix value occurred.",
+      "Include the empty prefix 0 in the counts before you start, otherwise subarrays that start at index 0 are missed."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Prefix XOR with a hash map",
+      "explanation_md": "Let `x` be the running prefix XOR. A subarray ending at the current element has XOR `k` exactly when some earlier prefix equals `x ^ k`. Keep a dictionary counting earlier prefix values, starting with the empty prefix `0` counted once. For each element, update `x`, add the count of `x ^ k` to the answer, then record `x` in the dictionary. Counting the lookup before inserting the current prefix avoids pairing a prefix with itself. One pass with constant-time dictionary operations gives linear time.",
+      "code": "n, k = map(int, input().split())\na = list(map(int, input().split()))\ncnt = {0: 1}\nx = 0\nres = 0\nfor v in a:\n    x ^= v\n    res += cnt.get(x ^ k, 0)\n    cnt[x] = cnt.get(x, 0) + 1\nprint(res)\n",
+      "time_complexity": "O(n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "4 6\n4 2 2 6", "expected": "3", "hidden": false},
+      {"input": "1 5\n5", "expected": "1", "hidden": false},
+      {"input": "3 0\n1 1 1", "expected": "2", "hidden": false},
+      {"input": "3 7\n1 2 3", "expected": "0", "hidden": true},
+      {"input": "5 0\n0 0 0 0 0", "expected": "15", "hidden": true},
+      {"input": "5 3\n1 2 3 0 3", "expected": "6", "hidden": true},
+      {"input": "4 1\n1 1 1 1", "expected": "6", "hidden": true},
+      {"input": "4 4294967296\n4294967296 1 1 4294967296", "expected": "4", "hidden": true}
+    ],
+    "tags": ["xor", "prefix-xor", "hashing"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-xor-problems",
+    "title": "Largest Subarray XOR",
+    "difficulty": "hard",
+    "estimated_minutes": 40,
+    "body_md": "Given an array of non-negative integers, find the **maximum XOR value** over all non-empty contiguous subarrays.\n\nThe XOR of a subarray equals `P[i] ^ P[j]` for two different prefix positions `i < j` of the prefix XOR array `P` (where `P[0] = 0`). So the task is to find the largest XOR of any two entries of `P`.\n\n**Example**\n\nInput:\n```\n3\n8 1 2\n```\nSubarray XORs: `8, 1, 2, 9, 3, 11`. The maximum is:\n```\n11\n```",
+    "coding": {
+      "input_format": "Line 1: integer n.\nLine 2: n space-separated non-negative integers.",
+      "output_format": "A single integer: the maximum subarray XOR.",
+      "constraints_md": "- 1 <= n <= 100000\n- 0 <= a[i] < 2^40 (use 64-bit integers)\n- An O(n^2) solution will be too slow for the largest inputs.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Build the prefix XOR array of n+1 values; the answer is the maximum XOR of any pair of them.",
+      "To maximise a XOR, you want the highest bits to differ. Decide the answer bit by bit from the highest bit down.",
+      "At each bit, ask: is there a pair whose XOR can match the answer built so far with this bit also set? Compare only the bits processed so far (use a mask or a binary trie)."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Greedy bit by bit on prefix XORs",
+      "explanation_md": "Compute all prefix XORs, including the empty prefix 0. A subarray XOR is the XOR of two prefixes, so we need the maximum XOR over pairs. Build the answer from the highest bit downward. At each bit, keep only the prefix bits seen so far (via a mask) in a set and try the candidate answer with this bit set. If some prefix p has `p ^ candidate` also in the set, the candidate is reachable, so keep it. Each bit costs one pass, giving O(n * bits) time.",
+      "code": "n = int(input())\na = list(map(int, input().split()))\npre = [0]\nx = 0\nfor v in a:\n    x ^= v\n    pre.append(x)\nans = 0\nmask = 0\nfor b in range(40, -1, -1):\n    mask |= (1 << b)\n    seen = set()\n    for p in pre:\n        seen.add(p & mask)\n    cand = ans | (1 << b)\n    for q in seen:\n        if (q ^ cand) in seen:\n            ans = cand\n            break\nprint(ans)\n",
+      "time_complexity": "O(n * B), B = 41 bits",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "3\n8 1 2", "expected": "11", "hidden": false},
+      {"input": "1\n5", "expected": "5", "hidden": false},
+      {"input": "4\n1 1 1 1", "expected": "1", "hidden": false},
+      {"input": "5\n3 10 5 25 2", "expected": "30", "hidden": true},
+      {"input": "3\n0 0 0", "expected": "0", "hidden": true},
+      {"input": "2\n6 4", "expected": "6", "hidden": true},
+      {"input": "3\n549755813888 1 549755813888", "expected": "549755813889", "hidden": true},
+      {"input": "6\n5 1 6 2 4 3", "expected": "7", "hidden": true}
+    ],
+    "tags": ["xor", "prefix-xor", "bit-manipulation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-subsets-permutations",
+    "title": "Count Subsets With Given Sum",
+    "difficulty": "easy",
+    "estimated_minutes": 15,
+    "body_md": "You are given `n` non-negative integers and a target sum `S`. Count how many subsets (chosen by **position**, so equal values at different positions are different elements) have a sum exactly equal to `S`. The empty subset has sum 0 and counts when `S = 0`.\n\n**Example**\n\nInput:\n```\n4 5\n1 2 3 4\n```\nThe subsets with sum 5 are `{1,4}` and `{2,3}`.\n\nOutput:\n```\n2\n```",
+    "coding": {
+      "input_format": "Line 1: two integers n and S.\nLine 2: n space-separated non-negative integers.",
+      "output_format": "A single integer: the number of subsets with sum S.",
+      "constraints_md": "- 1 <= n <= 20\n- 0 <= a[i] <= 1000, 0 <= S <= 20000\n- Zeros and equal values are allowed and count as separate elements.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "For each element there are two choices: include it or skip it. That gives 2^n subsets in total, which is small for n <= 20.",
+      "Either recurse over positions carrying the current sum, or loop over bitmasks from 0 to 2^n - 1.",
+      "Remember that zeros can be included or skipped freely, and each choice is a different subset."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Include or skip recursion",
+      "explanation_md": "Walk through the array position by position and, at each position, branch into two cases: include the element or leave it out. Carry the running sum, and when all positions have been decided, count one if the sum equals the target. Because the choice is made per position, equal values and zeros naturally produce separate subsets. The recursion tree has 2^n leaves, which is fine for n up to 20. Depth is only n, so recursion is safe.",
+      "code": "n, s = map(int, input().split())\na = list(map(int, input().split()))\n\ndef go(i, total):\n    if i == n:\n        return 1 if total == s else 0\n    return go(i + 1, total) + go(i + 1, total + a[i])\n\nprint(go(0, 0))\n",
+      "time_complexity": "O(2^n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "4 5\n1 2 3 4", "expected": "2", "hidden": false},
+      {"input": "1 0\n0", "expected": "2", "hidden": false},
+      {"input": "3 0\n5 5 5", "expected": "1", "hidden": false},
+      {"input": "5 4\n2 2 2 2 2", "expected": "10", "hidden": true},
+      {"input": "4 3\n0 0 1 2", "expected": "4", "hidden": true},
+      {"input": "3 10\n1 2 3", "expected": "0", "hidden": true},
+      {"input": "4 6\n3 1 2 0", "expected": "2", "hidden": true},
+      {"input": "5 15\n1 2 3 4 5", "expected": "1", "hidden": true}
+    ],
+    "tags": ["subsets", "backtracking", "recursion"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-subsets-permutations",
+    "title": "All Distinct Rearrangements of a Word",
+    "difficulty": "medium",
+    "estimated_minutes": 25,
+    "body_md": "Given a word of lowercase letters (letters may repeat), print **every distinct rearrangement** of its letters in lexicographic (dictionary) order, one per line. A rearrangement that can be formed in several ways must be printed only once.\n\n**Example**\n\nInput:\n```\naab\n```\nOutput:\n```\naab\naba\nbaa\n```",
+    "coding": {
+      "input_format": "A single line containing the word.",
+      "output_format": "All distinct rearrangements in lexicographic order, one per line.",
+      "constraints_md": "- 1 <= length of word <= 8\n- Only lowercase letters a-z.\n- The input word may be in any order.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Count how many times each letter occurs instead of working with positions; this avoids duplicate results.",
+      "Build the answer one position at a time. At each position try each letter that still has a remaining count, in alphabetical order.",
+      "If you try letters in alphabetical order, the output comes out already sorted, so no final sort is needed."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Backtracking over letter counts",
+      "explanation_md": "Count the occurrences of each letter and sort the distinct letters. Build the arrangement position by position: at each step loop over the distinct letters in alphabetical order, pick one that still has a positive count, decrease its count, recurse, then restore it. Because each letter value is tried once per position rather than each occurrence, duplicates are never generated. Trying letters in sorted order also produces the results in lexicographic order. When the arrangement reaches the word length, it is saved.",
+      "code": "s = input().strip()\ncnt = {}\nfor ch in s:\n    cnt[ch] = cnt.get(ch, 0) + 1\nletters = sorted(cnt)\nn = len(s)\nres = []\ncur = []\n\ndef go():\n    if len(cur) == n:\n        res.append(''.join(cur))\n        return\n    for c in letters:\n        if cnt[c] > 0:\n            cnt[c] -= 1\n            cur.append(c)\n            go()\n            cur.pop()\n            cnt[c] += 1\n\ngo()\nprint('\\n'.join(res))\n",
+      "time_complexity": "O(n * number of distinct rearrangements)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "abc", "expected": "abc\nacb\nbac\nbca\ncab\ncba", "hidden": false},
+      {"input": "a", "expected": "a", "hidden": false},
+      {"input": "aab", "expected": "aab\naba\nbaa", "hidden": false},
+      {"input": "aaa", "expected": "aaa", "hidden": true},
+      {"input": "ab", "expected": "ab\nba", "hidden": true},
+      {"input": "abb", "expected": "abb\nbab\nbba", "hidden": true},
+      {"input": "cba", "expected": "abc\nacb\nbac\nbca\ncab\ncba", "hidden": true},
+      {"input": "aabb", "expected": "aabb\nabab\nabba\nbaab\nbaba\nbbaa", "hidden": true}
+    ],
+    "tags": ["permutations", "backtracking", "duplicates"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-subsets-permutations",
+    "title": "Divisible Combinations Without Repeats",
+    "difficulty": "medium",
+    "estimated_minutes": 30,
+    "body_md": "You are given `n` integers (duplicates allowed), a size `k` and a number `m`. Print every **distinct combination** of exactly `k` values whose sum is divisible by `m`.\n\n- A combination is written in non-decreasing order.\n- Two combinations are the same if they contain the same values, even if taken from different positions. Print each only once.\n- Print combinations in lexicographic order, one per line, values separated by single spaces.\n- If there is no such combination, print `-1`.\n\n**Example**\n\nInput:\n```\n4 2 3\n1 2 3 4\n```\nPairs and sums: `1 2`=3, `1 3`=4, `1 4`=5, `2 3`=5, `2 4`=6, `3 4`=7. The sums divisible by 3 are 3 and 6.\n\nOutput:\n```\n1 2\n2 4\n```",
+    "coding": {
+      "input_format": "Line 1: three integers n, k and m.\nLine 2: n space-separated integers.",
+      "output_format": "Each valid combination on its own line, or the single number -1.",
+      "constraints_md": "- 1 <= k <= n <= 12\n- 1 <= m <= 100\n- -1000 <= a[i] <= 1000\n- A sum is divisible by m when it is a multiple of m (0 and negative multiples count).",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Sort the array first. Then choosing elements left to right with an increasing start index already gives non-decreasing combinations in lexicographic order.",
+      "To avoid duplicates, at one level of the recursion never pick the same value twice as the 'next element': skip index i if i is greater than the start index and a[i] equals a[i-1].",
+      "Carry the running sum, and test divisibility only once the combination has exactly k values."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Sorted backtracking with duplicate skipping",
+      "explanation_md": "Sort the numbers, then build combinations by choosing indices in increasing order, with a start index that moves forward after each pick. To avoid repeated value combinations, skip an element at a given depth when it equals the previous element and is not the first candidate at that depth. Once k values are chosen, check whether the running sum is divisible by m and store the line if so. Because the array is sorted and loops go left to right, results appear in lexicographic order. If nothing was stored, print -1.",
+      "code": "n, k, m = map(int, input().split())\na = sorted(map(int, input().split()))\nres = []\ncur = []\n\ndef go(start, total):\n    if len(cur) == k:\n        if total % m == 0:\n            res.append(' '.join(map(str, cur)))\n        return\n    for i in range(start, n):\n        if i > start and a[i] == a[i - 1]:\n            continue\n        cur.append(a[i])\n        go(i + 1, total + a[i])\n        cur.pop()\n\ngo(0, 0)\nprint('\\n'.join(res) if res else -1)\n",
+      "time_complexity": "O(C(n, k) * k)",
+      "space_complexity": "O(k)"
+    },
+    "test_cases": [
+      {"input": "4 2 3\n1 2 3 4", "expected": "1 2\n2 4", "hidden": false},
+      {"input": "1 1 5\n5", "expected": "5", "hidden": false},
+      {"input": "3 2 2\n2 2 2", "expected": "2 2", "hidden": false},
+      {"input": "4 2 7\n1 2 3 4", "expected": "3 4", "hidden": true},
+      {"input": "3 3 10\n1 2 3", "expected": "-1", "hidden": true},
+      {"input": "5 2 2\n1 1 3 3 2", "expected": "1 1\n1 3\n3 3", "hidden": true},
+      {"input": "4 1 3\n3 -3 6 4", "expected": "-3\n3\n6", "hidden": true},
+      {"input": "5 3 3\n0 0 0 1 2", "expected": "0 0 0\n0 1 2", "hidden": true}
+    ],
+    "tags": ["combinations", "backtracking", "duplicates"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-subsets-permutations",
+    "title": "K-th Distinct Arrangement",
+    "difficulty": "hard",
+    "estimated_minutes": 40,
+    "body_md": "A word of lowercase letters (repeats allowed) has some number of **distinct rearrangements**. Sort them in lexicographic order and print the one at position `K` (1-based), **without generating all of them**.\n\nFor example, the word `aab` has the distinct rearrangements `aab`, `aba`, `baa`, so for `K = 2` the answer is `aba`.\n\nHint on the idea: for a chosen first letter, the number of rearrangements that start with it can be counted with a multinomial formula `(remaining)! / (c1! * c2! * ...)` where `ci` are the remaining letter counts.\n\n**Example**\n\nInput:\n```\naab\n2\n```\nOutput:\n```\naba\n```",
+    "coding": {
+      "input_format": "Line 1: the word.\nLine 2: the integer K.",
+      "output_format": "The K-th distinct rearrangement in lexicographic order.",
+      "constraints_md": "- 1 <= length of word <= 12\n- Only lowercase letters a-z.\n- 1 <= K <= number of distinct rearrangements of the word (K is always valid).\n- The number of rearrangements can reach 12! = 479001600, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Decide the answer one position at a time, trying the smallest available letter first.",
+      "For a candidate letter, count how many rearrangements start with it (use the multinomial count of the remaining letters). If K is at most that count, the letter is chosen; otherwise subtract the count from K and try the next letter.",
+      "Update the letter counts when you choose a letter, and restore them if the letter is rejected."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Counting with multinomials",
+      "explanation_md": "Build the answer left to right. For each position, try the distinct remaining letters in alphabetical order. Temporarily use one copy of the letter and count how many arrangements the remaining letters can form, which is `(rem-1)!` divided by the factorials of the remaining counts. If K is within this count, the letter is fixed; otherwise subtract the count from K, restore the letter and try the next one. Since whole blocks of arrangements are skipped by counting, nothing is enumerated, so the work is tiny even for 12 letters.",
+      "code": "from math import factorial\n\ns = input().strip()\nK = int(input())\ncnt = {}\nfor ch in s:\n    cnt[ch] = cnt.get(ch, 0) + 1\nletters = sorted(cnt)\nn = len(s)\nres = []\nfor pos in range(n):\n    rem = n - pos\n    for c in letters:\n        if cnt[c] == 0:\n            continue\n        cnt[c] -= 1\n        ways = factorial(rem - 1)\n        for d in letters:\n            ways //= factorial(cnt[d])\n        if K <= ways:\n            res.append(c)\n            break\n        K -= ways\n        cnt[c] += 1\nprint(''.join(res))\n",
+      "time_complexity": "O(n * 26 * 26)",
+      "space_complexity": "O(26)"
+    },
+    "test_cases": [
+      {"input": "abc\n4", "expected": "bca", "hidden": false},
+      {"input": "a\n1", "expected": "a", "hidden": false},
+      {"input": "aab\n2", "expected": "aba", "hidden": false},
+      {"input": "aabb\n5", "expected": "baba", "hidden": true},
+      {"input": "aaaaabbbbb\n252", "expected": "bbbbbaaaaa", "hidden": true},
+      {"input": "cba\n1", "expected": "abc", "hidden": true},
+      {"input": "abcd\n24", "expected": "dcba", "hidden": true},
+      {"input": "aabbc\n30", "expected": "cbbaa", "hidden": true}
+    ],
+    "tags": ["permutations", "counting", "duplicates"]
+  }
+]

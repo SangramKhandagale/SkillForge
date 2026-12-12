@@ -1,0 +1,468 @@
+[
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-time-complexity",
+    "title": "Steps Taken by a Pair-Checking Loop",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A program compares every pair of items in a list of size `n` using this pseudocode:\n\n```\nfor i from 0 to n-1:\n    for j from i+1 to n-1:\n        compare(i, j)\n```\n\nGiven `n`, print how many times `compare` is called. `n` can be very large, so running the loops directly is too slow.\n\n**Example:** for `n = 4`, the inner loop runs 3, 2, 1 and 0 times, so the answer is `6`.",
+    "coding": {
+      "input_format": "Line 1: a single integer n.",
+      "output_format": "A single integer: the number of calls to compare.",
+      "constraints_md": "- 1 <= n <= 10^9\n- The answer can exceed 32 bits, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Write down how many times the inner loop runs for each value of i.",
+      "You are adding the whole numbers from 0 up to n-1.",
+      "Use the closed formula for the sum of consecutive integers instead of a loop."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Arithmetic series formula",
+      "explanation_md": "The inner loop runs n-1 times when i is 0, then n-2 times, and so on down to zero. The total is therefore the sum of all whole numbers from 0 to n-1, which equals n(n-1)/2. Evaluating this formula takes constant time, while simulating the loops would take quadratic time and be far too slow for large n. In Java, C or C++, store n in a 64-bit type before multiplying to avoid overflow.",
+      "code": "n = int(input())\nprint(n * (n - 1) // 2)",
+      "time_complexity": "O(1)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "4", "expected": "6", "hidden": false},
+      {"input": "1", "expected": "0", "hidden": false},
+      {"input": "5", "expected": "10", "hidden": false},
+      {"input": "2", "expected": "1", "hidden": true},
+      {"input": "10", "expected": "45", "hidden": true},
+      {"input": "65537", "expected": "2147516416", "hidden": true},
+      {"input": "100000", "expected": "4999950000", "hidden": true},
+      {"input": "1000000000", "expected": "499999999500000000", "hidden": true}
+    ],
+    "tags": ["complexity", "math"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-time-complexity",
+    "title": "Work Done by a Doubling Loop",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "Consider this pseudocode:\n\n```\ni = 1\nwhile i <= n:\n    for j from 1 to i:\n        work()\n    i = i * 2\n```\n\nGiven `n`, print the total number of calls to `work`.\n\n**Example:** for `n = 5`, `i` takes the values 1, 2 and 4, so `work` is called `1 + 2 + 4 = 7` times.",
+    "coding": {
+      "input_format": "Line 1: a single integer n.",
+      "output_format": "A single integer: the total number of calls to work.",
+      "constraints_md": "- 1 <= n <= 10^18\n- Use 64-bit integers for n, i and the total.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "How many different values can i take before it passes n?",
+      "You do not need to run the inner loop. Its cost is simply i."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Simulate only the outer loop",
+      "explanation_md": "The outer loop doubles i each time, so it runs only about log2(n) times, which is at most 60 iterations here. The inner loop always performs exactly i calls, so we add i to the total instead of looping. The result is a geometric series that stays below 2n. This shows why the original pseudocode is linear in n, not n log n: the last term is as large as all the earlier terms combined.",
+      "code": "n = int(input())\ni = 1\ntotal = 0\nwhile i <= n:\n    total += i\n    i *= 2\nprint(total)",
+      "time_complexity": "O(log n)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "5", "expected": "7", "hidden": false},
+      {"input": "1", "expected": "1", "hidden": false},
+      {"input": "8", "expected": "15", "hidden": false},
+      {"input": "2", "expected": "3", "hidden": true},
+      {"input": "7", "expected": "7", "hidden": true},
+      {"input": "1024", "expected": "2047", "hidden": true},
+      {"input": "3000000000", "expected": "4294967295", "hidden": true},
+      {"input": "1000000000000000000", "expected": "1152921504606846975", "hidden": true}
+    ],
+    "tags": ["complexity", "loops"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-time-complexity",
+    "title": "Largest Input That Fits the Time Budget",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "An algorithm performs exactly `a*n*n + b*n` operations on an input of size `n`. You can afford at most `T` operations.\n\nPrint the largest whole number `n >= 0` that stays within the budget.\n\n**Example:** for `a = 2, b = 3, T = 100`: `n = 6` needs `72 + 18 = 90` operations, while `n = 7` needs `98 + 21 = 119`. The answer is `6`.",
+    "coding": {
+      "input_format": "Line 1: three space-separated integers a, b and T.",
+      "output_format": "A single integer: the largest valid n.",
+      "constraints_md": "- 1 <= a <= 10^6\n- 0 <= b <= 10^6\n- 0 <= T <= 10^18\n- Use 64-bit integers. Intermediate products can exceed 64 bits, so in Java, C or C++ compare using division or a wider type.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "If some n fits the budget, every smaller n also fits.",
+      "That yes/no pattern lets you binary search on n.",
+      "Since a is at least 1, n can never be larger than 10^9."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Binary search on the input size",
+      "explanation_md": "The operation count only increases as n grows, so the values of n split into a fitting block followed by a non-fitting block. Binary search finds the boundary. We keep lo as a value known to fit (0 always does) and hi as a value known not to fit. Because a is at least 1 and T is at most 10^18, n = 10^9 + 1 is always too large. About thirty halving steps are enough to reach adjacent values.",
+      "code": "a, b, t = map(int, input().split())\nlo, hi = 0, 10**9 + 1\nwhile hi - lo > 1:\n    mid = (lo + hi) // 2\n    if a * mid * mid + b * mid <= t:\n        lo = mid\n    else:\n        hi = mid\nprint(lo)",
+      "time_complexity": "O(log T)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "2 3 100", "expected": "6", "hidden": false},
+      {"input": "5 5 9", "expected": "0", "hidden": false},
+      {"input": "1 1 30", "expected": "5", "hidden": false},
+      {"input": "1 0 0", "expected": "0", "hidden": true},
+      {"input": "3 0 12", "expected": "2", "hidden": true},
+      {"input": "1 0 999999999999999999", "expected": "999999999", "hidden": true},
+      {"input": "1 0 1000000000000000000", "expected": "1000000000", "hidden": true},
+      {"input": "1000000 1000000 1000000000000000000", "expected": "999999", "hidden": true}
+    ],
+    "tags": ["complexity", "binary-search"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-time-complexity",
+    "title": "Total Steps of a Skipping Inner Loop",
+    "difficulty": "hard",
+    "estimated_minutes": 35,
+    "body_md": "Consider this pseudocode:\n\n```\nfor i from 1 to n:\n    j = i\n    while j <= n:\n        work()\n        j = j + i\n```\n\nGiven `n`, print the exact number of calls to `work`. `n` can be as large as `10^12`, so even one loop over all values of `i` is too slow.\n\n**Example:** for `n = 6`, the inner loop runs `6, 3, 2, 1, 1, 1` times, so the answer is `14`.",
+    "coding": {
+      "input_format": "Line 1: a single integer n.",
+      "output_format": "A single integer: the total number of calls to work.",
+      "constraints_md": "- 1 <= n <= 10^12\n- The answer exceeds 32 bits for large n, so use 64-bit integers.\n- An O(n) solution is too slow for the largest allowed n.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "For a fixed i, the inner loop runs n // i times.",
+      "Count pairs (i, k) of positive integers with i * k <= n. The picture is symmetric in i and k.",
+      "In every such pair at least one of i or k is at most the square root of n. Take care not to count pairs twice."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Symmetry up to the square root",
+      "explanation_md": "The answer is the sum of n // i over all i, which equals the number of pairs (i, k) with i * k <= n. Let r be the integer square root of n. Every valid pair has i <= r or k <= r. Counting pairs with i <= r gives the sum of n // i up to r, and counting pairs with k <= r gives the same amount. Pairs with both values at most r were counted twice, and there are exactly r * r of them, so subtract that.",
+      "code": "from math import isqrt\n\nn = int(input())\nr = isqrt(n)\ns = 0\nfor i in range(1, r + 1):\n    s += n // i\nprint(2 * s - r * r)",
+      "time_complexity": "O(sqrt(n))",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "6", "expected": "14", "hidden": false},
+      {"input": "1", "expected": "1", "hidden": false},
+      {"input": "10", "expected": "27", "hidden": false},
+      {"input": "2", "expected": "3", "hidden": true},
+      {"input": "4", "expected": "8", "hidden": true},
+      {"input": "100", "expected": "482", "hidden": true},
+      {"input": "1000000", "expected": "13970034", "hidden": true},
+      {"input": "1000000000", "expected": "20877697634", "hidden": true}
+    ],
+    "tags": ["complexity", "math"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-binary-search",
+    "title": "Count Readings Below a Limit",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A sensor log stores `n` readings in non-decreasing order. Given a limit `x`, print how many readings are **strictly less** than `x`.\n\nAim for a solution that searches in logarithmic time.\n\n**Example:** for readings `1 3 3 7 9` and `x = 3`, only the reading `1` is below the limit, so the answer is `1`.",
+    "coding": {
+      "input_format": "Line 1: integer n.\nLine 2: n space-separated integers in non-decreasing order.\nLine 3: integer x.",
+      "output_format": "A single integer: the number of readings strictly less than x.",
+      "constraints_md": "- 1 <= n <= 100000\n- -10^9 <= reading, x <= 10^9",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "The count equals the index of the first reading that is not less than x.",
+      "Allow the answer to be n, for the case where every reading is below x.",
+      "When the middle reading equals x, keep searching to the left."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Lower bound search",
+      "explanation_md": "Because the readings are sorted, all values below x form a block at the start. Its length equals the first index holding a value of at least x. We search the half-open range from 0 to n, so that n is a possible answer. If the middle value is smaller than x, the boundary lies to its right. Otherwise the middle position may itself be the boundary, so it becomes the new upper limit. The loop ends when both limits meet.",
+      "code": "n = int(input())\na = list(map(int, input().split()))\nx = int(input())\nlo, hi = 0, n\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if a[mid] < x:\n        lo = mid + 1\n    else:\n        hi = mid\nprint(lo)",
+      "time_complexity": "O(n) to read input, O(log n) to search",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "5\n1 3 3 7 9\n3", "expected": "1", "hidden": false},
+      {"input": "4\n2 4 6 8\n10", "expected": "4", "hidden": false},
+      {"input": "6\n-9 -4 -4 0 2 2\n-4", "expected": "1", "hidden": false},
+      {"input": "1\n5\n5", "expected": "0", "hidden": true},
+      {"input": "1\n5\n6", "expected": "1", "hidden": true},
+      {"input": "5\n7 7 7 7 7\n7", "expected": "0", "hidden": true},
+      {"input": "5\n7 7 7 7 7\n8", "expected": "5", "hidden": true},
+      {"input": "3\n10 20 30\n5", "expected": "0", "hidden": true}
+    ],
+    "tags": ["binary-search", "arrays"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-binary-search",
+    "title": "Exam Scores Inside a Band",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "You have `n` scores sorted in non-decreasing order and `q` queries. Each query gives a band `L R`. For every query, print how many scores `s` satisfy `L <= s <= R`.\n\n**Example:** for scores `1 3 3 7 9`, the band `3 7` contains `3, 3, 7`, so the answer is `3`. The band `4 6` contains nothing, so the answer is `0`.",
+    "coding": {
+      "input_format": "Line 1: two integers n and q.\nLine 2: n space-separated integers in non-decreasing order.\nNext q lines: two integers L and R.",
+      "output_format": "q lines, one count per query, in the order given.",
+      "constraints_md": "- 1 <= n, q <= 100000\n- -10^9 <= score, L, R <= 10^9\n- L <= R",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Scanning all scores for every query is too slow.",
+      "Find where the band starts and where it ends in the sorted list.",
+      "You need the first index with a value >= L and the first index with a value > R."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Two boundary searches",
+      "explanation_md": "The scores inside a band are always next to each other in a sorted list. The block starts at the first position whose value is at least L and stops just before the first position whose value is greater than R. Subtracting the two positions gives the count, including all duplicates at either end. Python's bisect module provides both searches: bisect_left for the start and bisect_right for the end. Each query then costs only logarithmic time.",
+      "code": "from bisect import bisect_left, bisect_right\n\nn, q = map(int, input().split())\na = list(map(int, input().split()))\nfor _ in range(q):\n    l, r = map(int, input().split())\n    print(bisect_right(a, r) - bisect_left(a, l))",
+      "time_complexity": "O(n + q log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "5 2\n1 3 3 7 9\n3 7\n4 6", "expected": "3\n0", "hidden": false},
+      {"input": "6 3\n-8 -3 -3 0 4 4\n-3 0\n-10 10\n5 9", "expected": "3\n6\n0", "hidden": false},
+      {"input": "7 2\n1 2 4 4 4 6 8\n4 4\n3 7", "expected": "3\n4", "hidden": false},
+      {"input": "1 1\n5\n5 5", "expected": "1", "hidden": true},
+      {"input": "4 2\n2 2 2 2\n2 2\n3 3", "expected": "4\n0", "hidden": true},
+      {"input": "5 2\n10 20 30 40 50\n10 10\n50 50", "expected": "1\n1", "hidden": true},
+      {"input": "3 2\n1 5 9\n-5 0\n10 20", "expected": "0\n0", "hidden": true},
+      {"input": "2 1\n-1000000000 1000000000\n-1000000000 1000000000", "expected": "2", "hidden": true}
+    ],
+    "tags": ["binary-search", "queries"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-binary-search",
+    "title": "First Day the Savings Reach the Goal",
+    "difficulty": "medium",
+    "estimated_minutes": 20,
+    "body_md": "You deposit a positive amount into a jar on each of `n` days. For each of `q` goals, print the first day (numbered from 1) on which the total saved so far is **at least** the goal. Print `-1` if the goal is never reached.\n\n**Example:** deposits `5 2 8 1` give running totals `5, 7, 15, 16`. The goal `8` is first reached on day `3`.",
+    "coding": {
+      "input_format": "Line 1: two integers n and q.\nLine 2: n space-separated positive integers, the daily deposits.\nNext q lines: one integer each, a goal.",
+      "output_format": "q lines, each with a day number or -1.",
+      "constraints_md": "- 1 <= n, q <= 100000\n- 1 <= deposit <= 2*10^9\n- 1 <= goal <= 10^15\n- Running totals exceed 32 bits, so use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "Compute the total saved after each day once, before answering any goal.",
+      "Since every deposit is positive, these totals are strictly increasing.",
+      "Search the totals for the first one that is not smaller than the goal."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Prefix sums with binary search",
+      "explanation_md": "First build the list of running totals. Every deposit is positive, so this list is strictly increasing and can be binary searched. For each goal, bisect_left returns the position of the first total that is greater than or equal to the goal. Add one to convert the position into a day number. If the position equals n, even the final total is too small, so print -1. This avoids adding the deposits again for every goal.",
+      "code": "from bisect import bisect_left\n\nn, q = map(int, input().split())\np = []\ns = 0\nfor d in map(int, input().split()):\n    s += d\n    p.append(s)\nfor _ in range(q):\n    i = bisect_left(p, int(input()))\n    print(i + 1 if i < n else -1)",
+      "time_complexity": "O(n + q log n)",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "4 3\n5 2 8 1\n5\n8\n17", "expected": "1\n3\n-1", "hidden": false},
+      {"input": "3 3\n4 4 4\n4\n5\n12", "expected": "1\n2\n3", "hidden": false},
+      {"input": "4 2\n3 9 2 6\n12\n13", "expected": "2\n3", "hidden": false},
+      {"input": "1 2\n10\n10\n11", "expected": "1\n-1", "hidden": true},
+      {"input": "5 2\n1 1 1 1 1\n1\n5", "expected": "1\n5", "hidden": true},
+      {"input": "3 2\n2000000000 2000000000 2000000000\n4000000000\n6000000000", "expected": "2\n3", "hidden": true},
+      {"input": "2 1\n1 100\n2", "expected": "2", "hidden": true},
+      {"input": "3 1\n7 1 1\n10", "expected": "-1", "hidden": true}
+    ],
+    "tags": ["binary-search", "prefix-sum"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-binary-search",
+    "title": "Earliest Finish for the Badge Printers",
+    "difficulty": "hard",
+    "estimated_minutes": 35,
+    "body_md": "An event has `n` badge printers working in parallel. Printer `i` first warms up for `w` seconds, then produces one badge every `t` seconds. Its first badge is ready at time `w + t`.\n\nAll printers start at time 0. Print the smallest time `T` by which at least `m` badges are ready in total.\n\n**Example:** with `m = 5` and printers `(w=0, t=2)` and `(w=3, t=1)`: by time 6 they have made `3 + 3 = 6` badges, but by time 5 only `2 + 2 = 4`. The answer is `6`.",
+    "coding": {
+      "input_format": "Line 1: two integers n and m.\nNext n lines: two integers w and t for one printer.",
+      "output_format": "A single integer: the earliest time T.",
+      "constraints_md": "- 1 <= n <= 100000\n- 1 <= m <= 10^9\n- 0 <= w <= 10^9\n- 1 <= t <= 10^9\n- The answer can exceed 32 bits, so use 64-bit integers. Stop adding badge counts once they reach m to avoid overflow.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "For a fixed time T, how many badges has one printer finished?",
+      "If m badges are ready by time T, they are also ready at any later time.",
+      "Binary search on T. A single printer working alone gives a safe upper limit."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Binary search on the answer",
+      "explanation_md": "By time T, a printer with T greater than w has finished (T - w) // t badges, and otherwise none. The total never decreases as T grows, so we can binary search for the first time that reaches m. Time 0 is never enough. The smallest value of w + t * m over all printers is always enough, because that printer alone would finish the job. The check stops early once m badges are counted, which also keeps the sum small.",
+      "code": "n, m = map(int, input().split())\nk = [tuple(map(int, input().split())) for _ in range(n)]\n\ndef enough(T):\n    total = 0\n    for w, t in k:\n        if T > w:\n            total += (T - w) // t\n            if total >= m:\n                return True\n    return False\n\nlo = 0\nhi = min(w + t * m for w, t in k)\nwhile hi - lo > 1:\n    mid = (lo + hi) // 2\n    if enough(mid):\n        hi = mid\n    else:\n        lo = mid\nprint(hi)",
+      "time_complexity": "O(n log A), where A is the upper limit on time",
+      "space_complexity": "O(n)"
+    },
+    "test_cases": [
+      {"input": "2 5\n0 2\n3 1", "expected": "6", "hidden": false},
+      {"input": "1 4\n5 3", "expected": "17", "hidden": false},
+      {"input": "3 7\n1 2\n4 1\n0 5", "expected": "7", "hidden": false},
+      {"input": "1 1\n0 1", "expected": "1", "hidden": true},
+      {"input": "3 6\n0 4\n0 4\n0 4", "expected": "8", "hidden": true},
+      {"input": "2 3\n100 1\n0 10", "expected": "30", "hidden": true},
+      {"input": "2 10\n2 5\n2 5", "expected": "27", "hidden": true},
+      {"input": "1 1000000000\n1000000000 1000000000", "expected": "1000000001000000000", "hidden": true}
+    ],
+    "tags": ["binary-search", "search-on-answer"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-dynamic-arrays",
+    "title": "Capacity After a Series of Appends",
+    "difficulty": "easy",
+    "estimated_minutes": 10,
+    "body_md": "A dynamic array starts empty with capacity `c`. Whenever an element is appended while the array is full, the capacity doubles before the element is stored.\n\nGiven `c` and `n`, print the capacity after `n` appends.\n\n**Example:** for `c = 1` and `n = 5`, the capacity grows `1 -> 2 -> 4 -> 8`, so the answer is `8`.",
+    "coding": {
+      "input_format": "Line 1: two space-separated integers c and n.",
+      "output_format": "A single integer: the final capacity.",
+      "constraints_md": "- 1 <= c <= 10^9\n- 0 <= n <= 10^9\n- The result can approach 2*10^9. Using 64-bit integers is safest.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "The capacity only changes when the number of elements would exceed it.",
+      "Keep doubling until the capacity can hold all n elements. You do not need to simulate each append."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Double until it fits",
+      "explanation_md": "After n appends the array must hold n elements. The capacity starts at c and can only change by doubling, which happens only when more room is needed. So the final capacity is the first value in the sequence c, 2c, 4c and so on that is at least n. A short loop finds it in about thirty steps at most. If n is already no larger than c, including when n is zero, the capacity never changes.",
+      "code": "c, n = map(int, input().split())\nwhile c < n:\n    c *= 2\nprint(c)",
+      "time_complexity": "O(log n)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "1 5", "expected": "8", "hidden": false},
+      {"input": "4 4", "expected": "4", "hidden": false},
+      {"input": "3 13", "expected": "24", "hidden": false},
+      {"input": "1 0", "expected": "1", "hidden": true},
+      {"input": "4 5", "expected": "8", "hidden": true},
+      {"input": "1 1", "expected": "1", "hidden": true},
+      {"input": "10 0", "expected": "10", "hidden": true},
+      {"input": "1 1000000000", "expected": "1073741824", "hidden": true}
+    ],
+    "tags": ["dynamic-array", "simulation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-dynamic-arrays",
+    "title": "Copies Made While the Array Grows",
+    "difficulty": "medium",
+    "estimated_minutes": 15,
+    "body_md": "A dynamic array starts with capacity 1. When you append to a full array, it allocates a new block whose capacity is `g` times the old one and **copies every existing element** into it.\n\nGiven `n` appends and growth factor `g`, print the total number of element copies. Storing the newly appended element does not count as a copy.\n\n**Example:** for `n = 5, g = 2`, resizes happen when the array holds 1, 2 and 4 elements, so there are `1 + 2 + 4 = 7` copies.",
+    "coding": {
+      "input_format": "Line 1: two space-separated integers n and g.",
+      "output_format": "A single integer: the total number of element copies.",
+      "constraints_md": "- 1 <= n <= 10^12\n- 2 <= g <= 10\n- Use 64-bit integers.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A resize copies as many elements as the old capacity.",
+      "Jump from one resize to the next instead of simulating every append.",
+      "A resize from capacity cap happens only if more than cap elements are appended."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Jump between resizes",
+      "explanation_md": "The array is full at a resize, so the number of elements copied equals the old capacity. A resize from capacity cap happens only when n is strictly greater than cap. Starting at 1, we add the current capacity to the answer and multiply it by g while it is smaller than n. The number of iterations is logarithmic, even for a trillion appends. The strict comparison matters: filling the array exactly does not trigger another resize.",
+      "code": "n, g = map(int, input().split())\ncap = 1\ncopies = 0\nwhile cap < n:\n    copies += cap\n    cap *= g\nprint(copies)",
+      "time_complexity": "O(log n)",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "5 2", "expected": "7", "hidden": false},
+      {"input": "10 3", "expected": "13", "hidden": false},
+      {"input": "1 2", "expected": "0", "hidden": false},
+      {"input": "2 2", "expected": "1", "hidden": true},
+      {"input": "4 2", "expected": "3", "hidden": true},
+      {"input": "9 2", "expected": "15", "hidden": true},
+      {"input": "9 3", "expected": "4", "hidden": true},
+      {"input": "1000000000000 2", "expected": "1099511627775", "hidden": true}
+    ],
+    "tags": ["dynamic-array", "amortized"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-dynamic-arrays",
+    "title": "A Stack Array That Grows and Shrinks",
+    "difficulty": "medium",
+    "estimated_minutes": 25,
+    "body_md": "Simulate a dynamic array used as a stack. It starts with size 0 and capacity 1.\n\n- `push x`: if `size == capacity`, first double the capacity, copying all `size` elements. Then add `x` at the end.\n- `pop`: if the array is empty, do nothing. Otherwise remove the last element. Then, if `capacity > 1` and `size <= capacity // 4`, halve the capacity, copying the remaining `size` elements.\n\nAfter all operations, report the size, the capacity, the total copies and the contents.\n\n**Example:** `push 1`, `push 2`, `push 3`, `pop` ends with size 2, capacity 4 and 3 copies. The contents are `1 2`.",
+    "coding": {
+      "input_format": "Line 1: integer q, the number of operations.\nNext q lines: either 'push x' or 'pop'.",
+      "output_format": "Line 1: size, capacity and total copies, separated by spaces.\nLine 2: the elements from first to last separated by spaces, or EMPTY if there are none.",
+      "constraints_md": "- 1 <= q <= 100000\n- -10^9 <= x <= 10^9",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "You only need to track the capacity as a number, alongside a normal list of elements.",
+      "Check for a full array before pushing, but check for shrinking after popping.",
+      "A pop on an empty array must change nothing at all."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Direct simulation",
+      "explanation_md": "Keep the elements in a list and store the capacity and copy count separately. Before a push, a full array doubles its capacity and adds the current size to the copy count. After a successful pop, the array halves its capacity if it is at most one quarter full, adding the remaining size to the count. Shrinking at one quarter instead of one half prevents repeated resizing when pushes and pops alternate near a boundary. Each operation takes amortized constant time.",
+      "code": "q = int(input())\na = []\ncap = 1\ncopies = 0\nfor _ in range(q):\n    op = input().split()\n    if op[0] == 'push':\n        if len(a) == cap:\n            copies += len(a)\n            cap *= 2\n        a.append(int(op[1]))\n    elif a:\n        a.pop()\n        if cap > 1 and len(a) <= cap // 4:\n            cap //= 2\n            copies += len(a)\nprint(len(a), cap, copies)\nprint(' '.join(map(str, a)) if a else 'EMPTY')",
+      "time_complexity": "O(q)",
+      "space_complexity": "O(q)"
+    },
+    "test_cases": [
+      {"input": "4\npush 1\npush 2\npush 3\npop", "expected": "2 4 3\n1 2", "hidden": false},
+      {"input": "9\npush 1\npush 2\npush 3\npush 4\npush 5\npop\npop\npop\npop", "expected": "1 2 10\n1", "hidden": false},
+      {"input": "1\npop", "expected": "0 1 0\nEMPTY", "hidden": false},
+      {"input": "2\npush -5\npop", "expected": "0 1 0\nEMPTY", "hidden": true},
+      {"input": "4\npush 7\npush 7\npop\npop", "expected": "0 1 1\nEMPTY", "hidden": true},
+      {"input": "3\npop\npush -2\npush -2", "expected": "2 2 1\n-2 -2", "hidden": true},
+      {"input": "5\npush 3\npush 4\npush 5\npop\npush 6", "expected": "3 4 3\n3 4 6", "hidden": true},
+      {"input": "6\npush 1\npush 2\npush 3\npush 4\npush 5\npush 6", "expected": "6 8 7\n1 2 3 4 5 6", "hidden": true}
+    ],
+    "tags": ["dynamic-array", "stack", "simulation"]
+  },
+  {
+    "kind": "coding",
+    "topic_slug": "dsa-dynamic-arrays",
+    "title": "Smallest Starting Capacity Within a Copy Budget",
+    "difficulty": "hard",
+    "estimated_minutes": 35,
+    "body_md": "A dynamic array starts with capacity `c`. Appending to a full array doubles the capacity and copies every existing element. You will append exactly `n` elements and can afford at most `B` element copies.\n\nPrint the smallest starting capacity `c >= 1` that stays within the budget.\n\n**Example:** for `n = 10, B = 5`, starting with `c = 5` causes one resize with 5 copies. Every smaller capacity needs more than 5 copies, so the answer is `5`.",
+    "coding": {
+      "input_format": "Line 1: two space-separated integers n and B.",
+      "output_format": "A single integer: the smallest valid starting capacity.",
+      "constraints_md": "- 1 <= n <= 10^12\n- 0 <= B <= 10^12\n- Use 64-bit integers, and avoid overflow when trying large powers of two.",
+      "setup_sql": null,
+      "languages": ["python", "java", "c", "cpp"]
+    },
+    "hints": [
+      "A larger starting capacity does not always mean fewer copies, so check that assumption before searching on c.",
+      "Fix the number of resizes k instead. What is the smallest c that holds n elements after k doublings?",
+      "With k resizes the copies total c * (2^k - 1). Only about 40 values of k matter."
+    ],
+    "solution": {
+      "language": "python",
+      "approach_title": "Enumerate the number of resizes",
+      "explanation_md": "The copy count is not monotonic in c, so binary searching on the capacity is wrong. Instead, choose the number of doublings k. To hold n elements we need c times 2^k to be at least n, so the smallest candidate is the ceiling of n / 2^k. With at most k resizes, the copies are no more than c times (2^k - 1). Keep the smallest candidate within budget. Starting with c = n needs no copies, so an answer always exists.",
+      "code": "n, b = map(int, input().split())\nbest = n\nfor k in range(61):\n    p = 1 << k\n    c = (n + p - 1) // p\n    if c * (p - 1) <= b:\n        best = min(best, c)\nprint(best)",
+      "time_complexity": "O(1), a fixed 61 iterations",
+      "space_complexity": "O(1)"
+    },
+    "test_cases": [
+      {"input": "10 5", "expected": "5", "hidden": false},
+      {"input": "10 14", "expected": "2", "hidden": false},
+      {"input": "9 9", "expected": "3", "hidden": false},
+      {"input": "1 0", "expected": "1", "hidden": true},
+      {"input": "8 0", "expected": "8", "hidden": true},
+      {"input": "1000 999", "expected": "32", "hidden": true},
+      {"input": "1000000000000 0", "expected": "1000000000000", "hidden": true},
+      {"input": "1000000000000 1099511627775", "expected": "1", "hidden": true}
+    ],
+    "tags": ["dynamic-array", "math"]
+  }
+]
